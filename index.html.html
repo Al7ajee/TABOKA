@@ -2416,7 +2416,7 @@
   }
 
   /* Crisp iOS Home Screen (PWA) header — zero blur under status bar */
-  .top {
+  .header {
     background: #111110 !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
@@ -2938,8 +2938,8 @@
 
         <div class="fld" style="margin-top:16px;">
           <div class="up-head">
-            <label>صور المشروع (1 إلى 3 صور) <em>*</em></label>
-            <span id="up-cnt" class="up-cnt ltr">0 / 3</span>
+            <label>صور المشروع (1 إلى 10 صور) <em>*</em></label>
+            <span id="up-cnt" class="up-cnt ltr">0 / 10</span>
           </div>
           <input id="f-files" type="file" accept="image/*" multiple hidden>
           <div id="drop" class="drop" tabindex="0" role="button" aria-label="اختر صور المشروع">
@@ -3362,9 +3362,17 @@ function loadProjects() {
     return Array.isArray(d) ? d : [];
   } catch { return []; }
 }
-function saveProjects(list) {
+const MAX_PROJECT_IMAGES = 10;
+function saveProjects(list, quiet = false) {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); return true; }
-  catch { toast('المساحة ممتلئة — جرب صور أصغر.'); return false; }
+  catch {
+    try {
+      const slim = (list || []).map((p) => Object.assign({}, p, { images: [] }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(slim));
+    } catch {}
+    if (!quiet && typeof supaFetch !== 'function') toast('المساحة ممتلئة — جرب صور أصغر.');
+    return typeof supaFetch === 'function';
+  }
 }
 let projects = loadProjects();
 
@@ -3373,13 +3381,13 @@ function esc(v) {
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[m]));
 }
-function compress(file) {
+function compress(file, maxDim = 900, quality = 0.72) {
   return new Promise((res, rej) => {
     const fr = new FileReader();
     fr.onload = () => {
       const img = new Image();
       img.onload = () => {
-        const max = 1000;
+        const max = maxDim;
         let w = img.width, h = img.height;
         if (w > max || h > max) {
           const r = Math.min(max / w, max / h);
@@ -3388,7 +3396,7 @@ function compress(file) {
         const c = document.createElement('canvas');
         c.width = w; c.height = h;
         c.getContext('2d').drawImage(img, 0, 0, w, h);
-        res(c.toDataURL('image/jpeg', 0.78));
+        res(c.toDataURL('image/jpeg', quality));
       };
       img.onerror = rej; img.src = fr.result;
     };
@@ -3407,7 +3415,7 @@ function showErr(m) { formErr.textContent = m; formErr.classList.add('show'); }
 function hideErr() { formErr.textContent = ''; formErr.classList.remove('show'); }
 
 function renderPreviews() {
-  upCnt.textContent = pending.length + ' / 3';
+  upCnt.textContent = pending.length + ' / ' + MAX_PROJECT_IMAGES;
   previews.innerHTML = pending.map((src, i) => `
     <div class="pv"><img src="${src}" alt="صورة ${i + 1}"><button type="button" data-rm="${i}" aria-label="حذف">×</button></div>
   `).join('');
@@ -3419,10 +3427,13 @@ async function addFiles(list) {
   hideErr();
   const files = Array.from(list || []).filter((f) => f.type.startsWith('image/'));
   if (!files.length) return;
-  const slots = 3 - pending.length;
-  if (slots <= 0) { showErr('الحد الأقصى 3 صور لكل مشروع.'); return; }
+  const slots = MAX_PROJECT_IMAGES - pending.length;
+  if (slots <= 0) { showErr('الحد الأقصى ' + MAX_PROJECT_IMAGES + ' صور لكل مشروع.'); return; }
+  const totalAfter = Math.min(pending.length + files.length, MAX_PROJECT_IMAGES);
+  const maxDim = totalAfter > 5 ? 760 : (totalAfter > 3 ? 840 : 900);
+  const qual = totalAfter > 5 ? 0.62 : (totalAfter > 3 ? 0.68 : 0.72);
   for (const f of files.slice(0, slots)) {
-    try { pending.push(await compress(f)); }
+    try { pending.push(await compress(f, maxDim, qual)); }
     catch { showErr('تعذر قراءة الصورة.'); }
   }
   renderPreviews();
@@ -3456,7 +3467,7 @@ form.addEventListener('submit', (e) => {
   const item = {
     id: 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
     title, student, stage, uni, desc,
-    images: pending.slice(0, 3),
+    images: pending.slice(0, MAX_PROJECT_IMAGES),
     date: new Date().toISOString().slice(0, 10)
   };
   const isAdm = typeof isAdmin === 'function' && isAdmin();
@@ -3474,15 +3485,32 @@ form.addEventListener('submit', (e) => {
         image: JSON.stringify(item.images || []),
         approved: isAdm
       })
-    }).then((res) => {
-      if (!res.ok) { showErr('تعذر الإرسال حالياً — جرب مرة ثانية.'); return; }
+    }).then(async (res) => {
+      if (!res.ok) {
+        let detail = '';
+        try {
+          const errText = await res.text();
+          if (errText) {
+            try { const ej = JSON.parse(errText); detail = ej.message || ej.error || ej.hint || ''; }
+            catch { detail = errText.slice(0, 120); }
+          }
+        } catch {}
+        if (res.status === 413) {
+          showErr('حجم الصور كبير جداً على الخادم — قلل عدد الصور أو جرب صور أصغر.');
+        } else if (res.status === 401 || res.status === 403) {
+          showErr('الخادم رفض الإرسال (' + res.status + ') — تحقق من صلاحيات RLS في Supabase.');
+        } else {
+          showErr('تعذر الإرسال حالياً (' + res.status + ')' + (detail ? ': ' + detail : ' — جرب مرة ثانية.'));
+        }
+        return;
+      }
       form.reset(); pending = []; renderPreviews();
       document.getElementById('f-stage').value = '';
       document.getElementById('f-uni-other').classList.remove('show');
       document.querySelectorAll('[data-stage-group="project"] .stage-pill').forEach((p) => p.classList.remove('active'));
       if (isAdm) {
         const next = [item, ...projects];
-        saveProjects(next); projects = next; renderProjects();
+        projects = next; saveProjects(next, true); renderProjects();
         toast('انضاف المشروع ونُشر فوراً ✓');
         goTab('projects');
       } else {
@@ -3491,7 +3519,7 @@ form.addEventListener('submit', (e) => {
     }).catch(() => {
       showErr('تعذر الاتصال بالخادم — تأكد من الإنترنت وجرب مرة ثانية.');
     }).finally(() => {
-      if (btn) { btn.disabled = false; btn.textContent = btn.dataset.orig || 'نشر المشروع'; }
+      if (btn) { btn.disabled = false; btn.textContent = btn.dataset.orig || 'انشر طابوگتك'; }
     });
     return;
   }
@@ -3527,7 +3555,7 @@ function renderProjects() {
   const cStr = String(projects.length);
   document.getElementById('desk-count').textContent = cStr;
   document.getElementById('idx-count').textContent = cStr;
-  const totalPhotos = projects.reduce((s, p) => s + (Array.isArray(p.images) ? Math.min(p.images.length, 3) : 0), 0);
+  const totalPhotos = projects.reduce((s, p) => s + (Array.isArray(p.images) ? p.images.length : 0), 0);
   if (photoTotal) photoTotal.textContent = `${totalPhotos} صورة`;
 
   if (!projects.length) {
@@ -3569,7 +3597,7 @@ function renderProjects() {
   }
 
   grid.innerHTML = list.map((p) => {
-    const imgs = Array.isArray(p.images) ? p.images.slice(0, 3) : [];
+    const imgs = Array.isArray(p.images) ? p.images : [];
     const total = imgs.length;
     if (sIdx[p.id] == null || sIdx[p.id] >= total) sIdx[p.id] = 0;
     const i = sIdx[p.id];
@@ -3644,7 +3672,7 @@ function renderProjects() {
     card.querySelectorAll('.slide').forEach((sl) => sl.addEventListener('click', () => {
       const p = projects.find((x) => x.id === pid);
       if (p && p.images && p.images.length) {
-        openLb(p.images.slice(0, 3), Number(sl.getAttribute('data-idx')), [p.title, p.student].filter(Boolean).join(' — '));
+        openLb(p.images, Number(sl.getAttribute('data-idx')), [p.title, p.student].filter(Boolean).join(' — '));
       }
     }));
     const ask = card.querySelector('[data-ask]');
@@ -3752,9 +3780,16 @@ function loadSketches() {
     return Array.isArray(d) ? d : [];
   } catch { return []; }
 }
-function saveSketches(list) {
+function saveSketches(list, quiet = false) {
   try { localStorage.setItem(SK_KEY, JSON.stringify(list)); return true; }
-  catch { toast('المساحة ممتلئة — جرب صورة أصغر.'); return false; }
+  catch {
+    try {
+      const slim = (list || []).map((k) => Object.assign({}, k, { image: '' }));
+      localStorage.setItem(SK_KEY, JSON.stringify(slim));
+    } catch {}
+    if (!quiet && typeof supaFetch !== 'function') toast('المساحة ممتلئة — جرب صورة أصغر.');
+    return typeof supaFetch === 'function';
+  }
 }
 let sketches = loadSketches();
 
@@ -4147,9 +4182,16 @@ function loadTeam() {
     return Array.isArray(d) ? d : [];
   } catch { return []; }
 }
-function saveTeam(list) {
+function saveTeam(list, quiet = false) {
   try { localStorage.setItem(TM_KEY, JSON.stringify(list)); return true; }
-  catch { toast('المساحة ممتلئة — جرب صورة أصغر.'); return false; }
+  catch {
+    try {
+      const slim = (list || []).map((m) => Object.assign({}, m, { image: '' }));
+      localStorage.setItem(TM_KEY, JSON.stringify(slim));
+    } catch {}
+    if (!quiet && typeof supaFetch !== 'function') toast('المساحة ممتلئة — جرب صورة أصغر.');
+    return typeof supaFetch === 'function';
+  }
 }
 let team = loadTeam();
 
@@ -4548,7 +4590,7 @@ async function syncFromSupabase(showMsg = false) {
           panY: r.pan_y != null ? Number(r.pan_y) : 0,
           zoom: r.zoom != null ? Number(r.zoom) : 1
         }));
-        saveTeam(team);
+        saveTeam(team, true);
         renderTeam();
       }
     }
@@ -4562,7 +4604,7 @@ async function syncFromSupabase(showMsg = false) {
           approved: r.approved !== false,
           date: (r.created_at || '').slice(0, 10)
         }));
-        saveProjects(projects);
+        saveProjects(projects, true);
         renderProjects();
       }
     }
@@ -4576,7 +4618,7 @@ async function syncFromSupabase(showMsg = false) {
           approved: r.approved !== false,
           date: (r.created_at || '').slice(0, 10)
         }));
-        saveSketches(sketches);
+        saveSketches(sketches, true);
         renderSketches();
       }
     }
@@ -4657,7 +4699,7 @@ grid.addEventListener('click', async (e) => {
       });
       if (res.ok) {
         projects = projects.map((p) => p.id === id ? Object.assign({}, p, { approved: true }) : p);
-        saveProjects(projects);
+        saveProjects(projects, true);
         renderProjects();
         syncAdminUI(); toast('تم قبول ونشر المشروع ✓');
       }
@@ -4684,7 +4726,7 @@ skGrid.addEventListener('click', async (e) => {
       });
       if (res.ok) {
         sketches = sketches.map((k) => k.id === id ? Object.assign({}, k, { approved: true }) : k);
-        saveSketches(sketches);
+        saveSketches(sketches, true);
         renderSketches();
         syncAdminUI(); toast('تم قبول ونشر السكتش ✓');
       }
