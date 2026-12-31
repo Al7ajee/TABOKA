@@ -347,33 +347,38 @@
   }
   .sheet-hero-stage {
     position: relative;
-    padding: clamp(32px, 6vw, 48px) clamp(28px, 6vw, 46px);
+    padding: clamp(28px, 5vw, 46px) clamp(18px, 4vw, 44px);
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: clamp(18px, 4vw, 36px);
-    flex-wrap: wrap;
+    gap: clamp(14px, 3.5vw, 34px);
+    flex-wrap: nowrap;
   }
   .sheet-hero-brand {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     text-align: center;
+    min-width: 0;
+    flex: 1 1 auto;
   }
   .sheet-hero-wm {
-    width: clamp(175px, 42vw, 280px);
+    width: clamp(140px, 38vw, 260px);
+    max-width: 100%;
     height: auto;
     display: block;
   }
   .sheet-hero-sub {
-    font-size: 13px;
+    font-size: clamp(11.5px, 2.8vw, 13px);
     font-weight: 500;
     color: var(--muted);
     letter-spacing: 0.01em;
+    line-height: 1.45;
   }
   .sheet-hero-brick {
-    width: clamp(68px, 14vw, 98px);
+    width: clamp(58px, 14vw, 94px);
+    flex-shrink: 0;
     height: auto;
     display: block;
     filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.42));
@@ -968,7 +973,7 @@
   .footer {
     max-width: 1040px;
     margin: 0 auto;
-    padding: 0 22px 34px;
+    padding: 0 22px 86px;
     position: relative;
     z-index: 2;
   }
@@ -978,10 +983,20 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 12.5px;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 12px;
     color: var(--muted);
   }
-  .footer-in img { width: 32px; height: auto; opacity: 0.9; }
+  .footer-in > span.ltr {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .footer-in .admin-footer-btn {
+    flex-shrink: 0;
+    margin-inline-start: auto;
+  }
+  .footer-in img { width: 30px; height: auto; opacity: 0.9; flex-shrink: 0; }
 
   /* ============ LIGHTBOX & TOAST ============ */
   .lb {
@@ -2425,6 +2440,43 @@
   .tabs {
     background: #111110;
   }
+
+  /* Language Switcher (AR / EN / Sorani KU) */
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px;
+    border-radius: 9px;
+    background: rgba(242, 237, 228, 0.05);
+    border: 1px solid rgba(242, 237, 228, 0.14);
+    direction: rtl;
+  }
+  .lang-btn {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: 'IBM Plex Sans Arabic', 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+    padding: 6px 8px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease;
+    white-space: nowrap;
+  }
+  .lang-btn:hover { color: var(--ink); }
+  .lang-btn.active {
+    background: var(--terra);
+    color: #fff;
+  }
+  html[dir="ltr"] .sec-head .btn,
+  html[dir="ltr"] .bento-card { text-align: left; }
+  html[dir="ltr"] .sheet-hero-bar { flex-direction: row-reverse; }
+  @media (max-width: 390px) {
+    .lang-btn { padding: 5px 6px; font-size: 10px; }
+  }
 </style>
 </head>
 <body class="locked">
@@ -2453,6 +2505,11 @@
       </button>
 
       <div class="hdr-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="ar">عربي</button>
+          <button type="button" class="lang-btn" data-lang="ckb">کوردی</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
         <button type="button" id="replay-btn" class="hdr-btn icon" title="إعادة المقدمة" aria-label="إعادة المقدمة">↺</button>
       </div>
     </div>
@@ -5430,6 +5487,233 @@ window.addEventListener('keydown', (e) => {
 });
 
 populateProjUniFilter();
+</script>
+
+<script>
+/* ============ MULTILANG (AR / EN / CKB SORANI) ============ */
+(function() {
+  const LANG_KEY = 'taboka_lang_v1';
+  const AR_TO_TRANSL = {
+    // Tabs & nav
+    'منو طابوگة؟': { en: 'About', ckb: 'تابۆگە کێیە؟' },
+    'طابوگاتنا': { en: 'Projects', ckb: 'پڕۆژەکانمان' },
+    'طابوگة و قلم': { en: 'Sketches', ckb: 'تابۆگە و قەڵەم' },
+    'ضيف طابوگتك': { en: 'Submit', ckb: 'تابۆگەت دابنێ' },
+    'دگ الباب': { en: 'Contact', ckb: 'دەرگا بدە' },
+
+    // Hero & Bento
+    'طابوگة': { en: 'TABOKA', ckb: 'تابۆگە' },
+    'مساحة معمارية لطلاب العمارة': { en: 'An architecture space for students', ckb: 'فەزایەکی تەلارسازی بۆ خوێندکاران' },
+    'مشاريع الطلاب وأسماؤهم': { en: 'Student projects & credits', ckb: 'پڕۆژەی خوێندکاران و ناوەکانیان' },
+    'السكتشات والخطوط الأولية': { en: 'Sketches & early lines', ckb: 'سکێچ و هێڵە سەرەتاییەکان' },
+    'مشروع أو سكتش': { en: 'Project or sketch', ckb: 'پڕۆژە یان سکێچ' },
+    'ساف الطابوگة': { en: 'The Team', ckb: 'ڕیزی تابۆگە' },
+    'أعضاء الفريق': { en: 'Team members', ckb: 'ئەندامانی تیم' },
+    'تواصل': { en: 'Reach out', ckb: 'پەیوەندی' },
+
+    // Stats
+    'مشروع': { en: 'Projects', ckb: 'پڕۆژە' },
+    'مشاريع': { en: 'Projects', ckb: 'پڕۆژەکان' },
+    'سكتش': { en: 'Sketches', ckb: 'سکێچ' },
+    'سكتشات': { en: 'Sketches', ckb: 'سکێچەکان' },
+    'عضو': { en: 'Members', ckb: 'ئەندام' },
+    'أعضاء': { en: 'Members', ckb: 'ئەندامەکان' },
+
+    // Bio & Team
+    'نبذة': { en: 'About', ckb: 'دەربارە' },
+    'تعديل': { en: 'Edit', ckb: 'دەستکاری' },
+    'حفظ': { en: 'Save', ckb: 'پاشەکەوتکردن' },
+    'إلغاء': { en: 'Cancel', ckb: 'هەڵوەشاندنەوە' },
+    'ماكو أعضاء مضافين حالياً.': { en: 'No team members added yet.', ckb: 'ئێستا هیچ ئەندامێک زیاد نەکراوە.' },
+    'ضيف أول عضو': { en: 'Add first member', ckb: 'یەکەم ئەندام زیاد بکە' },
+    'حفظ العضو': { en: 'Save member', ckb: 'ئەندام پاشەکەوت بکە' },
+    'حفظ التعديلات': { en: 'Save changes', ckb: 'گۆڕانکارییەکان پاشەکەوت بکە' },
+    '+ ضيف عضو': { en: '+ Add member', ckb: '+ ئەندام زیاد بکە' },
+    'مؤسس': { en: 'Founder', ckb: 'دامەزرێنەر' },
+    'تصميم': { en: 'Design', ckb: 'دیزاین' },
+    'إخراج ومونتاج': { en: 'Direction & Edit', ckb: 'دەرهێنان و مۆنتاژ' },
+    'كتابة ومحتوى': { en: 'Writing & Content', ckb: 'نووسین و ناوەڕۆک' },
+
+    // Projects & Toolbar
+    '+ ضيف مشروع': { en: '+ Add project', ckb: '+ پڕۆژە زیاد بکە' },
+    'ضيف أول طابوگة': { en: 'Add first project', ckb: 'یەکەم تابۆگە زیاد بکە' },
+    'ابحث باسم المشروع أو الطالب أو الجامعة...': { en: 'Search by project, student, or university...', ckb: 'گەڕان بە ناوی پڕۆژە، خوێندکار یان زانکۆ...' },
+    '★ المحفوظات': { en: '★ Saved', ckb: '★ پاشەکەوتکراوەکان' },
+    'الأحدث': { en: 'Newest', ckb: 'نوێترین' },
+    'الأقدم': { en: 'Oldest', ckb: 'کۆنترین' },
+    'الكل': { en: 'All', ckb: 'هەمووی' },
+    'المنشور': { en: 'Published', ckb: 'بڵاوکراوە' },
+    'بانتظار الموافقة': { en: 'Pending', ckb: 'لە چاوەڕوانی پەسەندکردندایە' },
+    'ماكو مشاريع مضافة حالياً.': { en: 'No projects added yet.', ckb: 'ئێستا هیچ پڕۆژەیەک زیاد نەکراوە.' },
+    'ماكو نتيجة تطابق بحثك.': { en: 'No results match your search.', ckb: 'هیچ ئەنجامێک لەگەڵ گەڕانەکەت ناگونجێت.' },
+    'التفاصيل': { en: 'Details', ckb: 'وردەکارییەکان' },
+    'حذف': { en: 'Delete', ckb: 'سڕینەوە' },
+    'تأكيد': { en: 'Confirm', ckb: 'دڵنیابوونەوە' },
+    'قبول': { en: 'Approve', ckb: 'پەسەندکردن' },
+    'إغلاق': { en: 'Close', ckb: 'داخستن' },
+    'مشاركة': { en: 'Share', ckb: 'هاوبەشکردن' },
+    'السابق': { en: 'Previous', ckb: 'پێشوو' },
+    'التالي': { en: 'Next', ckb: 'دواتر' },
+
+    // Sketches
+    '+ ضيف سكتش': { en: '+ Add sketch', ckb: '+ سکێچ زیاد بکە' },
+    'ماكو سكتشات مضافة حالياً.': { en: 'No sketches added yet.', ckb: 'ئێستا هیچ سکێچێک زیاد نەکراوە.' },
+    'ابحث باسم السكتش أو الطالب...': { en: 'Search by sketch or student...', ckb: 'گەڕان بە ناوی سکێچ یان خوێندکار...' },
+
+    // Submit Form
+    'مشروع معماري': { en: 'Architecture Project', ckb: 'پڕۆژەی تەلارسازی' },
+    'اسم المشروع': { en: 'Project title', ckb: 'ناوی پڕۆژە' },
+    'اسم الطالب': { en: 'Student name', ckb: 'ناوی خوێندکار' },
+    'الجامعة': { en: 'University', ckb: 'زانکۆ' },
+    'المرحلة (Stage)': { en: 'Stage', ckb: 'قۆناغ (Stage)' },
+    'وصف مختصر': { en: 'Short description', ckb: 'وەسفی کورت' },
+    'وصف المشروع...': { en: 'Project description...', ckb: 'وەسفی پڕۆژە...' },
+    'صور المشروع (1 إلى 10 صور)': { en: 'Project images (1 to 10)', ckb: 'وێنەکانی پڕۆژە (١ تا ١٠ وێنە)' },
+    'اضغط لاختيار الصور أو اسحبها هنا': { en: 'Tap to choose images or drop them here', ckb: 'کرتە بکە بۆ هەڵبژاردنی وێنەکان یان لێرە دایبنێ' },
+    'تظهر بسلايدات واحد واحد داخل طابوگاتنا': { en: 'Shown as slides inside Projects', ckb: 'وەک سلاید یەک یەک لە ناو پڕۆژەکانمان دەردەکەون' },
+    'انشر طابوگتك': { en: 'Submit project', ckb: 'پڕۆژەکەت بنێرە' },
+    'انشر السكتش': { en: 'Submit sketch', ckb: 'سکێچەکەت بنێرە' },
+    'تفريغ': { en: 'Clear', ckb: 'پاککردنەوە' },
+    'أخرى (اكتب اسم الجامعة)': { en: 'Other (enter university)', ckb: 'هی تر (ناوی زانکۆ بنووسە)' },
+    'اكتب اسم الجامعة...': { en: 'Enter university name...', ckb: 'ناوی زانکۆ بنووسە...' },
+    'اختر الجامعة...': { en: 'Choose university...', ckb: 'زانکۆ هەڵبژێرە...' },
+    'حساب إنستغرام (اختياري)': { en: 'Instagram handle (optional)', ckb: 'هەژماری ئینستاگرام (ئارەزوومەندانە)' },
+
+    // Contact & Admin
+    'دوس عالطابوگة': { en: 'Tap the brick', ckb: 'کرتە لە تابۆگە بکە' },
+    'إدارة': { en: 'Admin', ckb: 'بەڕێوەبەر' },
+    'دخول': { en: 'Sign in', ckb: 'چوونەژوورەوە' },
+    'خروج': { en: 'Sign out', ckb: 'چوونەدەرەوە' },
+    'جاري الإرسال...': { en: 'Submitting...', ckb: 'دەنێردرێت...' },
+    'جاري الدخول...': { en: 'Signing in...', ckb: 'دەچێتە ژوورەوە...' },
+    'تفاصيل المشروع': { en: 'Project details', ckb: 'وردەکارییەکانی پڕۆژە' },
+    'لا يوجد وصف إضافي لهذا المشروع.': { en: 'No additional description for this project.', ckb: 'هیچ وەسفێکی زیادە بۆ ئەم پڕۆژەیە نییە.' },
+
+    // Validation & Toast messages
+    'اكتب اسم المشروع.': { en: 'Enter the project title.', ckb: 'ناوی پڕۆژە بنووسە.' },
+    'اكتب اسم الطالب.': { en: 'Enter the student name.', ckb: 'ناوی خوێندکار بنووسە.' },
+    'ارفع صورة وحدة على الأقل.': { en: 'Upload at least one image.', ckb: 'بەلایەنی کەمەوە وێنەیەک باربکە.' },
+    'انرسل مشروعك بنجاح! انتظر موافقة الإدارة حتى يظهر بالموقع.': { en: 'Project submitted! Waiting for admin approval.', ckb: 'پڕۆژەکەت بە سەرکەوتوویی نێردرا! چاوەڕێی پەسەندکردنی بەڕێوەبەر بکە.' },
+    'انضاف المشروع ونُشر فوراً ✓': { en: 'Project added & published ✓', ckb: 'پڕۆژە زیادکرا و دەستبەجێ بڵاوکرایەوە ✓' },
+    'انمسح المشروع.': { en: 'Project deleted.', ckb: 'پڕۆژەکە سڕایەوە.' },
+    'تم قبول ونشر المشروع ✓': { en: 'Project approved & published ✓', ckb: 'پڕۆژە پەسەندکرا و بڵاوکرایەوە ✓' },
+    'تم قبول ونشر السكتش ✓': { en: 'Sketch approved & published ✓', ckb: 'سکێچ پەسەندکرا و بڵاوکرایەوە ✓' },
+    'تم تحديث البيانات من السحابة ✓': { en: 'Synced from cloud ✓', ckb: 'داتاکان لە هەور نوێکرانەوە ✓' },
+    'تعذر الاتصال بالخادم — تأكد من الإنترنت وجرب مرة ثانية.': { en: 'Connection failed — check your internet and try again.', ckb: 'پەیوەندی بە سێرڤەر نەکرا — ئینتەرنێتەکەت بپشکنە و دووبارە هەوڵبدەرەوە.' },
+    'تم نسخ تفاصيل المشروع للمشاركة ✓': { en: 'Project details copied to share ✓', ckb: 'وردەکارییەکانی پڕۆژە کۆپیکران بۆ هاوبەشکردن ✓' },
+    'حجم الصور كبير جداً على الخادم — قلل عدد الصور أو جرب صور أصغر.': { en: 'Images are too large for the server — reduce count or size.', ckb: 'قەبارەی وێنەکان زۆر گەورەیە بۆ سێرڤەر — ژمارەیان کەمبکەرەوە یان وێنەی بچووکتر بەکاربهێنە.' }
+  };
+
+  let curLang = 'ar';
+  try {
+    const saved = localStorage.getItem(LANG_KEY);
+    if (saved === 'en' || saved === 'ckb' || saved === 'ar') curLang = saved;
+  } catch {}
+
+  const origTextMap = new WeakMap();
+  const origAttrMap = new WeakMap();
+
+  function tr(arStr) {
+    if (!arStr || curLang === 'ar') return arStr;
+    const t = arStr.trim();
+    if (AR_TO_TRANSL[t] && AR_TO_TRANSL[t][curLang]) {
+      return arStr.replace(t, AR_TO_TRANSL[t][curLang]);
+    }
+    if (t.startsWith('الحد الأقصى ') && t.endsWith(' صور لكل مشروع.')) {
+      const m = t.match(/\d+/);
+      const n = m ? m[0] : '10';
+      return curLang === 'en' ? `Maximum ${n} images per project.` : `زۆرترین ژمارە ${n} وێنەیە بۆ هەر پڕۆژەیەک.`;
+    }
+    return arStr;
+  }
+
+  function translateDOM(root) {
+    const scope = root || document.body;
+    if (!scope) return;
+
+    const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        const p = node.parentElement;
+        if (!p) return NodeFilter.FILTER_REJECT;
+        const tag = p.tagName;
+        if (tag === 'SCRIPT' || tag === 'STYLE' || p.classList.contains('lang-btn') || p.closest('.lang-switch')) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        return node.nodeValue && node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+
+    let node;
+    while ((node = walker.nextNode())) {
+      if (!origTextMap.has(node)) {
+        const trimmed = node.nodeValue.trim();
+        if (AR_TO_TRANSL[trimmed]) {
+          origTextMap.set(node, node.nodeValue);
+        }
+      }
+      if (origTextMap.has(node)) {
+        const orig = origTextMap.get(node);
+        node.nodeValue = curLang === 'ar' ? orig : tr(orig);
+      }
+    }
+
+    scope.querySelectorAll('input[placeholder], textarea[placeholder], [title], [aria-label]').forEach((el) => {
+      if (el.closest('.lang-switch')) return;
+      let stored = origAttrMap.get(el);
+      if (!stored) {
+        stored = {};
+        ['placeholder', 'title', 'aria-label'].forEach((a) => {
+          const v = el.getAttribute(a);
+          if (v && AR_TO_TRANSL[v.trim()]) stored[a] = v;
+        });
+        if (Object.keys(stored).length) origAttrMap.set(el, stored);
+      }
+      if (stored) {
+        Object.keys(stored).forEach((a) => {
+          el.setAttribute(a, curLang === 'ar' ? stored[a] : tr(stored[a]));
+        });
+      }
+    });
+
+    // Flip bento arrows for RTL vs LTR
+    scope.querySelectorAll('.bento-arr').forEach((arr) => {
+      arr.textContent = curLang === 'en' ? '→' : '←';
+    });
+  }
+
+  function applyLang(lang) {
+    curLang = (lang === 'en' || lang === 'ckb') ? lang : 'ar';
+    try { localStorage.setItem(LANG_KEY, curLang); } catch {}
+    document.documentElement.lang = curLang;
+    document.documentElement.dir = curLang === 'en' ? 'ltr' : 'rtl';
+    document.querySelectorAll('.lang-btn').forEach((b) => {
+      b.classList.toggle('active', b.getAttribute('data-lang') === curLang);
+    });
+    translateDOM(document.body);
+    if (typeof moveTabIndicator === 'function') requestAnimationFrame(moveTabIndicator);
+  }
+
+  // Wrap toast() so dynamic messages translate too
+  if (typeof window.toast === 'function') {
+    const _origToast = window.toast;
+    window.toast = function(msg) { return _origToast(tr(msg)); };
+  }
+
+  document.querySelectorAll('.lang-btn').forEach((b) => {
+    b.addEventListener('click', () => applyLang(b.getAttribute('data-lang')));
+  });
+
+  // Translate newly rendered cards/modals automatically
+  let moTimer = null;
+  const mo = new MutationObserver(() => {
+    if (curLang === 'ar') return;
+    clearTimeout(moTimer);
+    moTimer = setTimeout(() => translateDOM(document.body), 40);
+  });
+  mo.observe(document.body, { childList: true, subtree: true });
+
+  applyLang(curLang);
+})();
 </script>
 </body>
 </html>
