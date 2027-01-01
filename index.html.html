@@ -6221,7 +6221,7 @@ nav.tabs .tab-count {
 #tp-modal .tp-banner {
   position: relative !important;
   width: 100% !important;
-  height: 162px !important;
+  height: 176px !important;
   background-color: #181412 !important;
   background-image:
     radial-gradient(ellipse 90% 80% at 85% 0%, rgba(201, 74, 41, 0.42) 0%, transparent 62%),
@@ -6324,9 +6324,11 @@ nav.tabs .tab-count {
 /* Cover upload button (owner only) */
 #tp-modal .tp-banner-edit {
   position: absolute !important;
-  bottom: 14px !important;
-  inset-inline-start: 16px !important;
-  z-index: 4 !important;
+  top: calc(60px + env(safe-area-inset-top)) !important;
+  bottom: auto !important;
+  inset-inline-end: 16px !important;
+  inset-inline-start: auto !important;
+  z-index: 12 !important;
   display: inline-flex !important;
   align-items: center !important;
   gap: 6px !important;
@@ -6791,6 +6793,400 @@ nav.tabs .tab-count {
   align-items: center !important;
   justify-content: center !important;
   color: rgba(201, 74, 41, 0.8) !important;
+}
+
+
+/* =========================================================
+   TABOKA UPGRADED POST DETAIL, COMMENTS & POST EDITOR CSS
+   ========================================================= */
+#pd-modal {
+  z-index: 1480 !important;
+  background: rgba(6, 6, 5, 0.82) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+}
+#pd-modal .pd-sheet {
+  background: #10100F !important;
+  border: 1px solid rgba(242, 237, 228, 0.1) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72) !important;
+  overflow-x: hidden !important;
+}
+#pd-modal .pd-close {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 999px !important;
+  background: rgba(16, 16, 15, 0.72) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(242, 237, 228, 0.18) !important;
+  color: #F2EDE4 !important;
+}
+#pd-modal .pd-nav-bar {
+  background: rgba(242, 237, 228, 0.03) !important;
+  border-bottom: 1px solid rgba(242, 237, 228, 0.07) !important;
+  padding: 10px 14px !important;
+}
+#pd-modal .pd-nav-btn {
+  border-radius: 999px !important;
+  background: rgba(242, 237, 228, 0.06) !important;
+  border: 1px solid rgba(242, 237, 228, 0.12) !important;
+  color: #F2EDE4 !important;
+  padding: 6px 13px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+#pd-modal .pd-nav-idx {
+  font-family: 'Space Grotesk', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: rgba(242, 237, 228, 0.68) !important;
+  background: rgba(201, 74, 41, 0.14) !important;
+  border: 1px solid rgba(201, 74, 41, 0.3) !important;
+  padding: 3px 10px !important;
+  border-radius: 999px !important;
+}
+#pd-modal .pd-hero {
+  background: #0B0B0A !important;
+  border-radius: 0 !important;
+}
+#pd-modal .pd-thumbs {
+  gap: 8px !important;
+  padding: 10px 14px !important;
+  background: rgba(242, 237, 228, 0.02) !important;
+  border-bottom: 1px solid rgba(242, 237, 228, 0.06) !important;
+}
+#pd-modal .pd-thumbs img,
+#pd-modal .pd-thumb {
+  border-radius: 10px !important;
+}
+#pd-modal .pd-body {
+  padding: 18px 16px 24px !important;
+}
+#pd-modal .pd-title {
+  font-family: 'IBM Plex Sans Arabic', sans-serif !important;
+  font-size: 21px !important;
+  font-weight: 700 !important;
+  color: #F2EDE4 !important;
+  margin-bottom: 10px !important;
+  line-height: 1.3 !important;
+}
+#pd-modal .pd-desc {
+  font-family: 'IBM Plex Sans Arabic', sans-serif !important;
+  font-size: 14px !important;
+  line-height: 1.72 !important;
+  color: rgba(242, 237, 228, 0.78) !important;
+  background: rgba(242, 237, 228, 0.03) !important;
+  border: 1px solid rgba(242, 237, 228, 0.06) !important;
+  border-radius: 14px !important;
+  padding: 12px 14px !important;
+  margin: 12px 0 14px !important;
+}
+#pd-modal .pd-acts {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+}
+#pd-modal .pd-acts .btn,
+#pd-modal .pd-ig-btn,
+#pd-modal .pd-save-btn,
+#pd-edit-post-btn {
+  border-radius: 12px !important;
+  font-family: 'IBM Plex Sans Arabic', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  min-height: 40px !important;
+}
+#pd-edit-post-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  margin-top: 8px;
+  padding: 9px 14px;
+  background: rgba(201, 74, 41, 0.14);
+  border: 1px solid rgba(201, 74, 41, 0.48);
+  color: #F2B5A3;
+  cursor: pointer;
+}
+#pd-edit-post-btn.show {
+  display: inline-flex;
+}
+
+/* Upgraded Comments Section */
+#pd-modal .pd-comments {
+  margin-top: 18px !important;
+  padding: 14px !important;
+  border-radius: 18px !important;
+  background: rgba(242, 237, 228, 0.03) !important;
+  border: 1px solid rgba(242, 237, 228, 0.08) !important;
+}
+#pd-modal .pd-cmt-hd {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  margin-bottom: 12px !important;
+  padding-bottom: 10px !important;
+  border-bottom: 1px solid rgba(242, 237, 228, 0.07) !important;
+  font-family: 'IBM Plex Sans Arabic', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: #F2EDE4 !important;
+}
+#pd-modal .pd-cmt-count {
+  padding: 2px 9px !important;
+  border-radius: 999px !important;
+  background: rgba(201, 74, 41, 0.16) !important;
+  color: #E8967E !important;
+  font-family: 'Space Grotesk', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+}
+#pd-modal .pd-cmt-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  max-height: 260px !important;
+  overflow-y: auto !important;
+  margin-bottom: 12px !important;
+}
+#pd-modal .pd-cmt-item {
+  padding: 10px 12px !important;
+  border-radius: 14px !important;
+  background: rgba(242, 237, 228, 0.045) !important;
+  border: 1px solid rgba(242, 237, 228, 0.07) !important;
+}
+#pd-modal .pd-cmt-form {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+#pd-modal .pd-cmt-in {
+  flex: 1 1 auto !important;
+  height: 42px !important;
+  padding: 0 14px !important;
+  border-radius: 999px !important;
+  background: #171715 !important;
+  border: 1px solid rgba(242, 237, 228, 0.14) !important;
+  color: #F2EDE4 !important;
+  font-family: 'IBM Plex Sans Arabic', sans-serif !important;
+  font-size: 16px !important; /* prevents iOS zoom */
+  outline: none !important;
+}
+#pd-modal .pd-cmt-in:focus {
+  border-color: #C94A29 !important;
+}
+#pd-modal .pd-cmt-send {
+  height: 42px !important;
+  padding: 0 18px !important;
+  border-radius: 999px !important;
+  background: #C94A29 !important;
+  border: none !important;
+  color: #F2EDE4 !important;
+  font-family: 'IBM Plex Sans Arabic', sans-serif !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  flex-shrink: 0 !important;
+}
+
+/* Post Editor Modal (#pe-modal) */
+#pe-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1550;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(5, 5, 4, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: 0;
+}
+#pe-modal.open {
+  display: flex;
+}
+@media (min-width: 640px) {
+  #pe-modal {
+    align-items: center;
+    padding: 20px;
+  }
+}
+#pe-modal .pe-sheet {
+  width: 100%;
+  max-width: 540px;
+  max-height: 92dvh;
+  display: flex;
+  flex-direction: column;
+  background: #121210;
+  border: 1px solid rgba(242, 237, 228, 0.12);
+  border-radius: 24px 24px 0 0;
+  overflow: hidden;
+  direction: rtl;
+  box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.72);
+}
+@media (min-width: 640px) {
+  #pe-modal .pe-sheet {
+    border-radius: 24px;
+  }
+}
+.pe-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(242, 237, 228, 0.08);
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #F2EDE4;
+}
+.pe-x {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: rgba(242, 237, 228, 0.08);
+  border: 1px solid rgba(242, 237, 228, 0.14);
+  color: #F2EDE4;
+  font-size: 18px;
+  cursor: pointer;
+}
+.pe-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 16px 18px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pe-lbl {
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(242, 237, 228, 0.65);
+  margin-bottom: 4px;
+  display: block;
+}
+.pe-in, .pe-ta {
+  width: 100%;
+  border-radius: 12px;
+  background: #1B1B19;
+  border: 1px solid rgba(242, 237, 228, 0.14);
+  color: #F2EDE4;
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  font-size: 16px;
+  padding: 10px 12px;
+  outline: none;
+}
+.pe-ta {
+  min-height: 92px;
+  resize: vertical;
+  line-height: 1.55;
+}
+.pe-in:focus, .pe-ta:focus {
+  border-color: #C94A29;
+}
+.pe-imgs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.pe-img-card {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #1E1D1B;
+  border: 1px solid rgba(242, 237, 228, 0.12);
+}
+.pe-img-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.pe-img-card.is-bad::after {
+  content: "صورة تالفة";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 14, 13, 0.86);
+  color: #E8967E;
+  font-size: 11px;
+  font-weight: 700;
+}
+.pe-img-del {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: rgba(185, 28, 28, 0.92);
+  border: 1.5px solid #121210;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 3;
+}
+.pe-add-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 11px;
+  border-radius: 12px;
+  background: rgba(242, 237, 228, 0.06);
+  border: 1px dashed rgba(242, 237, 228, 0.25);
+  color: #F2EDE4;
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pe-foot {
+  display: flex;
+  gap: 8px;
+  padding: 12px 18px calc(14px + env(safe-area-inset-bottom));
+  border-top: 1px solid rgba(242, 237, 228, 0.08);
+  background: #10100F;
+}
+.pe-save {
+  flex: 1 1 auto;
+  height: 44px;
+  border-radius: 12px;
+  background: #C94A29;
+  border: none;
+  color: #F2EDE4;
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pe-del {
+  flex: 0 0 auto;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: rgba(220, 38, 38, 0.14);
+  border: 1px solid rgba(220, 38, 38, 0.45);
+  color: #FCA5A5;
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pe-del.armed {
+  background: #B91C1C;
+  color: #fff;
 }
 
 </style>
@@ -7694,6 +8090,7 @@ nav.tabs .tab-count {
         <button type="button" id="pd-close-2" class="btn ghost">إغلاق</button>
       </div>
       <div class="pd-save-row"><button type="button" id="pd-save-btn" class="pd-save-btn">🔖 حفظ المشروع</button></div>
+      <button type="button" id="pd-edit-post-btn">✎ تعديل أو حذف المنشور وإدارة الصور</button>
       <div class="pd-comments" id="pd-comments">
         <div class="pd-cmt-hd">
           <span>💬 التعليقات</span>
@@ -14395,6 +14792,319 @@ populateProjUniFilter();
   scan();
   setTimeout(scan, 600);
   setTimeout(scan, 1800);
+})();
+</script>
+
+
+<div id="pe-modal" role="dialog" aria-modal="true" aria-label="تعديل المنشور">
+  <div class="pe-sheet">
+    <div class="pe-hd">
+      <span>إدارة وتعديل المنشور</span>
+      <button type="button" class="pe-x" id="pe-close" aria-label="إغلاق">×</button>
+    </div>
+    <div class="pe-body">
+      <div>
+        <label class="pe-lbl" for="pe-title">عنوان المشروع</label>
+        <input type="text" id="pe-title" class="pe-in" placeholder="عنوان المشروع">
+      </div>
+      <div>
+        <label class="pe-lbl" for="pe-desc">الوصف / الفكرة التصميمية</label>
+        <textarea id="pe-desc" class="pe-ta" placeholder="اكتب فكرة المشروع..."></textarea>
+      </div>
+      <div>
+        <label class="pe-lbl">صور المشروع (اضغط × لحذف أي صورة رمادية أو غير مرغوبة)</label>
+        <div class="pe-imgs-grid" id="pe-imgs-grid"></div>
+        <button type="button" class="pe-add-btn" id="pe-add-img-btn" style="margin-top:8px;">+ إضافة صور جديدة للمنشور</button>
+        <input type="file" id="pe-img-input" accept="image/*" multiple hidden>
+      </div>
+    </div>
+    <div class="pe-foot">
+      <button type="button" class="pe-save" id="pe-save-btn">حفظ التعديلات</button>
+      <button type="button" class="pe-del" id="pe-del-btn">حذف المنشور</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* TABOKA OWNER/ADMIN POST EDITOR + BROKEN SLIDE GUARD */
+(function() {
+  const SUPA_BASE = 'https://oabzyfdthpbrnvfkqcqf.supabase.co';
+  const SUPA_ANON = 'sb_publishable_6EPuhDsbNIfhS5bDdWp5Hw_v6-0Jt3P';
+  const BUCKET = 'taboka-media';
+  const USER_SESS_KEY = 'taboka_user_session_v1';
+  const ADMIN_SESS_KEY = 'taboka_supa_session_v1';
+
+  const editBtn = document.getElementById('pd-edit-post-btn');
+  const peModal = document.getElementById('pe-modal');
+  const peClose = document.getElementById('pe-close');
+  const peTitle = document.getElementById('pe-title');
+  const peDesc = document.getElementById('pe-desc');
+  const peGrid = document.getElementById('pe-imgs-grid');
+  const peAddBtn = document.getElementById('pe-add-img-btn');
+  const peImgIn = document.getElementById('pe-img-input');
+  const peSaveBtn = document.getElementById('pe-save-btn');
+  const peDelBtn = document.getElementById('pe-del-btn');
+
+  let currentPid = null;
+  let draftImages = [];
+  let delArmed = false;
+
+  function norm(v) { return String(v || '').trim().replace(/^@+/, '').toLowerCase(); }
+  function getSessions() {
+    let adm = null, usr = null;
+    try { adm = JSON.parse(localStorage.getItem(ADMIN_SESS_KEY) || 'null'); } catch {}
+    try { usr = JSON.parse(localStorage.getItem(USER_SESS_KEY) || 'null'); } catch {}
+    return { adm, usr };
+  }
+  function getAuthToken() {
+    const { adm, usr } = getSessions();
+    if (adm && adm.access_token) return adm.access_token;
+    if (usr && usr.access_token) return usr.access_token;
+    return '';
+  }
+  function canManagePost(p) {
+    if (!p) return false;
+    const { adm, usr } = getSessions();
+    if (adm && adm.access_token) return true; // Admin can manage any post
+    if (!usr || !usr.user) return false;
+    const uid = usr.user.id;
+    let local = {};
+    try { local = JSON.parse(localStorage.getItem('taboka_profile_' + uid) || '{}') || {}; } catch {}
+    const meta = usr.user.user_metadata || {};
+    const myName = norm(local.name || meta.taboka_name || meta.full_name || meta.name);
+    const myIg = norm(local.ig || meta.taboka_ig);
+    const parts = String(p.student || '').split('||');
+    const pName = norm(parts[0]);
+    const pIg = norm(parts[1]);
+    return Boolean((myIg && pIg && myIg === pIg) || (myName && pName && myName === pName));
+  }
+  function findProject(pid) {
+    if (typeof projects === 'undefined' || !Array.isArray(projects)) return null;
+    return projects.find((x) => String(x.id) === String(pid)) || null;
+  }
+
+  function resizeToWebp(file) {
+    return new Promise((res, rej) => {
+      const fr = new FileReader();
+      fr.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxSide = 1400;
+          let w = img.width, h = img.height;
+          const r = Math.min(maxSide / w, maxSide / h, 1);
+          w = Math.round(w * r); h = Math.round(h * r);
+          const c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          c.getContext('2d').drawImage(img, 0, 0, w, h);
+          try {
+            const wp = c.toDataURL('image/webp', 0.8);
+            if (wp && wp.startsWith('data:image/webp')) { res(wp); return; }
+          } catch {}
+          res(c.toDataURL('image/jpeg', 0.82));
+        };
+        img.onerror = rej; img.src = fr.result;
+      };
+      fr.onerror = rej; fr.readAsDataURL(file);
+    });
+  }
+
+  async function tryUploadStorage(dataUrl) {
+    const token = getAuthToken();
+    if (!token) return dataUrl;
+    try {
+      const blob = await (await fetch(dataUrl)).blob();
+      const ext = blob.type.includes('webp') ? 'webp' : 'jpg';
+      const fname = 'post_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7) + '.' + ext;
+      const res = await fetch(SUPA_BASE + '/storage/v1/object/' + BUCKET + '/' + fname, {
+        method: 'POST',
+        headers: {
+          apikey: SUPA_ANON,
+          Authorization: 'Bearer ' + token,
+          'Content-Type': blob.type || 'image/webp',
+          'x-upsert': 'true'
+        },
+        body: blob
+      });
+      if (res.ok) {
+        return SUPA_BASE + '/storage/v1/object/public/' + BUCKET + '/' + fname;
+      }
+    } catch {}
+    return dataUrl;
+  }
+
+  function renderDraftImages() {
+    if (!peGrid) return;
+    if (!draftImages.length) {
+      peGrid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:rgba(242,237,228,0.5);font-size:12px;padding:16px;">لا توجد صور — أضف صورة واحدة على الأقل.</div>';
+      return;
+    }
+    peGrid.innerHTML = draftImages.map((src, i) => `
+      <div class="pe-img-card" data-pe-idx="${i}">
+        <button type="button" class="pe-img-del" data-pe-del="${i}" aria-label="حذف الصورة">×</button>
+        <img src="${String(src || '').replace(/"/g, '&quot;')}" alt="">
+      </div>
+    `).join('');
+    peGrid.querySelectorAll('.pe-img-card img').forEach((img) => {
+      const s = img.getAttribute('src') || '';
+      if (!s || s === 'null' || s === 'undefined' || s.length < 20) {
+        img.closest('.pe-img-card').classList.add('is-bad');
+      }
+      img.addEventListener('error', () => {
+        const card = img.closest('.pe-img-card');
+        if (card) card.classList.add('is-bad');
+      });
+    });
+    peGrid.querySelectorAll('[data-pe-del]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-pe-del'));
+        draftImages.splice(idx, 1);
+        renderDraftImages();
+      });
+    });
+  }
+
+  function openEditor(pid) {
+    const p = findProject(pid);
+    if (!p || !peModal) return;
+    currentPid = pid;
+    delArmed = false;
+    if (peDelBtn) {
+      peDelBtn.classList.remove('armed');
+      peDelBtn.textContent = 'حذف المنشور';
+    }
+    if (peTitle) peTitle.value = p.title || '';
+    if (peDesc) peDesc.value = p.desc || p.description || '';
+    draftImages = Array.isArray(p.images) ? p.images.slice() : [];
+    renderDraftImages();
+    peModal.classList.add('open');
+  }
+
+  function closeEditor() {
+    if (peModal) peModal.classList.remove('open');
+  }
+
+  // Wrap openProjectDetail so #pd-edit-post-btn always tracks the opened post
+  if (typeof window.openProjectDetail === 'function') {
+    const _origPd = window.openProjectDetail;
+    window.openProjectDetail = function(pid) {
+      currentPid = pid;
+      const r = _origPd.apply(this, arguments);
+      const p = findProject(pid);
+      if (editBtn) editBtn.classList.toggle('show', canManagePost(p));
+      return r;
+    };
+  }
+
+  if (editBtn) editBtn.addEventListener('click', () => { if (currentPid) openEditor(currentPid); });
+  if (peClose) peClose.addEventListener('click', closeEditor);
+  if (peModal) peModal.addEventListener('click', (e) => { if (e.target === peModal) closeEditor(); });
+
+  if (peAddBtn && peImgIn) {
+    peAddBtn.addEventListener('click', () => peImgIn.click());
+    peImgIn.addEventListener('change', async () => {
+      const files = Array.from(peImgIn.files || []);
+      if (!files.length) return;
+      peAddBtn.textContent = 'جاري تجهيز ورفع الصور...';
+      peAddBtn.disabled = true;
+      for (const f of files) {
+        try {
+          const wp = await resizeToWebp(f);
+          const finalUrl = await tryUploadStorage(wp);
+          draftImages.push(finalUrl);
+        } catch {}
+      }
+      peAddBtn.textContent = '+ إضافة صور جديدة للمنشور';
+      peAddBtn.disabled = false;
+      peImgIn.value = '';
+      renderDraftImages();
+    });
+  }
+
+  if (peSaveBtn) {
+    peSaveBtn.addEventListener('click', async () => {
+      const p = findProject(currentPid);
+      if (!p) return;
+      const nextTitle = (peTitle.value || '').trim() || p.title;
+      const nextDesc = (peDesc.value || '').trim();
+      const nextImages = draftImages.filter(Boolean);
+      const token = getAuthToken();
+
+      peSaveBtn.disabled = true;
+      peSaveBtn.textContent = 'جاري الحفظ...';
+
+      if (token) {
+        try {
+          await fetch(SUPA_BASE + '/rest/v1/projects?id=eq.' + encodeURIComponent(p.id), {
+            method: 'PATCH',
+            headers: {
+              apikey: SUPA_ANON,
+              Authorization: 'Bearer ' + token,
+              'Content-Type': 'application/json',
+              Prefer: 'return=minimal'
+            },
+            body: JSON.stringify({
+              title: nextTitle,
+              desc: nextDesc,
+              images: nextImages
+            })
+          });
+        } catch {}
+      }
+
+      p.title = nextTitle;
+      p.desc = nextDesc;
+      p.images = nextImages;
+      try { if (typeof saveProjects === 'function') saveProjects(projects); } catch {}
+      try { if (typeof renderProjects === 'function') renderProjects(); } catch {}
+
+      peSaveBtn.disabled = false;
+      peSaveBtn.textContent = 'حفظ التعديلات';
+      closeEditor();
+      if (typeof window.openProjectDetail === 'function') window.openProjectDetail(p.id);
+      if (typeof toast === 'function') toast('تم حفظ تعديلات المنشور ✓');
+    });
+  }
+
+  if (peDelBtn) {
+    peDelBtn.addEventListener('click', async () => {
+      const p = findProject(currentPid);
+      if (!p) return;
+      if (!delArmed) {
+        delArmed = true;
+        peDelBtn.classList.add('armed');
+        peDelBtn.textContent = 'تأكيد الحذف؟';
+        return;
+      }
+      const token = getAuthToken();
+      peDelBtn.disabled = true;
+      if (token) {
+        try {
+          await fetch(SUPA_BASE + '/rest/v1/projects?id=eq.' + encodeURIComponent(p.id), {
+            method: 'DELETE',
+            headers: {
+              apikey: SUPA_ANON,
+              Authorization: 'Bearer ' + token
+            }
+          });
+        } catch {}
+      }
+      if (typeof projects !== 'undefined' && Array.isArray(projects)) {
+        const idx = projects.findIndex((x) => String(x.id) === String(p.id));
+        if (idx !== -1) projects.splice(idx, 1);
+      }
+      try { if (typeof saveProjects === 'function') saveProjects(projects); } catch {}
+      try { if (typeof renderProjects === 'function') renderProjects(); } catch {}
+      peDelBtn.disabled = false;
+      delArmed = false;
+      closeEditor();
+      const pdm = document.getElementById('pd-modal');
+      if (pdm) pdm.classList.remove('open');
+      if (typeof toast === 'function') toast('تم حذف المنشور ✓');
+    });
+  }
+
+  // Expose helper globally for debugging/quick launch
+  window.openPostEditor = openEditor;
 })();
 </script>
 
