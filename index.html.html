@@ -8049,6 +8049,314 @@ nav.tabs .tab {
   cursor: pointer;
 }
 
+
+/* =========================================================
+   TABOKA STUDIO TOOLS BAR + SCALE CALCULATOR (#sc-modal)
+   ========================================================= */
+.tb-tools-bar {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 8px !important;
+  width: 100% !important;
+  max-width: 760px !important;
+  margin: 8px auto 4px !important;
+  padding: 0 14px !important;
+}
+.tb-tool-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  height: 42px !important;
+  padding: 0 10px !important;
+  border-radius: 14px !important;
+  background: #151513 !important;
+  border: 1px solid rgba(242, 237, 228, 0.12) !important;
+  color: #F2EDE4 !important;
+  font-family: 'IBM Plex Sans Arabic', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  transition: transform 0.14s ease, border-color 0.16s ease, background 0.16s ease !important;
+  white-space: nowrap !important;
+}
+.tb-tool-pill:active {
+  transform: scale(0.97) !important;
+  border-color: rgba(201, 74, 41, 0.55) !important;
+  background: rgba(201, 74, 41, 0.12) !important;
+}
+.tb-tool-pill.is-accent {
+  border-color: rgba(201, 74, 41, 0.42) !important;
+  background: rgba(201, 74, 41, 0.11) !important;
+}
+
+/* Scale Calculator Modal (#sc-modal) */
+#sc-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1590;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(5, 5, 4, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+#sc-modal.open { display: flex; }
+@media (min-width: 640px) {
+  #sc-modal { align-items: center; padding: 20px; }
+}
+.sc-sheet {
+  width: 100%;
+  max-width: 520px;
+  max-height: 92dvh;
+  display: flex;
+  flex-direction: column;
+  background: #141412;
+  border: 1px solid rgba(242, 237, 228, 0.12);
+  border-radius: 22px 22px 0 0;
+  overflow: hidden;
+  direction: rtl;
+  box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.7);
+}
+@media (min-width: 640px) {
+  .sc-sheet { border-radius: 22px; }
+}
+.sc-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 16px;
+  background: #141412;
+  border-bottom: 1px solid rgba(242, 237, 228, 0.08);
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #F2EDE4;
+  flex-shrink: 0;
+}
+.sc-x {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: rgba(242, 237, 228, 0.07);
+  border: 1px solid rgba(242, 237, 228, 0.14);
+  color: #F2EDE4;
+  font-size: 18px;
+  cursor: pointer;
+}
+.sc-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 14px 16px calc(22px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.sc-modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 13px;
+  background: rgba(242, 237, 228, 0.045);
+  border: 1px solid rgba(242, 237, 228, 0.08);
+}
+.sc-mode-btn {
+  height: 38px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: rgba(242, 237, 228, 0.62);
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+.sc-mode-btn.active {
+  background: #C94A29;
+  color: #F2EDE4;
+}
+.sc-input-row {
+  display: grid;
+  grid-template-columns: 1fr 98px;
+  gap: 8px;
+}
+.sc-num-in, .sc-unit-sel {
+  height: 48px;
+  border-radius: 13px;
+  background: #1C1B19;
+  border: 1px solid rgba(242, 237, 228, 0.15);
+  color: #F2EDE4;
+  font-family: 'Space Grotesk', 'IBM Plex Sans Arabic', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  padding: 0 13px;
+  outline: none;
+}
+.sc-unit-sel {
+  font-size: 14px;
+  font-weight: 600;
+}
+.sc-num-in:focus, .sc-unit-sel:focus { border-color: #C94A29; }
+.sc-lbl {
+  display: block;
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(242, 237, 228, 0.56);
+  margin-bottom: 5px;
+}
+.sc-chips {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+.sc-chip {
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(242, 237, 228, 0.05);
+  border: 1px solid rgba(242, 237, 228, 0.1);
+  color: rgba(242, 237, 228, 0.8);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  direction: ltr;
+  cursor: pointer;
+}
+.sc-chip.active {
+  background: rgba(201, 74, 41, 0.22);
+  border-color: #C94A29;
+  color: #F2EDE4;
+}
+.sc-result-box {
+  border-radius: 18px;
+  background: linear-gradient(155deg, rgba(201, 74, 41, 0.16) 0%, rgba(28, 27, 25, 0.95) 68%);
+  border: 1px solid rgba(201, 74, 41, 0.38);
+  padding: 15px 14px;
+  text-align: center;
+}
+.sc-res-main {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: #F2EDE4;
+  direction: ltr;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.sc-res-sub {
+  margin-top: 8px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.sc-res-pill {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(16, 16, 15, 0.65);
+  border: 1px solid rgba(242, 237, 228, 0.12);
+  color: rgba(242, 237, 228, 0.88);
+  font-family: 'Space Grotesk', 'IBM Plex Sans Arabic', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  direction: ltr;
+}
+.sc-ruler {
+  margin-top: 12px;
+  height: 22px;
+  border-radius: 4px;
+  background: rgba(242, 237, 228, 0.08);
+  border: 1px solid rgba(242, 237, 228, 0.16);
+  position: relative;
+  overflow: hidden;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(242, 237, 228, 0.38) 0px,
+    rgba(242, 237, 228, 0.38) 1px,
+    transparent 1px,
+    transparent 10%
+  );
+}
+.sc-ruler-fill {
+  height: 100%;
+  background: rgba(201, 74, 41, 0.65);
+  border-inline-end: 2px solid #F2EDE4;
+  width: 40%;
+  transition: width 0.2s ease;
+}
+.sc-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.sc-preset {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(242, 237, 228, 0.045);
+  border: 1px solid rgba(242, 237, 228, 0.1);
+  color: rgba(242, 237, 228, 0.78);
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sc-copy-btn {
+  margin-top: 10px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(242, 237, 228, 0.2);
+  background: rgba(16, 16, 15, 0.72);
+  color: #F2EDE4;
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+
+/* TABOKA V6: SOLO SCALE BAR + NAV JURY POLISH */
+.tb-tools-bar.tb-tools-solo {
+  display: block !important;
+  grid-template-columns: none !important;
+}
+.tb-scale-hero {
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  height: 46px !important;
+  padding: 0 14px !important;
+  border-radius: 15px !important;
+  background: linear-gradient(135deg, rgba(201, 74, 41, 0.14) 0%, #151513 70%) !important;
+  border: 1px solid rgba(201, 74, 41, 0.38) !important;
+}
+.tb-scale-l {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #F2EDE4;
+}
+.tb-scale-tag {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  direction: ltr;
+  color: rgba(242, 237, 228, 0.72);
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(14, 14, 13, 0.55);
+  border: 1px solid rgba(242, 237, 228, 0.12);
+}
+#nav-jury-btn {
+  color: #F2B5A3 !important;
+}
+
 </style>
 </head>
 <body class="locked">
@@ -8098,11 +8406,19 @@ nav.tabs .tab {
         <span class="tab-count ltr" id="sk-desk-count">0</span>
       </button>
       <button type="button" class="tab" data-tab="submit">ضيف طابوگتك</button>
+      <button type="button" class="tab" id="nav-jury-btn">شيت الجوري</button>
       <button type="button" class="tab" data-tab="contact">دگ الباب</button>
       <span id="tab-indicator" aria-hidden="true"></span>
     </nav>
   </div>
 </header>
+<div class="tb-tools-bar tb-tools-solo" aria-label="أدوات طابوگة">
+  <button type="button" class="tb-tool-pill is-accent tb-scale-hero" id="sc-open-home">
+    <span class="tb-scale-l">📏 <span>حاسبة السكيل والماكيت</span></span>
+    <span class="tb-scale-tag">1:50 · 1:100 · حر</span>
+  </button>
+</div>
+
 <div id="asatwa-solo-cta" class="asatwa-solo-cta">
   <button type="button" class="asatwa-solo-btn" data-open-asatwa="1">
     <span class="asatwa-solo-l">
@@ -12813,6 +13129,7 @@ populateProjUniFilter();
       </div>
       <button type="button" id="igp-my-prof-btn" class="igp-btn-main" style="width:100%;margin-bottom:8px;background:linear-gradient(135deg,#C94A29,#9E361B);">عرض بروفايلي (My Profile)</button>
       <button type="button" id="jb-open-acct" class="jb-launch-btn">📐 مولّد شيت الجوري (بوستر جاهز للطباعة)</button>
+      <button type="button" id="sc-open-acct" class="jb-launch-btn" style="margin-top:8px;">📏 حاسبة السكيل والماكيت (Scale Calculator)</button>
       <div class="igp-actions">
         <button type="button" id="igp-post-btn" class="igp-btn-main">+ انشر بوست جديد</button>
         <button type="button" id="igp-link-btn" class="igp-btn-sec">🔗 رابط حسابي</button>
@@ -16587,6 +16904,249 @@ populateProjUniFilter();
         if (typeof toast === 'function') toast('تم تحميل شيت الجوري ✓');
       } catch {
         if (typeof toast === 'function') toast('تعذّر التحميل — جرّب لقطة شاشة');
+      }
+    });
+  }
+})();
+</script>
+
+
+<div id="sc-modal" role="dialog" aria-modal="true" aria-label="حاسبة السكيل والماكيت">
+  <div class="sc-sheet">
+    <div class="sc-hd">
+      <span>📏 حاسبة السكيل والماكيت — TABOKA</span>
+      <button type="button" class="sc-x" id="sc-close" aria-label="إغلاق">×</button>
+    </div>
+    <div class="sc-body">
+      <div class="sc-modes">
+        <button type="button" class="sc-mode-btn active" data-scmode="toModel">حقيقي ← ماكيت/رسم</button>
+        <button type="button" class="sc-mode-btn" data-scmode="toReal">ماكيت/رسم ← حقيقي</button>
+      </div>
+
+      <div>
+        <label class="sc-lbl" id="sc-val-lbl" for="sc-val">الطول الحقيقي</label>
+        <div class="sc-input-row">
+          <input type="number" inputmode="decimal" step="any" min="0" id="sc-val" class="sc-num-in" value="3">
+          <select id="sc-unit" class="sc-unit-sel">
+            <option value="m" selected>متر (m)</option>
+            <option value="cm">سم (cm)</option>
+            <option value="mm">ملم (mm)</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label class="sc-lbl" for="sc-width-val">العرض (اختياري — لحساب المساحة m² / cm²)</label>
+        <input type="number" inputmode="decimal" step="any" min="0" id="sc-width-val" class="sc-num-in" style="width:100%;" placeholder="اتركه فارغ للطول فقط">
+      </div>
+
+      <div>
+        <label class="sc-lbl">اختر المقياس (Scale)</label>
+        <div class="sc-chips" id="sc-chips">
+          <button type="button" class="sc-chip" data-sc="20">1:20</button>
+          <button type="button" class="sc-chip" data-sc="25">1:25</button>
+          <button type="button" class="sc-chip active" data-sc="50">1:50</button>
+          <button type="button" class="sc-chip" data-sc="75">1:75</button>
+          <button type="button" class="sc-chip" data-sc="100">1:100</button>
+          <button type="button" class="sc-chip" data-sc="200">1:200</button>
+          <button type="button" class="sc-chip" data-sc="250">1:250</button>
+          <button type="button" class="sc-chip" data-sc="500">1:500</button>
+          <button type="button" class="sc-chip" data-sc="1000">1:1000</button>
+          <input type="number" inputmode="numeric" min="1" id="sc-custom" class="sc-chip" placeholder="1:?" style="text-align:center;background:#1C1B19;padding:0 4px;">
+        </div>
+      </div>
+
+      <div class="sc-result-box">
+        <div class="sc-res-main" id="sc-res-main">6.00 cm</div>
+        <div class="sc-res-sub">
+          <span class="sc-res-pill" id="sc-res-mm">60.0 mm</span>
+          <span class="sc-res-pill" id="sc-res-m">0.060 m</span>
+          <span class="sc-res-pill" id="sc-res-area" style="display:none;"></span>
+        </div>
+        <div class="sc-ruler"><div class="sc-ruler-fill" id="sc-ruler-fill"></div></div>
+        <button type="button" class="sc-copy-btn" id="sc-copy-btn">نسخ النتيجة</button>
+      </div>
+
+      <div>
+        <span class="sc-lbl">أبعاد معمارية سريعة (اضغط للحساب فوراً)</span>
+        <div class="sc-presets">
+          <button type="button" class="sc-preset" data-pv="0.9" data-pu="m">عرض باب 0.9م</button>
+          <button type="button" class="sc-preset" data-pv="1.2" data-pu="m">عرض سلم 1.2م</button>
+          <button type="button" class="sc-preset" data-pv="1.5" data-pu="m">عرض ممر 1.5م</button>
+          <button type="button" class="sc-preset" data-pv="3" data-pu="m">ارتفاع طابق 3م</button>
+          <button type="button" class="sc-preset" data-pv="4" data-pu="m">ارتفاع قاعة 4م</button>
+          <button type="button" class="sc-preset" data-pv="5" data-pu="m">موقف سيارة 5م</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* TABOKA SCALE CALCULATOR JS */
+(function() {
+  const modal = document.getElementById('sc-modal');
+  const closeBtn = document.getElementById('sc-close');
+  const valIn = document.getElementById('sc-val');
+  const widthIn = document.getElementById('sc-width-val');
+  const unitSel = document.getElementById('sc-unit');
+  const valLbl = document.getElementById('sc-val-lbl');
+  const customIn = document.getElementById('sc-custom');
+  const resMain = document.getElementById('sc-res-main');
+  const resMm = document.getElementById('sc-res-mm');
+  const resM = document.getElementById('sc-res-m');
+  const resArea = document.getElementById('sc-res-area');
+  const rulerFill = document.getElementById('sc-ruler-fill');
+  const copyBtn = document.getElementById('sc-copy-btn');
+
+  let mode = 'toModel';
+  let scale = 50;
+
+  function toMeters(v, u) {
+    if (u === 'cm') return v / 100;
+    if (u === 'mm') return v / 1000;
+    return v;
+  }
+
+  function fmt(n, d) {
+    if (!Number.isFinite(n)) return '0';
+    return n >= 1000 ? n.toFixed(1) : n.toFixed(d);
+  }
+
+  function calc() {
+    const raw = parseFloat(valIn.value);
+    const rawW = parseFloat(widthIn.value);
+    const u = unitSel.value;
+    const s = Math.max(1, Number(scale) || 50);
+
+    if (!Number.isFinite(raw) || raw < 0) {
+      resMain.textContent = '0 cm';
+      resMm.textContent = '0 mm';
+      resM.textContent = '0 m';
+      resArea.style.display = 'none';
+      if (rulerFill) rulerFill.style.width = '0%';
+      return;
+    }
+
+    const inputM = toMeters(raw, u);
+    const outM = mode === 'toModel' ? (inputM / s) : (inputM * s);
+    const outCm = outM * 100;
+    const outMm = outM * 1000;
+
+    if (mode === 'toModel') {
+      resMain.textContent = fmt(outCm, 2) + ' cm';
+      resMm.textContent = fmt(outMm, 1) + ' mm';
+      resM.textContent = fmt(outM, 3) + ' m';
+    } else {
+      resMain.textContent = fmt(outM, 2) + ' m';
+      resMm.textContent = fmt(outCm, 1) + ' cm';
+      resM.textContent = fmt(outMm, 0) + ' mm';
+    }
+
+    if (Number.isFinite(rawW) && rawW > 0) {
+      const wM = toMeters(rawW, u);
+      const outWM = mode === 'toModel' ? (wM / s) : (wM * s);
+      if (mode === 'toModel') {
+        const cm2 = (outM * 100) * (outWM * 100);
+        resArea.textContent = 'المساحة: ' + fmt(cm2, 1) + ' cm²';
+      } else {
+        const m2 = outM * outWM;
+        resArea.textContent = 'المساحة: ' + fmt(m2, 2) + ' m²';
+      }
+      resArea.style.display = 'inline-block';
+    } else {
+      resArea.style.display = 'none';
+    }
+
+    if (rulerFill) {
+      const pct = Math.min(100, Math.max(4, mode === 'toModel' ? (outCm / 15) * 100 : (outM / 10) * 100));
+      rulerFill.style.width = pct.toFixed(1) + '%';
+    }
+  }
+
+  function openSc() {
+    const am = document.getElementById('acct-modal');
+    if (am) am.classList.remove('open');
+    calc();
+    if (modal) modal.classList.add('open');
+  }
+
+  ['sc-open-home', 'sc-open-acct'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('click', openSc);
+  });
+
+  // Also wire the home-bar Jury Sheet shortcut button
+  const jbHomeV2 = document.getElementById('nav-jury-btn');
+  if (jbHomeV2) {
+    jbHomeV2.addEventListener('click', () => {
+      const orig = document.getElementById('jb-open-acct');
+      if (orig) orig.click();
+      else {
+        const jm = document.getElementById('jb-modal');
+        if (jm) jm.classList.add('open');
+      }
+    });
+  }
+
+  if (closeBtn) closeBtn.addEventListener('click', () => modal.classList.remove('open'));
+  if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+
+  document.querySelectorAll('#sc-modal .sc-mode-btn').forEach((b) => {
+    b.addEventListener('click', () => {
+      mode = b.getAttribute('data-scmode') || 'toModel';
+      document.querySelectorAll('#sc-modal .sc-mode-btn').forEach((x) => x.classList.toggle('active', x === b));
+      valLbl.textContent = mode === 'toModel' ? 'الطول الحقيقي' : 'القياس على الرسم أو الماكيت';
+      unitSel.value = mode === 'toModel' ? 'm' : 'cm';
+      calc();
+    });
+  });
+
+  document.querySelectorAll('#sc-chips button.sc-chip').forEach((b) => {
+    b.addEventListener('click', () => {
+      scale = Number(b.getAttribute('data-sc')) || 50;
+      if (customIn) customIn.value = '';
+      document.querySelectorAll('#sc-chips button.sc-chip').forEach((x) => x.classList.toggle('active', x === b));
+      calc();
+    });
+  });
+
+  if (customIn) {
+    customIn.addEventListener('input', () => {
+      const v = parseFloat(customIn.value);
+      if (Number.isFinite(v) && v >= 1) {
+        scale = v;
+        document.querySelectorAll('#sc-chips button.sc-chip').forEach((x) => x.classList.remove('active'));
+        calc();
+      }
+    });
+  }
+
+  document.querySelectorAll('#sc-modal .sc-preset').forEach((p) => {
+    p.addEventListener('click', () => {
+      mode = 'toModel';
+      document.querySelectorAll('#sc-modal .sc-mode-btn').forEach((x) => x.classList.toggle('active', x.getAttribute('data-scmode') === 'toModel'));
+      valLbl.textContent = 'الطول الحقيقي';
+      valIn.value = p.getAttribute('data-pv');
+      unitSel.value = p.getAttribute('data-pu') || 'm';
+      widthIn.value = '';
+      calc();
+    });
+  });
+
+  [valIn, widthIn, unitSel].forEach((el) => {
+    if (el) el.addEventListener('input', calc);
+    if (el) el.addEventListener('change', calc);
+  });
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      const text = `${resMain.textContent} (${resMm.textContent}) — 1:${scale}`;
+      try {
+        await navigator.clipboard.writeText(text);
+        if (typeof toast === 'function') toast('تم نسخ القياس: ' + text);
+      } catch {
+        if (typeof toast === 'function') toast(text);
       }
     });
   }
