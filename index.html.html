@@ -7189,6 +7189,614 @@ nav.tabs .tab-count {
   color: #fff;
 }
 
+
+/* =========================================================
+   TABOKA V3 POLISH: FEED FIX + IG-STYLE TABOKA CARD FOOTER
+   ========================================================= */
+
+/* 1) FIX #tp-modal المشاريع (Feed) horizontal row layout (beats older column !important rule!) */
+#tp-modal .tp-posts-grid.is-feed-mode {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  padding: 12px 14px 20px !important;
+  direction: rtl !important;
+}
+#tp-modal .tp-posts-grid.is-feed-mode .tp-feed-card {
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  padding: 10px !important;
+  margin: 0 !important;
+  border-radius: 16px !important;
+  background: rgba(242, 237, 228, 0.04) !important;
+  border: 1px solid rgba(242, 237, 228, 0.09) !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  text-align: right !important;
+  direction: rtl !important;
+}
+#tp-modal .tp-posts-grid.is-feed-mode .tp-feed-card:active {
+  background: rgba(242, 237, 228, 0.08) !important;
+  border-color: rgba(201, 74, 41, 0.45) !important;
+}
+#tp-modal .tp-posts-grid.is-feed-mode .tp-feed-img {
+  flex: 0 0 82px !important;
+  width: 82px !important;
+  height: 82px !important;
+  min-width: 82px !important;
+  max-width: 82px !important;
+  aspect-ratio: 1 / 1 !important;
+  margin: 0 !important;
+  border-radius: 12px !important;
+  object-fit: cover !important;
+  display: block !important;
+  background: #1A1917 !important;
+}
+#tp-modal .tp-posts-grid.is-feed-mode .tp-feed-meta {
+  flex: 1 1 0% !important;
+  min-width: 0 !important;
+  width: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  text-align: right !important;
+}
+#tp-modal .tp-posts-grid.is-feed-mode .tp-feed-title {
+  width: 100% !important;
+  font-family: 'IBM Plex Sans Arabic', 'Space Grotesk', sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: #F2EDE4 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  text-align: right !important;
+}
+#tp-modal .tp-posts-grid.is-feed-mode .tp-feed-sub {
+  width: 100% !important;
+  font-family: 'IBM Plex Sans Arabic', sans-serif !important;
+  font-size: 11.5px !important;
+  color: rgba(242, 237, 228, 0.56) !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  text-align: right !important;
+}
+#tp-modal .tp-posts-grid.is-feed-mode .tp-feed-bricks {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 3px 10px !important;
+  border-radius: 999px !important;
+  background: rgba(201, 74, 41, 0.16) !important;
+  color: #E8967E !important;
+  font-family: 'Space Grotesk', sans-serif !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+}
+
+/* 2) Instagram-inspired TABOKA card footer (.card-ft) — sleek, minimal, tactile */
+.card-ft {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: 6px !important;
+  padding: 10px 12px 12px !important;
+  margin-top: 8px !important;
+  border-top: 1px solid rgba(242, 237, 228, 0.08) !important;
+  background: transparent !important;
+}
+.card-ft .clap-btn,
+.card-ft .fav-btn,
+.card-ft .cmt-quick-btn,
+.card-ft .ig-card-mini-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  padding: 0 9px !important;
+  border-radius: 999px !important;
+  background: rgba(242, 237, 228, 0.04) !important;
+  border: 1px solid rgba(242, 237, 228, 0.08) !important;
+  color: rgba(242, 237, 228, 0.85) !important;
+  font-family: 'Space Grotesk', 'IBM Plex Sans Arabic', sans-serif !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease, color 0.16s ease !important;
+}
+.card-ft .clap-btn:active,
+.card-ft .fav-btn:active,
+.card-ft .cmt-quick-btn:active {
+  transform: scale(0.9) !important;
+}
+.card-ft .clap-btn.active {
+  background: rgba(201, 74, 41, 0.18) !important;
+  border-color: rgba(201, 74, 41, 0.55) !important;
+  color: #F2A58E !important;
+}
+.card-ft .fav-btn.active,
+.card-ft .fav-btn[aria-pressed="true"] {
+  background: rgba(201, 74, 41, 0.16) !important;
+  border-color: rgba(201, 74, 41, 0.48) !important;
+  color: #F2EDE4 !important;
+}
+.card-ft .details-btn,
+.card-ft .det-btn,
+.card-ft button:not(.clap-btn):not(.fav-btn):not(.cmt-quick-btn):not(.ig-card-mini-btn) {
+  border-radius: 999px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  padding: 6px 12px !important;
+  height: 34px !important;
+  border-color: rgba(242, 237, 228, 0.14) !important;
+}
+.card-ft .card-date,
+.card-ft time,
+.card-ft > span:last-child {
+  margin-inline-start: auto !important;
+  font-family: 'Space Grotesk', sans-serif !important;
+  font-size: 11px !important;
+  color: rgba(242, 237, 228, 0.44) !important;
+  white-space: nowrap !important;
+}
+
+/* 3) Clean avatar rendering inside #dir-list (الأسطوات) */
+#dir-list .eng-av {
+  overflow: hidden !important;
+  border-radius: 14px !important;
+}
+#dir-list .eng-av img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+
+/* =========================================================
+   TABOKA V4: CLEAN DIRECTORY, FIXED CARD FOOTER, PRO COMMENTS
+   ========================================================= */
+
+/* Clean #dir-list (الأسطوات) — cohesive rounded editorial rows */
+#dir-list .ig-row-card {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 12px !important;
+  width: 100% !important;
+  padding: 10px 12px !important;
+  margin: 0 !important;
+  border-radius: 16px !important;
+  background: rgba(242, 237, 228, 0.035) !important;
+  border: 1px solid rgba(242, 237, 228, 0.08) !important;
+  text-align: right !important;
+  cursor: pointer !important;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.14s ease !important;
+}
+#dir-list .ig-row-card:active {
+  transform: scale(0.985) !important;
+  background: rgba(242, 237, 228, 0.07) !important;
+  border-color: rgba(201, 74, 41, 0.45) !important;
+}
+#dir-list .ig-row-av {
+  flex: 0 0 46px !important;
+  width: 46px !important;
+  height: 46px !important;
+  border-radius: 15px !important;
+  overflow: hidden !important;
+  background: linear-gradient(145deg, #28211E 0%, #171514 100%) !important;
+  border: 1.5px solid rgba(201, 74, 41, 0.35) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #F2EDE4 !important;
+  font-family: 'IBM Plex Sans Arabic', 'Space Grotesk', sans-serif !important;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+}
+#dir-list .ig-row-av img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+#dir-list .ig-row-info {
+  flex: 1 1 0% !important;
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 2px !important;
+}
+#dir-list .ig-row-user {
+  font-family: 'Space Grotesk', 'IBM Plex Sans Arabic', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: #F2EDE4 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 100% !important;
+}
+#dir-list .ig-row-name {
+  font-family: 'IBM Plex Sans Arabic', sans-serif !important;
+  font-size: 12px !important;
+  color: rgba(242, 237, 228, 0.56) !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 100% !important;
+}
+#dir-list .ig-row-act {
+  flex: 0 0 auto !important;
+  padding: 6px 13px !important;
+  border-radius: 999px !important;
+  background: rgba(201, 74, 41, 0.14) !important;
+  border: 1px solid rgba(201, 74, 41, 0.36) !important;
+  color: #F2B5A3 !important;
+  font-family: 'IBM Plex Sans Arabic', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+}
+
+/* Clean card footer — aligned icons & zero overflow on 390px iPhone */
+.card-ft {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 6px !important;
+  flex-wrap: nowrap !important;
+  padding: 10px 10px 12px !important;
+  margin-top: 8px !important;
+  border-top: 1px solid rgba(242, 237, 228, 0.08) !important;
+}
+.card-ft > div {
+  display: flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  flex-wrap: nowrap !important;
+  min-width: 0 !important;
+}
+.card-ft .date,
+.card-ft .card-date,
+.card-ft time {
+  margin-inline-start: 0 !important;
+  font-family: 'Space Grotesk', sans-serif !important;
+  font-size: 10.5px !important;
+  color: rgba(242, 237, 228, 0.42) !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+.card-ft .clap-btn,
+.card-ft .fav-btn,
+.card-ft .cmt-quick-btn,
+.card-ft .ig-card-mini-btn {
+  width: 34px !important;
+  min-width: 34px !important;
+  height: 34px !important;
+  padding: 0 6px !important;
+  border-radius: 999px !important;
+  background: rgba(242, 237, 228, 0.045) !important;
+  border: 1px solid rgba(242, 237, 228, 0.1) !important;
+  color: rgba(242, 237, 228, 0.88) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  flex-shrink: 0 !important;
+}
+.card-ft .clap-btn {
+  width: auto !important;
+  padding: 0 9px !important;
+}
+
+/* Upgraded Comment Bubbles inside #pd-modal */
+#pd-modal .pd-cmt-item {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 10px !important;
+  padding: 11px 12px !important;
+  border-radius: 15px !important;
+  background: rgba(242, 237, 228, 0.04) !important;
+  border: 1px solid rgba(242, 237, 228, 0.08) !important;
+}
+#pd-modal .pd-cmt-av {
+  flex: 0 0 32px !important;
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+  background: rgba(201, 74, 41, 0.2) !important;
+  border: 1px solid rgba(201, 74, 41, 0.35) !important;
+  color: #F2EDE4 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+#pd-modal .pd-cmt-av img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+#pd-modal .pd-cmt-content {
+  flex: 1 1 0% !important;
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+}
+#pd-modal .pd-cmt-author {
+  font-family: 'IBM Plex Sans Arabic', 'Space Grotesk', sans-serif !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  color: #F2B5A3 !important;
+}
+#pd-modal .pd-cmt-text {
+  font-family: 'IBM Plex Sans Arabic', sans-serif !important;
+  font-size: 13.5px !important;
+  line-height: 1.55 !important;
+  color: #F2EDE4 !important;
+  word-break: break-word !important;
+}
+
+
+/* =====================================================================
+   TABOKA HARMONY DESIGN SYSTEM — ONE COHESIVE STUDIO LANGUAGE
+   ===================================================================== */
+:root {
+  --tb-bg: #0E0E0D;
+  --tb-surface: #151513;
+  --tb-surface-2: #1C1B19;
+  --tb-border: rgba(242, 237, 228, 0.085);
+  --tb-border-strong: rgba(242, 237, 228, 0.16);
+  --tb-text: #F2EDE4;
+  --tb-muted: rgba(242, 237, 228, 0.58);
+  --tb-terra: #C94A29;
+  --tb-terra-soft: rgba(201, 74, 41, 0.14);
+  --tb-terra-line: rgba(201, 74, 41, 0.4);
+  --tb-r-sheet: 22px;
+  --tb-r-card: 18px;
+  --tb-r-ctrl: 12px;
+  --tb-r-pill: 999px;
+}
+
+/* Base calm canvas & smooth font rendering */
+html, body {
+  background-color: var(--tb-bg) !important;
+  color: var(--tb-text) !important;
+  font-family: 'IBM Plex Sans Arabic', 'Space Grotesk', system-ui, sans-serif !important;
+  -webkit-font-smoothing: antialiased !important;
+  text-rendering: optimizeLegibility !important;
+}
+
+/* Unified Top Header & Navigation Tabs */
+header.top, header {
+  background: rgba(14, 14, 13, 0.88) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border-bottom: 1px solid var(--tb-border) !important;
+}
+nav.tabs {
+  gap: 6px !important;
+  padding: 8px 12px !important;
+  scrollbar-width: none !important;
+}
+nav.tabs::-webkit-scrollbar { display: none !important; }
+nav.tabs .tab {
+  border-radius: var(--tb-r-pill) !important;
+  border: 1px solid transparent !important;
+  font-family: 'IBM Plex Sans Arabic', sans-serif !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  padding: 7px 13px !important;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease !important;
+}
+nav.tabs .tab.active,
+nav.tabs .tab[aria-selected="true"] {
+  background: var(--tb-terra-soft) !important;
+  border-color: var(--tb-terra-line) !important;
+  color: var(--tb-text) !important;
+}
+
+/* Unified Bento Grid Cards (منو طابوگة؟) */
+.bento-grid {
+  gap: 10px !important;
+}
+.bento-grid > * {
+  border-radius: var(--tb-r-card) !important;
+  border: 1px solid var(--tb-border) !important;
+  background-color: var(--tb-surface) !important;
+  box-shadow: none !important;
+}
+
+/* Unified Solo الأسطوات Bar */
+.solo-asatwa-bar, #solo-asatwa-btn, .asatwa-solo-bar {
+  border-radius: var(--tb-r-card) !important;
+  border: 1px solid var(--tb-border-strong) !important;
+  background: var(--tb-surface) !important;
+  box-shadow: none !important;
+}
+
+/* Unified Monthly Spotlight Bar */
+#spotlight-bar {
+  border-radius: var(--tb-r-card) !important;
+  border: 1px solid var(--tb-border) !important;
+  background: var(--tb-surface) !important;
+  padding: 14px !important;
+  margin-bottom: 14px !important;
+}
+#spotlight-bar .sp-card, #spotlight-bar [class*="spot"] {
+  border-radius: 14px !important;
+}
+
+/* Unified Project Cards (.card) */
+.card {
+  background: var(--tb-surface) !important;
+  border: 1px solid var(--tb-border) !important;
+  border-radius: var(--tb-r-card) !important;
+  overflow: hidden !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28) !important;
+  margin-bottom: 16px !important;
+}
+.card .card-body {
+  padding: 14px 14px 8px !important;
+}
+.card .card-title {
+  font-family: 'IBM Plex Sans Arabic', 'Space Grotesk', sans-serif !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  color: var(--tb-text) !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.01em !important;
+}
+.card .card-desc {
+  font-family: 'IBM Plex Sans Arabic', sans-serif !important;
+  font-size: 13.5px !important;
+  line-height: 1.65 !important;
+  color: var(--tb-muted) !important;
+  margin-top: 8px !important;
+}
+.card .chip, .card .pill, .card .meta-pill {
+  border-radius: var(--tb-r-pill) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  border: 1px solid var(--tb-border) !important;
+}
+
+/* Unified Modals & Bottom Sheets (#dir-modal, #acct-modal, #tp-modal, #pd-modal, #pe-modal, #claim-modal) */
+#dir-modal .dir-sheet,
+#acct-modal .acct-sheet,
+#acct-modal .igp-sheet,
+#claim-modal .claim-sheet {
+  background: var(--tb-surface) !important;
+  border: 1px solid var(--tb-border-strong) !important;
+  border-radius: var(--tb-r-sheet) !important;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65) !important;
+}
+#dir-modal .dir-hd,
+#acct-modal .acct-hd {
+  border-bottom: 1px solid var(--tb-border) !important;
+  padding: 14px 16px !important;
+}
+
+/* Unified Circular Close Buttons everywhere */
+#dir-modal .ig-studio-x,
+#acct-modal .ig-studio-x,
+#tp-modal #tp-close,
+#pd-modal .pd-close,
+#pe-modal .pe-x {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: var(--tb-r-pill) !important;
+  background: rgba(242, 237, 228, 0.06) !important;
+  border: 1px solid var(--tb-border-strong) !important;
+  color: var(--tb-text) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  transition: background 0.15s ease, transform 0.12s ease !important;
+}
+#dir-modal .ig-studio-x:active,
+#acct-modal .ig-studio-x:active,
+#tp-modal #tp-close:active,
+#pd-modal .pd-close:active,
+#pe-modal .pe-x:active {
+  transform: scale(0.92) !important;
+}
+
+/* Unified Form Inputs & Selects (16px floor prevents iOS zoom!) */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="search"],
+textarea,
+select {
+  border-radius: var(--tb-r-ctrl) !important;
+  border-color: var(--tb-border-strong) !important;
+  font-family: 'IBM Plex Sans Arabic', 'Space Grotesk', sans-serif !important;
+  font-size: 16px !important;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--tb-terra) !important;
+  outline: none !important;
+}
+
+/* Stop ugly uppercase English distortion anywhere */
+#tp-modal .tp-handle-top,
+#dir-modal .ig-row-user,
+#acct-modal .igp-handle,
+.chip, .pill, .tab {
+  text-transform: none !important;
+}
+
+/* Unified subtle scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(242, 237, 228, 0.18) transparent;
+}
+
+
+/* TABOKA IRONCLAD MOBILE VIEWPORT FIX */
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+html, body {
+  width: 100% !important;
+  max-width: 100vw !important;
+  overflow-x: clip !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  position: relative !important;
+}
+header, header.top, nav.tabs, main, .wrap, .app, .bento-grid, #spotlight-bar {
+  max-width: 100% !important;
+}
+nav.tabs {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  max-width: 100vw !important;
+  width: 100% !important;
+}
+nav.tabs .tab {
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+}
+.bento-grid {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+}
+.bento-grid > * {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+.card, .card-body, .card-ft {
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+.solo-asatwa-bar, #solo-asatwa-btn, .asatwa-solo-bar {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
 </style>
 </head>
 <body class="locked">
@@ -15105,6 +15713,165 @@ populateProjUniFilter();
 
   // Expose helper globally for debugging/quick launch
   window.openPostEditor = openEditor;
+})();
+</script>
+
+
+
+
+
+<script>
+/* TABOKA V4 FIX JS: REAL .ig-row-av AVATARS + FIXED COMMENT BUTTON + ARABIC UI */
+(function() {
+  const USER_SESS_KEY = 'taboka_user_session_v1';
+  function norm(v) { return String(v || '').trim().replace(/^@+/, '').toLowerCase(); }
+
+  function resolveAvatar(name, handle) {
+    const tn = norm(name);
+    const th = norm(handle);
+    // 1) Custom uploaded avatar
+    try {
+      for (const k of [tn, th].filter(Boolean)) {
+        const cust = JSON.parse(localStorage.getItem('taboka_tp_custom_' + k) || '{}') || {};
+        if (cust.avatar) return cust.avatar;
+      }
+    } catch {}
+    // 2) Supabase public.profiles (Google avatar_url)
+    const remotes = Array.isArray(window.__tabokaRemoteProfiles) ? window.__tabokaRemoteProfiles : [];
+    const hit = remotes.find((rp) => {
+      const rn = norm(rp.name);
+      const rh = norm(rp.username);
+      return (th && rh && th === rh) || (tn && rn && tn === rn);
+    });
+    if (hit && hit.avatar_url) return hit.avatar_url;
+    // 3) Currently signed-in Google user
+    try {
+      const sess = JSON.parse(localStorage.getItem(USER_SESS_KEY) || 'null');
+      if (sess && sess.user) {
+        const meta = sess.user.user_metadata || {};
+        const myN = norm(meta.taboka_name || meta.full_name || meta.name);
+        const myH = norm(meta.taboka_ig);
+        if ((th && myH && th === myH) || (tn && myN && tn === myN)) {
+          return meta.avatar_url || meta.picture || '';
+        }
+      }
+    } catch {}
+    return '';
+  }
+
+  // Sync avatars AND polish labels inside #dir-list (.ig-row-card AND .eng-card!)
+  function syncDirList() {
+    const cards = document.querySelectorAll('#dir-list .ig-row-card, #dir-list .eng-card');
+    cards.forEach((card) => {
+      const raw = card.getAttribute('data-eng-raw') || '';
+      const parts = raw.split('||');
+      const name = (parts[0] || '').trim();
+      const handle = (parts[1] || '').trim();
+      const av = card.querySelector('.ig-row-av, .eng-av');
+      if (av) {
+        const url = resolveAvatar(name, handle);
+        if (url) {
+          const existing = av.querySelector('img');
+          if (!existing || existing.getAttribute('src') !== url) {
+            av.innerHTML = `<img src="${url.replace(/"/g, '&quot;')}" alt="" referrerpolicy="no-referrer">`;
+            const img = av.querySelector('img');
+            if (img) {
+              img.addEventListener('error', () => {
+                av.textContent = (name || handle || 'ط').slice(0, 1);
+              }, { once: true });
+            }
+          }
+        }
+      }
+      const act = card.querySelector('.ig-row-act');
+      if (act && act.textContent.trim().toLowerCase() === 'view') {
+        act.textContent = 'عرض';
+      }
+      const sub = card.querySelector('.ig-row-name');
+      if (sub && sub.textContent.trim() === 'TABOKA Architect') {
+        sub.textContent = 'معماري في طابوگة';
+      }
+    });
+  }
+
+  // Capture clicks on .ig-row-card too so it ALWAYS opens unified #tp-modal on top!
+  document.addEventListener('click', (e) => {
+    const card = e.target && e.target.closest ? e.target.closest('#dir-modal .ig-row-card') : null;
+    if (!card) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const raw = card.getAttribute('data-eng-raw');
+    if (raw && typeof window.openStudentPortfolio === 'function') {
+      window.openStudentPortfolio(raw);
+    }
+  }, true);
+
+  // Add Comment button cleanly using parentNode.insertBefore (never throws!)
+  function enhanceCardFooters() {
+    document.querySelectorAll('.card').forEach((card) => {
+      const ft = card.querySelector('.card-ft');
+      if (!ft || ft.querySelector('.cmt-quick-btn')) return;
+      const favBtn = ft.querySelector('.fav-btn');
+      const clapBtn = ft.querySelector('.clap-btn');
+      const anchor = clapBtn || favBtn;
+      const container = (anchor && anchor.parentNode) ? anchor.parentNode : ft;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cmt-quick-btn';
+      btn.setAttribute('aria-label', 'التعليقات');
+      btn.title = 'التعليقات';
+      btn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>';
+
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const pid = (favBtn && favBtn.getAttribute('data-fav-id')) || card.getAttribute('data-id') || '';
+        if (pid && typeof window.openProjectDetail === 'function') {
+          window.openProjectDetail(pid);
+        } else {
+          const det = card.querySelector('.det-btn, .details-btn');
+          if (det) det.click();
+          else card.click();
+        }
+        setTimeout(() => {
+          const cmt = document.getElementById('pd-comments');
+          if (cmt) cmt.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          const inp = document.getElementById('pd-cmt-in');
+          if (inp) inp.focus({ preventScroll: true });
+        }, 260);
+      });
+
+      try {
+        if (anchor && anchor.nextSibling) container.insertBefore(btn, anchor.nextSibling);
+        else container.appendChild(btn);
+      } catch {}
+    });
+  }
+
+  // Run reliably on load & on DOM changes
+  setTimeout(enhanceCardFooters, 300);
+  setTimeout(enhanceCardFooters, 1200);
+  setTimeout(enhanceCardFooters, 2600);
+  setInterval(enhanceCardFooters, 3500);
+
+  setTimeout(syncDirList, 500);
+  setTimeout(syncDirList, 1600);
+  setTimeout(syncDirList, 3200);
+  setInterval(syncDirList, 4000);
+
+  const dirListEl = document.getElementById('dir-list');
+  if (dirListEl) {
+    new MutationObserver(syncDirList).observe(dirListEl, { childList: true });
+  }
+  const dirModal = document.getElementById('dir-modal');
+  if (dirModal) {
+    new MutationObserver(() => {
+      if (dirModal.classList.contains('open')) {
+        syncDirList();
+        setTimeout(syncDirList, 350);
+      }
+    }).observe(dirModal, { attributes: true, attributeFilter: ['class'] });
+  }
 })();
 </script>
 
