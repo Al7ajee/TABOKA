@@ -5913,6 +5913,886 @@ nav.tabs .tab-count {
   color: #F2EDE4 !important;
 }
 
+
+/* TABOKA MASTER POLISH: CLAIM POSTS, SMOOTH MOTION, LTR GRID, IMG SAFETY */
+#tp-modal.is-visitor #tp-claim-btn {
+  display: none !important;
+}
+.tp-claim-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: calc(100% - 36px);
+  margin: 0 18px 14px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgba(201, 74, 41, 0.11);
+  border: 1px dashed rgba(201, 74, 41, 0.5);
+  color: #E06B4B;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tp-claim-btn:hover { background: rgba(201, 74, 41, 0.2); }
+
+/* Instagram-style LTR grid alignment so single posts start at top-left! */
+#tp-modal .tp-posts-grid:not(.is-feed-mode) {
+  direction: ltr !important;
+}
+
+/* Silky-smooth GPU transitions for Profile tabs & opening */
+@keyframes tpFadeUp {
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+#tp-modal .tp-posts-grid > * {
+  animation: tpFadeUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+#tp-modal .tp-sheet {
+  will-change: transform, opacity;
+  transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.26s ease !important;
+}
+
+/* Prevent jarring grey/black flash on carousel images */
+.slide img, .card img, .tp-post-tile img, .tp-feed-img {
+  background: linear-gradient(110deg, #161513 25%, #1E1C1A 50%, #161513 75%);
+  background-size: 200% 100%;
+}
+
+/* Claim Old Posts Modal */
+#claim-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  background: rgba(5, 5, 4, 0.86);
+  backdrop-filter: blur(10px);
+  box-sizing: border-box;
+}
+#claim-modal.open { display: flex; }
+.claim-sheet {
+  width: min(520px, 100%);
+  max-height: 82dvh;
+  display: flex;
+  flex-direction: column;
+  background: #141311;
+  border: 1px solid rgba(242, 237, 228, 0.14);
+  border-radius: 18px;
+  overflow: hidden;
+  color: #F2EDE4;
+  direction: rtl;
+}
+.claim-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(242, 237, 228, 0.09);
+}
+.claim-hd h4 { margin: 0; font-size: 15px; font-weight: 700; }
+.claim-search-wrap { padding: 10px 14px; border-bottom: 1px solid rgba(242, 237, 228, 0.07); }
+.claim-search {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #0B0B0A;
+  border: 1px solid rgba(242, 237, 228, 0.16);
+  color: #F2EDE4;
+  font-size: 16px;
+  font-family: inherit;
+}
+.claim-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.claim-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px;
+  border-radius: 11px;
+  background: #0D0D0C;
+  border: 1px solid rgba(242, 237, 228, 0.1);
+}
+.claim-row img {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #1B1A18;
+}
+.claim-row-info { flex: 1; min-width: 0; }
+.claim-row-t {
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.claim-row-s {
+  font-size: 11px;
+  color: rgba(242, 237, 228, 0.6);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.claim-do-btn {
+  flex-shrink: 0;
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: none;
+  background: #C94A29;
+  color: #F2EDE4;
+  font-size: 11.5px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+.claim-do-btn:disabled { opacity: 0.55; cursor: default; }
+
+
+/* TABOKA NATIVE iOS SLIDE TRANSITION & DEDUPE POLISH */
+#tp-modal {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+  transition: opacity 0.28s cubic-bezier(0.32, 0.72, 0, 1), visibility 0.28s !important;
+}
+#tp-modal.open {
+  display: flex !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  visibility: visible !important;
+}
+#tp-modal .tp-sheet {
+  transform: translate3d(0, 32px, 0) scale(0.97) !important;
+  opacity: 0 !important;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease !important;
+}
+#tp-modal.open .tp-sheet {
+  transform: translate3d(0, 0, 0) scale(1) !important;
+  opacity: 1 !important;
+}
+@media (max-width: 699px) {
+  #tp-modal .tp-sheet {
+    transform: translate3d(100%, 0, 0) !important;
+    opacity: 1 !important;
+    transition: transform 0.36s cubic-bezier(0.32, 0.72, 0, 1) !important;
+  }
+  #tp-modal.open .tp-sheet {
+    transform: translate3d(0, 0, 0) !important;
+  }
+}
+
+/* Crisp image placeholder + fallback styling for broken carousel slides */
+.tp-broken-slide {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: rgba(242, 237, 228, 0.45) !important;
+  font-size: 12px !important;
+  background: #141311 !important;
+}
+
+
+/* TABOKA BRUTALIST-INDIE ARCHITECT DOSSIER PROFILE */
+#tp-modal .tp-sheet {
+  background: #0D0D0C !important;
+  background-image:
+    linear-gradient(rgba(242, 237, 228, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(242, 237, 228, 0.025) 1px, transparent 1px) !important;
+  background-size: 28px 28px !important;
+  border-color: rgba(242, 237, 228, 0.16) !important;
+}
+#tp-modal .tp-topbar {
+  background: #0A0A09 !important;
+  border-bottom: 1px solid rgba(201, 74, 41, 0.4) !important;
+  height: 52px !important;
+  padding: 0 16px !important;
+}
+#tp-modal .tp-handle-top {
+  font-family: 'Space Grotesk', monospace !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  color: #F2EDE4 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+#tp-modal .tp-handle-top::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: #C94A29;
+  display: inline-block;
+  flex-shrink: 0;
+}
+#tp-modal #tp-close {
+  border-radius: 6px !important;
+  width: 34px !important;
+  height: 34px !important;
+  background: transparent !important;
+  border: 1px solid rgba(242, 237, 228, 0.22) !important;
+}
+
+
+/* =========================================================
+   TABOKA EDITORIAL PROFILE V2 (Clean, Warm, Mobile-First)
+   ========================================================= */
+#tp-modal {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 1450 !important;
+  display: flex !important;
+  align-items: flex-end !important;
+  justify-content: center !important;
+  background: rgba(6, 6, 5, 0.78) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: opacity 0.24s ease, visibility 0.24s ease !important;
+  padding: 0 !important;
+}
+#tp-modal.open {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+#tp-modal .tp-sheet {
+  position: relative !important;
+  width: 100% !important;
+  max-width: 560px !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  background: #10100F !important;
+  border: none !important;
+  border-radius: 0 !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  transform: translateY(22px) !important;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.65) !important;
+}
+@media (min-width: 640px) {
+  #tp-modal {
+    align-items: center !important;
+    padding: 20px !important;
+  }
+  #tp-modal .tp-sheet {
+    height: auto !important;
+    max-height: 90dvh !important;
+    border-radius: 26px !important;
+    border: 1px solid rgba(242, 237, 228, 0.1) !important;
+  }
+}
+#tp-modal.open .tp-sheet {
+  transform: translateY(0) !important;
+}
+
+/* Scrollable body */
+#tp-modal .tp-scroll {
+  flex: 1 1 auto !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior: contain !important;
+  padding-bottom: max(32px, env(safe-area-inset-bottom)) !important;
+  background: #10100F !important;
+}
+
+/* Atmospheric full-bleed cover with floating glass top bar */
+#tp-modal .tp-banner {
+  position: relative !important;
+  width: 100% !important;
+  height: 162px !important;
+  background-color: #181412 !important;
+  background-image:
+    radial-gradient(ellipse 90% 80% at 85% 0%, rgba(201, 74, 41, 0.42) 0%, transparent 62%),
+    radial-gradient(ellipse 70% 70% at 15% 100%, rgba(201, 74, 41, 0.18) 0%, transparent 60%),
+    linear-gradient(180deg, rgba(16, 16, 15, 0.08) 0%, rgba(16, 16, 15, 0.96) 100%),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(242, 237, 228, 0.025) 0px,
+      rgba(242, 237, 228, 0.025) 1px,
+      transparent 1px,
+      transparent 14px
+    ) !important;
+  background-size: cover !important;
+  background-position: center !important;
+  border: none !important;
+  overflow: hidden !important;
+}
+#tp-modal .tp-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 10, 9, 0.48) 0%, rgba(16, 16, 15, 0.08) 45%, #10100F 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+#tp-modal .tp-banner::after {
+  content: none !important;
+}
+
+/* Floating translucent top bar */
+#tp-modal .tp-topbar {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 10 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  padding: calc(12px + env(safe-area-inset-top)) 16px 12px !important;
+  background: linear-gradient(180deg, rgba(10, 10, 9, 0.55) 0%, transparent 100%) !important;
+  border: none !important;
+  pointer-events: none !important;
+}
+#tp-modal .tp-topbar > * {
+  pointer-events: auto !important;
+}
+#tp-modal .tp-handle-top {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 6px 12px !important;
+  border-radius: 999px !important;
+  background: rgba(16, 16, 15, 0.62) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(242, 237, 228, 0.14) !important;
+  font-family: 'Space Grotesk', 'IBM Plex Sans Arabic', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+  color: #F2EDE4 !important;
+  direction: ltr !important;
+  max-width: 72% !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+#tp-modal .tp-handle-top::before {
+  content: "" !important;
+  width: 6px !important;
+  height: 6px !important;
+  border-radius: 999px !important;
+  background: #C94A29 !important;
+  flex-shrink: 0 !important;
+}
+#tp-modal #tp-close {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 999px !important;
+  background: rgba(16, 16, 15, 0.62) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(242, 237, 228, 0.16) !important;
+  color: #F2EDE4 !important;
+  font-size: 20px !important;
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  transition: background 0.16s ease, transform 0.16s ease !important;
+}
+#tp-modal #tp-close:active {
+  transform: scale(0.92) !important;
+}
+
+/* Cover upload button (owner only) */
+#tp-modal .tp-banner-edit {
+  position: absolute !important;
+  bottom: 14px !important;
+  inset-inline-start: 16px !important;
+  z-index: 4 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 6px 11px !important;
+  border-radius: 999px !important;
+  background: rgba(16, 16, 15, 0.72) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(242, 237, 228, 0.18) !important;
+  color: #F2EDE4 !important;
+  font-family: 'IBM Plex Sans Arabic', sans-serif !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+}
+
+/* Centered editorial avatar overlapping cover edge */
+#tp-modal .tp-hero {
+  position: relative !important;
+  z-index: 5 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  margin: -50px 0 12px !important;
+  padding: 0 20px !important;
+  gap: 0 !important;
+}
+#tp-modal .tp-av {
+  position: relative !important;
+  width: 96px !important;
+  height: 96px !important;
+  border-radius: 28px !important;
+  padding: 0 !important;
+  border: 4px solid #10100F !important;
+  background: #1B1A18 !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 0 1.5px rgba(201, 74, 41, 0.55) !important;
+  overflow: visible !important;
+  cursor: default !important;
+  flex-shrink: 0 !important;
+}
+#tp-modal .tp-av-inner {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 24px !important;
+  overflow: hidden !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: linear-gradient(145deg, #27211E 0%, #161413 100%) !important;
+  color: #F2EDE4 !important;
+  font-family: 'IBM Plex Sans Arabic', 'Space Grotesk', sans-serif !important;
+  font-size: 34px !important;
+  font-weight: 700 !important;
+}
+#tp-modal .tp-av-inner img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+#tp-modal .tp-av-cam {
+  position: absolute !important;
+  bottom: -2px !important;
+  inset-inline-end: -2px !important;
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 999px !important;
+  background: #C94A29 !important;
+  border: 2.5px solid #10100F !important;
+  color: #F2EDE4 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 4px 12px rgba(201, 74, 41, 0.45) !important;
+}
+
+/* Identity section (centered, crisp typography) */
+#tp-modal .tp-identity {
+  padding: 0 22px !important;
+  text-align: center !important;
+  margin-bottom: 16px !important;
+}
+#tp-modal .tp-name {
+  margin: 0 0 6px !important;
+  font-family: 'IBM Plex Sans Arabic', 'Space Grotesk', sans-serif !important;
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  color: #F2EDE4 !important;
+  letter-spacing: -0.01em !important;
+}
+#tp-modal .tp-sub {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  padding: 4px 12px !important;
+  border-radius: 999px !important;
+  background: rgba(242, 237, 228, 0.06) !important;
+  border: 1px solid rgba(242, 237, 228, 0.1) !important;
+  font-family: 'IBM Plex Sans Arabic', 'Space Grotesk', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: rgba(242, 237, 228, 0.8) !important;
+}
+#tp-modal .tp-bio {
+  margin: 10px auto 0 !important;
+  max-width: 380px !important;
+  font-family: 'IBM Plex Sans Arabic', sans-serif !important;
+  font-size: 13.5px !important;
+  line-height: 1.55 !important;
+  color: rgba(242, 237, 228, 0.68) !important;
+}
+#tp-modal .tp-bio:empty {
+  display: none !important;
+}
+
+/* Horizontal minimal metrics bar */
+#tp-modal .tp-stats-row {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  width: calc(100% - 36px) !important;
+  margin: 0 18px 16px !important;
+  padding: 12px 6px !important;
+  border-radius: 18px !important;
+  background: rgba(242, 237, 228, 0.035) !important;
+  border: 1px solid rgba(242, 237, 228, 0.08) !important;
+  gap: 0 !important;
+}
+#tp-modal .tp-stats-row > div {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 2px !important;
+  border-inline-start: 1px solid rgba(242, 237, 228, 0.08) !important;
+}
+#tp-modal .tp-stats-row > div:first-child {
+  border-inline-start: none !important;
+}
+#tp-modal .tp-st-val {
+  font-family: 'Space Grotesk', 'IBM Plex Sans Arabic', sans-serif !important;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  font-variant-numeric: tabular-nums !important;
+  color: #F2EDE4 !important;
+  line-height: 1.15 !important;
+}
+#tp-modal .tp-st-lbl {
+  font-family: 'IBM Plex Sans Arabic', sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  color: rgba(242, 237, 228, 0.5) !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+/* Action buttons row */
+#tp-modal .tp-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 0 18px !important;
+  margin-bottom: 14px !important;
+}
+#tp-modal .tp-follow-btn,
+#tp-modal .tp-share-btn,
+#tp-modal .tp-edit-icon-btn {
+  height: 42px !important;
+  border-radius: 13px !important;
+  font-family: 'IBM Plex Sans Arabic', 'Space Grotesk', sans-serif !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  cursor: pointer !important;
+  transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+}
+#tp-modal .tp-follow-btn:active,
+#tp-modal .tp-share-btn:active,
+#tp-modal .tp-edit-icon-btn:active {
+  transform: scale(0.97) !important;
+}
+#tp-modal .tp-follow-btn {
+  flex: 1 1 auto !important;
+  background: #C94A29 !important;
+  color: #F2EDE4 !important;
+  border-color: rgba(201, 74, 41, 0.9) !important;
+}
+#tp-modal .tp-follow-btn.following {
+  background: rgba(242, 237, 228, 0.08) !important;
+  color: #F2EDE4 !important;
+  border-color: rgba(242, 237, 228, 0.18) !important;
+}
+#tp-modal .tp-edit-icon-btn {
+  flex: 1 1 auto !important;
+  width: auto !important;
+  padding: 0 16px !important;
+  background: rgba(242, 237, 228, 0.08) !important;
+  color: #F2EDE4 !important;
+  border-color: rgba(242, 237, 228, 0.16) !important;
+}
+#tp-modal .tp-share-btn {
+  flex: 0 0 auto !important;
+  min-width: 96px !important;
+  padding: 0 16px !important;
+  background: rgba(242, 237, 228, 0.05) !important;
+  color: #F2EDE4 !important;
+  border-color: rgba(242, 237, 228, 0.14) !important;
+}
+
+/* Visitor lock: hide ALL owner-only controls strictly */
+#tp-modal.is-visitor .tp-banner-edit,
+#tp-modal.is-visitor .tp-av-cam,
+#tp-modal.is-visitor #tp-edit-btn,
+#tp-modal.is-visitor #tp-claim-btn,
+#tp-modal.is-visitor #tp-edit-form {
+  display: none !important;
+}
+#tp-modal:not(.is-visitor) #tp-follow-btn {
+  display: none !important;
+}
+
+/* Claim old posts pill */
+#tp-modal .tp-claim-btn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  width: calc(100% - 36px) !important;
+  margin: 0 18px 14px !important;
+  padding: 9px 12px !important;
+  border-radius: 12px !important;
+  background: rgba(201, 74, 41, 0.09) !important;
+  border: 1px dashed rgba(201, 74, 41, 0.42) !important;
+  color: #E8967E !important;
+  font-family: 'IBM Plex Sans Arabic', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+}
+
+/* Inline edit form */
+#tp-modal .tp-edit-form {
+  display: none !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  margin: 0 18px 14px !important;
+  padding: 14px !important;
+  border-radius: 16px !important;
+  background: rgba(242, 237, 228, 0.04) !important;
+  border: 1px solid rgba(242, 237, 228, 0.1) !important;
+}
+#tp-modal .tp-edit-form.open {
+  display: flex !important;
+}
+#tp-modal .tp-ed-in {
+  width: 100% !important;
+  height: 40px !important;
+  padding: 0 12px !important;
+  border-radius: 11px !important;
+  background: #171716 !important;
+  border: 1px solid rgba(242, 237, 228, 0.14) !important;
+  color: #F2EDE4 !important;
+  font-family: 'IBM Plex Sans Arabic', 'Space Grotesk', sans-serif !important;
+  font-size: 16px !important;
+  outline: none !important;
+}
+#tp-modal .tp-ed-in:focus {
+  border-color: #C94A29 !important;
+}
+
+/* Segmented tabs (Grid / Feed) */
+#tp-modal .tp-tabs {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 8 !important;
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  background: rgba(16, 16, 15, 0.94) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  border-top: 1px solid rgba(242, 237, 228, 0.08) !important;
+  border-bottom: 1px solid rgba(242, 237, 228, 0.08) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#tp-modal .tp-tab {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  height: 46px !important;
+  background: transparent !important;
+  border: none !important;
+  color: rgba(242, 237, 228, 0.48) !important;
+  font-family: 'IBM Plex Sans Arabic', 'Space Grotesk', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: color 0.16s ease !important;
+}
+#tp-modal .tp-tab.active {
+  color: #F2EDE4 !important;
+}
+#tp-modal .tp-tab.active::after {
+  content: "" !important;
+  position: absolute !important;
+  bottom: 0 !important;
+  left: 22% !important;
+  right: 22% !important;
+  height: 2.5px !important;
+  border-radius: 999px !important;
+  background: #C94A29 !important;
+}
+
+/* Posts Grid (3-col mosaic) */
+#tp-modal .tp-posts-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 3px !important;
+  padding: 3px !important;
+  direction: ltr !important;
+  min-height: 160px !important;
+}
+#tp-modal .tp-posts-grid.is-feed-mode {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  padding: 12px 16px !important;
+  direction: rtl !important;
+}
+#tp-modal .tp-post-tile {
+  position: relative !important;
+  aspect-ratio: 1 / 1 !important;
+  overflow: hidden !important;
+  border: none !important;
+  border-radius: 4px !important;
+  padding: 0 !important;
+  background: #1A1A18 !important;
+  cursor: pointer !important;
+}
+#tp-modal .tp-post-tile img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+  transition: transform 0.25s ease !important;
+}
+#tp-modal .tp-post-tile:active img {
+  transform: scale(0.96) !important;
+}
+#tp-modal .tp-post-cap {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  padding: 16px 6px 5px !important;
+  background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.78) 100%) !important;
+  color: #F2EDE4 !important;
+  font-family: 'IBM Plex Sans Arabic', sans-serif !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  text-align: right !important;
+  direction: rtl !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+/* Feed cards */
+#tp-modal .tp-feed-card {
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 10px !important;
+  border-radius: 16px !important;
+  background: rgba(242, 237, 228, 0.04) !important;
+  border: 1px solid rgba(242, 237, 228, 0.08) !important;
+  text-align: right !important;
+  cursor: pointer !important;
+  transition: background 0.15s ease, border-color 0.15s ease !important;
+}
+#tp-modal .tp-feed-card:active {
+  background: rgba(242, 237, 228, 0.07) !important;
+  border-color: rgba(201, 74, 41, 0.4) !important;
+}
+#tp-modal .tp-feed-img {
+  width: 72px !important;
+  height: 72px !important;
+  border-radius: 12px !important;
+  object-fit: cover !important;
+  flex-shrink: 0 !important;
+  background: #1B1A18 !important;
+}
+#tp-modal .tp-feed-meta {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 5px !important;
+}
+#tp-modal .tp-feed-title {
+  font-family: 'IBM Plex Sans Arabic', sans-serif !important;
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+  color: #F2EDE4 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 100% !important;
+}
+#tp-modal .tp-feed-sub {
+  font-family: 'IBM Plex Sans Arabic', sans-serif !important;
+  font-size: 11.5px !important;
+  color: rgba(242, 237, 228, 0.52) !important;
+}
+#tp-modal .tp-feed-bricks {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 3px 9px !important;
+  border-radius: 999px !important;
+  background: rgba(201, 74, 41, 0.14) !important;
+  color: #E8967E !important;
+  font-family: 'Space Grotesk', sans-serif !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+}
+
+/* Clean Empty State */
+#tp-modal .tp-empty {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  padding: 48px 20px !important;
+  text-align: center !important;
+  color: rgba(242, 237, 228, 0.52) !important;
+  font-family: 'IBM Plex Sans Arabic', sans-serif !important;
+  font-size: 13.5px !important;
+  direction: rtl !important;
+}
+#tp-modal .tp-empty-ico {
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 14px !important;
+  background: rgba(242, 237, 228, 0.05) !important;
+  border: 1px solid rgba(242, 237, 228, 0.09) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: rgba(201, 74, 41, 0.8) !important;
+}
+
 </style>
 </head>
 <body class="locked">
@@ -10685,7 +11565,7 @@ populateProjUniFilter();
       </div>
       <form id="igp-form" class="igp-form">
         <input id="igp-in-name" class="igp-in" type="text" placeholder="اسمك الذي يظهر بالمنشورات">
-        <input id="igp-in-ig" class="igp-in" type="text" placeholder="حساب إنستا إضافي (اختياري)">
+        <input id="igp-in-ig" class="igp-in" type="text" placeholder="اليوزر بالانكليزي فقط (username)" dir="ltr" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="30">
         <select id="igp-in-uni" class="igp-in">
             <option value="">اختر الجامعة...</option>
             <optgroup label="الجامعات التقنية (الحكومية)">
@@ -10895,14 +11775,43 @@ populateProjUniFilter();
     try { history.replaceState(null, '', location.pathname + location.search); } catch {}
   }
 
+  async function refreshUserSession() {
+    if (!userSess || !userSess.refresh_token || typeof SUPA_URL === 'undefined') return false;
+    try {
+      const rr = await fetch(SUPA_URL + '/auth/v1/token?grant_type=refresh_token', {
+        method: 'POST',
+        headers: { apikey: SUPA_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ refresh_token: userSess.refresh_token })
+      });
+      if (!rr.ok) return false;
+      const fresh = await rr.json();
+      if (fresh && fresh.access_token) {
+        userSess = Object.assign({}, userSess, fresh);
+        try { localStorage.setItem(USER_SESS_KEY, JSON.stringify(userSess)); } catch {}
+        return true;
+      }
+    } catch {}
+    return false;
+  }
+
   async function userSupaFetch(path, opts) {
     if (typeof SUPA_URL === 'undefined') throw new Error('no supa');
-    const headers = Object.assign({
+    const method = (opts && opts.method ? opts.method : 'GET').toUpperCase();
+    const useAnon = (method === 'GET' && path.includes('/rest/v1/comments'));
+    const buildHeaders = () => Object.assign({
       apikey: SUPA_KEY,
       'Content-Type': 'application/json',
-      Authorization: 'Bearer ' + (isUserSignedIn() ? userSess.access_token : SUPA_KEY)
+      Authorization: 'Bearer ' + (!useAnon && isUserSignedIn() ? userSess.access_token : SUPA_KEY)
     }, (opts && opts.headers) || {});
-    return fetch(SUPA_URL + path, Object.assign({}, opts, { headers }));
+
+    let res = await fetch(SUPA_URL + path, Object.assign({}, opts, { headers: buildHeaders() }));
+    if (res.status === 401 && !useAnon && isUserSignedIn()) {
+      const ok = await refreshUserSession();
+      if (ok) {
+        res = await fetch(SUPA_URL + path, Object.assign({}, opts, { headers: buildHeaders() }));
+      }
+    }
+    return res;
   }
 
   /* ---- Sign In with Google (Supabase OAuth) ---- */
@@ -11090,7 +11999,13 @@ populateProjUniFilter();
           })
         });
         if (!r.ok) {
-          if (typeof toast === 'function') toast('تعذر إرسال التعليق — تأكد من تفعيل جدول comments في Supabase.');
+          let errTxt = '';
+          try { const ej = await r.json(); errTxt = ej.message || ej.hint || ''; } catch {}
+          if (r.status === 401) {
+            if (typeof toast === 'function') toast('انتهت جلسة الدخول — سجّل دخول Google مرة ثانية.');
+          } else {
+            if (typeof toast === 'function') toast('تعذر إرسال التعليق (' + r.status + ')' + (errTxt ? ': ' + errTxt : ''));
+          }
           return;
         }
         cmtIn.value = '';
@@ -12191,88 +13106,167 @@ populateProjUniFilter();
   <div class="tp-sheet">
     <div class="tp-topbar">
       <div class="tp-handle-top" id="tp-handle-top">@taboka</div>
-      <div class="tp-top-actions">
-        <button type="button" id="tp-close" class="ig-studio-x" aria-label="Close">×</button>
-      </div>
+      <button type="button" id="tp-close" aria-label="إغلاق">×</button>
     </div>
-    <div class="tp-scroll">
+    <div class="tp-scroll" id="tp-scroll">
       <div class="tp-banner" id="tp-banner-el">
-        <button type="button" class="tp-banner-edit" id="tp-banner-btn" title="Change Banner"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>Cover</span></button>
+        <button type="button" class="tp-banner-edit" id="tp-banner-btn" title="تغيير الغلاف">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          <span>تغيير الغلاف</span>
+        </button>
         <input type="file" id="tp-banner-input" accept="image/*" hidden>
       </div>
       <div class="tp-hero">
-        <button type="button" class="tp-av" id="tp-av-btn" title="Change Photo">
+        <button type="button" class="tp-av" id="tp-av-btn" title="تغيير الصورة">
           <div class="tp-av-inner" id="tp-av-inner">ط</div>
           <span class="tp-av-cam"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
           <input type="file" id="tp-av-input" accept="image/*" hidden>
         </button>
-        <div class="tp-stats-row">
-          <div><div class="tp-st-val" id="tp-st-posts">0</div><div class="tp-st-lbl">Posts</div></div>
-          <div><div class="tp-st-val" id="tp-st-followers">0</div><div class="tp-st-lbl">Followers</div></div>
-          <div><div class="tp-st-val" id="tp-st-following">0</div><div class="tp-st-lbl">Following</div></div>
-        </div>
       </div>
       <div class="tp-identity">
         <h3 class="tp-name" id="tp-name">—</h3>
         <div class="tp-sub" id="tp-sub"></div>
         <div class="tp-bio" id="tp-bio"></div>
       </div>
-      <div class="tp-actions">
-        <button type="button" id="tp-follow-btn" class="tp-follow-btn">Follow</button>
-        <button type="button" id="tp-share-btn" class="tp-share-btn">Share</button>
-        <button type="button" id="tp-edit-btn" class="tp-edit-icon-btn" title="Edit Profile">✎</button>
+      <div class="tp-stats-row">
+        <div><div class="tp-st-val" id="tp-st-posts">0</div><div class="tp-st-lbl">المشاريع</div></div>
+        <div><div class="tp-st-val" id="tp-st-bricks">0</div><div class="tp-st-lbl">طابوگ</div></div>
+        <div><div class="tp-st-val" id="tp-st-followers">0</div><div class="tp-st-lbl">المتابعين</div></div>
+        <div><div class="tp-st-val" id="tp-st-following">0</div><div class="tp-st-lbl">يتابع</div></div>
       </div>
+      <div class="tp-actions">
+        <button type="button" id="tp-follow-btn" class="tp-follow-btn">متابعة</button>
+        <button type="button" id="tp-edit-btn" class="tp-edit-icon-btn">✎ تعديل الملف</button>
+        <button type="button" id="tp-share-btn" class="tp-share-btn">مشاركة</button>
+      </div>
+      <button type="button" id="tp-claim-btn" class="tp-claim-btn">🔗 عندك منشورات قديمة باسم مختلف؟ اربطها بحسابك</button>
       <form id="tp-edit-form" class="tp-edit-form">
-        <input type="text" id="tp-ed-handle" class="tp-ed-in" placeholder="@username">
-        <input type="text" id="tp-ed-bio" class="tp-ed-in" placeholder="Short bio...">
-        <button type="submit" class="tp-follow-btn" style="padding:8px 12px;">Save Profile</button>
+        <input type="text" id="tp-ed-handle" class="tp-ed-in" placeholder="اليوزر بالانكليزي فقط (username)" dir="ltr" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="30">
+        <input type="text" id="tp-ed-bio" class="tp-ed-in" placeholder="نبذة قصيرة عنك...">
+        <button type="submit" class="tp-follow-btn" style="flex:0 0 42px;">حفظ التعديلات</button>
       </form>
       <div class="tp-tabs" id="tp-tabs">
-        <button type="button" class="tp-tab active" data-tptab="posts" aria-label="Grid">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-          <span>Grid</span>
+        <button type="button" class="tp-tab active" data-tptab="posts" aria-label="الشبكة">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <span>الشبكة</span>
         </button>
-        <button type="button" class="tp-tab" data-tptab="bricks" aria-label="Feed">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/></svg>
-          <span id="tp-bricks-total">Feed</span>
+        <button type="button" class="tp-tab" data-tptab="feed" aria-label="المشاريع">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/></svg>
+          <span>المشاريع</span>
         </button>
       </div>
       <div class="tp-posts-grid" id="tp-posts-grid"></div>
     </div>
   </div>
 </div>
-
+      </div>
+      
 
 <script>
-/* TABOKA PRO PROFILE JS */
+/* TABOKA UNIFIED PROFILE ENGINE V2 */
 (function() {
   const SITE_BASE = 'https://taboka.vercel.app';
   const FOLLOW_KEY = 'taboka_follows_v1';
   const CLAP_KEY = 'taboka_claps_v1';
+  const USER_SESS_KEY = 'taboka_user_session_v1';
 
   const tpModal = document.getElementById('tp-modal');
   const tpClose = document.getElementById('tp-close');
+  const tpScroll = document.getElementById('tp-scroll');
   const tpHandleTop = document.getElementById('tp-handle-top');
+  const tpBannerEl = document.getElementById('tp-banner-el');
+  const tpBannerBtn = document.getElementById('tp-banner-btn');
+  const tpBannerIn = document.getElementById('tp-banner-input');
+  const tpAvBtn = document.getElementById('tp-av-btn');
+  const tpAvCam = tpModal ? tpModal.querySelector('.tp-av-cam') : null;
+  const tpAvIn = document.getElementById('tp-av-input');
   const tpAvInner = document.getElementById('tp-av-inner');
-  const tpStPosts = document.getElementById('tp-st-posts');
-  const tpStFollowers = document.getElementById('tp-st-followers');
-  const tpStFollowing = document.getElementById('tp-st-following');
   const tpName = document.getElementById('tp-name');
   const tpSub = document.getElementById('tp-sub');
+  const tpBio = document.getElementById('tp-bio');
+  const tpStPosts = document.getElementById('tp-st-posts');
+  const tpStBricks = document.getElementById('tp-st-bricks');
+  const tpStFollowers = document.getElementById('tp-st-followers');
+  const tpStFollowing = document.getElementById('tp-st-following');
   const tpFollowBtn = document.getElementById('tp-follow-btn');
   const tpShareBtn = document.getElementById('tp-share-btn');
-  const tpBricksTotal = document.getElementById('tp-bricks-total');
+  const tpEditBtn = document.getElementById('tp-edit-btn');
+  const tpEditForm = document.getElementById('tp-edit-form');
+  const tpEdHandle = document.getElementById('tp-ed-handle');
+  const tpEdBio = document.getElementById('tp-ed-bio');
+  const tpTabs = document.getElementById('tp-tabs');
   const tpGrid = document.getElementById('tp-posts-grid');
 
-  let activeProfileKey = '';
-  let activeProfileName = '';
+  // Single authoritative state for the currently opened profile
+  const state = {
+    raw: '',
+    name: '',
+    handle: '',
+    key: '',
+    uni: '',
+    stage: '',
+    bio: '',
+    avatarUrl: '',
+    bannerUrl: '',
+    posts: [],
+    isOwner: false,
+    tab: 'posts'
+  };
 
   function esc(v) {
     return String(v || '').replace(/[&<>"']/g, (m) => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[m]));
   }
-
+  function normHandle(v) {
+    return String(v || '').trim().replace(/^@+/, '').toLowerCase();
+  }
+  function normName(v) {
+    return String(v || '').trim().toLowerCase();
+  }
+  function getUserSess() {
+    try { return JSON.parse(localStorage.getItem(USER_SESS_KEY) || 'null'); } catch { return null; }
+  }
+  function getMyInfo() {
+    const sess = getUserSess();
+    if (!sess || !sess.user) return { name: '', handle: '', email: '', avatar: '', uni: '', stage: '', bio: '' };
+    const uid = sess.user.id;
+    let local = {};
+    try { local = JSON.parse(localStorage.getItem('taboka_profile_' + uid) || '{}') || {}; } catch {}
+    const meta = sess.user.user_metadata || {};
+    return {
+      name: (local.name || meta.taboka_name || meta.full_name || meta.name || (sess.user.email || '').split('@')[0] || '').trim(),
+      handle: normHandle(local.ig || meta.taboka_ig || ''),
+      email: String(sess.user.email || '').trim().toLowerCase(),
+      avatar: meta.avatar_url || meta.picture || '',
+      uni: (local.uni || meta.taboka_uni || '').trim(),
+      stage: (local.stage || meta.taboka_stage || '').trim(),
+      bio: (local.bio || meta.taboka_bio || '').trim()
+    };
+  }
+  function isOwnProfile(name, handle) {
+    const me = getMyInfo();
+    if (!me.name && !me.handle) return false;
+    const tn = normName(name);
+    const th = normHandle(handle);
+    if (th && me.handle && th === me.handle) return true;
+    if (tn && me.name && tn === normName(me.name)) return true;
+    return false;
+  }
+  function customKey(name, handle) {
+    const base = normName(name) || normHandle(handle);
+    return base ? ('taboka_tp_custom_' + base) : '';
+  }
+  function loadCustom(name, handle) {
+    const k = customKey(name, handle);
+    if (!k) return {};
+    try { return JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch { return {}; }
+  }
+  function saveCustom(name, handle, data) {
+    const k = customKey(name, handle);
+    if (!k) return;
+    try { localStorage.setItem(k, JSON.stringify(data)); } catch {}
+  }
   function loadFollows() {
     try {
       const m = JSON.parse(localStorage.getItem(FOLLOW_KEY) || '{}');
@@ -12282,7 +13276,6 @@ populateProjUniFilter();
   function saveFollows(m) {
     try { localStorage.setItem(FOLLOW_KEY, JSON.stringify(m)); } catch {}
   }
-
   function getBrickCount(pid) {
     try {
       const m = JSON.parse(localStorage.getItem(CLAP_KEY) || '{}') || {};
@@ -12290,201 +13283,302 @@ populateProjUniFilter();
       return typeof v === 'number' ? v : (v && v.count ? Number(v.count) : 0);
     } catch { return 0; }
   }
-
   function getAllProjects() {
     if (typeof projects === 'undefined' || !Array.isArray(projects)) return [];
     return projects.filter((p) => !p.status || p.status === 'approved' || p.status === 'published');
   }
+  function findRemoteProfile(name, handle) {
+    const remotes = Array.isArray(window.__tabokaRemoteProfiles) ? window.__tabokaRemoteProfiles : [];
+    const tn = normName(name);
+    const th = normHandle(handle);
+    return remotes.find((rp) => {
+      const rn = normName(rp.name);
+      const rh = normHandle(rp.username);
+      return (th && rh && th === rh) || (tn && rn && tn === rn);
+    }) || null;
+  }
+  function matchProject(p, name, handle) {
+    const parts = String(p.student || '').split('||');
+    const pn = normName(parts[0]);
+    const ph = normHandle(parts[1]);
+    const tn = normName(name);
+    const th = normHandle(handle);
+    if (th && ph && ph === th) return true;
+    if (tn && pn && pn === tn) return true;
+    return false;
+  }
 
-  function openTabokaProfile(rawStudent) {
-    const cleanName = String(rawStudent || '').split('||')[0].trim();
-    if (!cleanName || !tpModal) return;
-    const key = cleanName.toLowerCase();
-    activeProfileKey = key;
-    activeProfileName = cleanName;
-
-    const list = getAllProjects().filter((p) => {
-      const pn = String(p.student || '').split('||')[0].trim().toLowerCase();
-      return pn === key;
-    });
-
-    const sampleHandle = (list.map((p) => String(p.student || '').split('||')[1] || '').find(Boolean) || '').trim().replace(/^@/, '');
-    const sampleUni = (list.map((p) => p.uni || '').find(Boolean) || '').trim();
-    const sampleStage = (list.map((p) => p.stage || '').find(Boolean) || '').trim();
-    const totalBricks = list.reduce((s, p) => s + getBrickCount(p.id), 0);
-
-    const follows = loadFollows();
-    const isFollowing = Boolean(follows[key]);
-    const myFollowingTotal = Object.values(follows).filter(Boolean).length;
-    const followerCount = isFollowing ? 1 : 0;
-
-    if (tpHandleTop) tpHandleTop.textContent = sampleHandle ? ('@' + sampleHandle) : cleanName;
-    if (tpAvInner) tpAvInner.textContent = cleanName.slice(0, 1);
-    if (tpName) tpName.textContent = cleanName;
-
-    const subParts = [];
-    if (sampleUni) subParts.push(sampleUni);
-    if (sampleStage) subParts.push(sampleStage);
-    if (tpSub) tpSub.textContent = subParts.join(' · ') || 'TABOKA Architect';
-
-    if (tpStPosts) tpStPosts.textContent = String(list.length);
-    if (tpStFollowers) tpStFollowers.textContent = String(followerCount);
-    if (tpStFollowing) tpStFollowing.textContent = String(isFollowing ? Math.max(1, myFollowingTotal) : 0);
-    if (tpBricksTotal) tpBricksTotal.textContent = 'Feed';
-
-    if (tpFollowBtn) {
-      tpFollowBtn.classList.toggle('following', isFollowing);
-      tpFollowBtn.textContent = isFollowing ? 'Following' : 'Follow';
-    }
-
-    if (tpGrid) {
-      if (!list.length) {
-        tpGrid.innerHTML = '<div class="tp-empty">No posts yet.</div>';
-      } else {
-        tpGrid.innerHTML = list.map((p) => {
-          const thumb = Array.isArray(p.images) && p.images[0] ? p.images[0] : '';
-          return `<button type="button" class="tp-post-tile" data-tp-pid="${esc(p.id)}">
-            ${thumb ? `<img src="${esc(thumb)}" alt="${esc(p.title || '')}" loading="lazy">` : ''}
-            <span class="tp-post-cap">${esc(p.title || '')}</span>
-          </button>`;
-        }).join('');
-        tpGrid.querySelectorAll('[data-tp-pid]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const pid = btn.getAttribute('data-tp-pid');
-            tpModal.classList.remove('open');
-            document.documentElement.classList.remove('tp-lock');
-            document.body.classList.remove('tp-lock');
-            const dm = document.getElementById('dir-modal');
-            if (dm) dm.classList.remove('open');
-            if (typeof window.openProjectDetail === 'function') window.openProjectDetail(pid);
-          });
-        });
+  // Paint avatar cleanly WITHOUT replacing <img> if the src didn't change (prevents flicker!)
+  function paintAvatar(url, fallbackLetter) {
+    if (!tpAvInner) return;
+    if (url) {
+      const existing = tpAvInner.querySelector('img');
+      if (existing && existing.getAttribute('src') === url) return;
+      tpAvInner.innerHTML = `<img src="${esc(url)}" alt="" referrerpolicy="no-referrer">`;
+      const img = tpAvInner.querySelector('img');
+      if (img) {
+        img.addEventListener('error', () => {
+          tpAvInner.textContent = fallbackLetter;
+        }, { once: true });
+      }
+    } else {
+      if (tpAvInner.textContent !== fallbackLetter || tpAvInner.querySelector('img')) {
+        tpAvInner.textContent = fallbackLetter;
       }
     }
+  }
+
+  function paintStats() {
+    const follows = loadFollows();
+    const followKey = state.handle || state.key;
+    const isFollowing = !state.isOwner && Boolean(follows[followKey] || follows[state.key]);
+    const totalBricks = state.posts.reduce((s, p) => s + getBrickCount(p.id), 0);
+    const myFollowingCount = Object.values(follows).filter(Boolean).length;
+
+    if (tpStPosts) tpStPosts.textContent = String(state.posts.length);
+    if (tpStBricks) tpStBricks.textContent = String(totalBricks);
+    if (tpStFollowers) tpStFollowers.textContent = String(isFollowing ? 1 : 0);
+    if (tpStFollowing) tpStFollowing.textContent = String(state.isOwner ? myFollowingCount : 0);
+
+    if (tpFollowBtn) {
+      tpFollowBtn.style.display = state.isOwner ? 'none' : 'inline-flex';
+      tpFollowBtn.classList.toggle('following', isFollowing);
+      tpFollowBtn.textContent = isFollowing ? 'متابَع ✓' : 'متابعة';
+    }
+  }
+
+  function emptyStateHtml(msg) {
+    return `<div class="tp-empty">
+      <div class="tp-empty-ico">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="10" height="6" rx="1"/><rect x="17" y="14" width="4" height="6" rx="1"/></svg>
+      </div>
+      <div>${esc(msg)}</div>
+    </div>`;
+  }
+
+  function renderPosts() {
+    if (!tpGrid) return;
+    const isFeed = state.tab === 'feed';
+    tpGrid.classList.toggle('is-feed-mode', isFeed);
+
+    if (!state.posts.length) {
+      tpGrid.innerHTML = emptyStateHtml('لا توجد مشاريع منشورة بعد');
+      return;
+    }
+
+    if (isFeed) {
+      const sorted = state.posts.slice().sort((a, b) => getBrickCount(b.id) - getBrickCount(a.id));
+      tpGrid.innerHTML = sorted.map((p) => {
+        const img = Array.isArray(p.images) && p.images[0] ? p.images[0] : '';
+        const meta = [p.uni, p.stage].filter(Boolean).join(' · ');
+        return `<button type="button" class="tp-feed-card" data-tp-pid="${esc(p.id)}">
+          ${img ? `<img class="tp-feed-img" src="${esc(img)}" alt="" loading="lazy">` : `<div class="tp-feed-img"></div>`}
+          <div class="tp-feed-meta">
+            <span class="tp-feed-title">${esc(p.title || 'مشروع')}</span>
+            ${meta ? `<span class="tp-feed-sub">${esc(meta)}</span>` : ''}
+            <span class="tp-feed-bricks">🧱 ${getBrickCount(p.id)}</span>
+          </div>
+        </button>`;
+      }).join('');
+    } else {
+      tpGrid.innerHTML = state.posts.map((p) => {
+        const thumb = Array.isArray(p.images) && p.images[0] ? p.images[0] : '';
+        return `<button type="button" class="tp-post-tile" data-tp-pid="${esc(p.id)}">
+          ${thumb ? `<img src="${esc(thumb)}" alt="${esc(p.title || '')}" loading="lazy">` : ''}
+          <span class="tp-post-cap">${esc(p.title || '')}</span>
+        </button>`;
+      }).join('');
+    }
+
+    tpGrid.querySelectorAll('[data-tp-pid]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const pid = btn.getAttribute('data-tp-pid');
+        closeProfile();
+        const dm = document.getElementById('dir-modal');
+        if (dm) dm.classList.remove('open');
+        if (typeof window.openProjectDetail === 'function') window.openProjectDetail(pid);
+      });
+    });
+  }
+
+  function applyOwnerLock() {
+    if (tpModal) tpModal.classList.toggle('is-visitor', !state.isOwner);
+    if (tpBannerBtn) tpBannerBtn.style.display = state.isOwner ? 'inline-flex' : 'none';
+    if (tpAvCam) tpAvCam.style.display = state.isOwner ? 'flex' : 'none';
+    if (tpEditBtn) tpEditBtn.style.display = state.isOwner ? 'inline-flex' : 'none';
+    if (tpFollowBtn) tpFollowBtn.style.display = state.isOwner ? 'none' : 'inline-flex';
+    if (tpAvBtn) {
+      tpAvBtn.style.cursor = state.isOwner ? 'pointer' : 'default';
+      tpAvBtn.style.pointerEvents = state.isOwner ? 'auto' : 'none';
+    }
+    if (!state.isOwner && tpEditForm) tpEditForm.classList.remove('open');
+  }
+
+  function openTabokaProfile(rawStudent) {
+    const parts = String(rawStudent || '').split('||');
+    const cleanName = (parts[0] || '').trim();
+    const reqHandle = normHandle(parts[1] || '');
+    if ((!cleanName && !reqHandle) || !tpModal) return;
+
+    const custom = loadCustom(cleanName, reqHandle);
+    const remote = findRemoteProfile(cleanName, reqHandle);
+    const me = getMyInfo();
+
+    // Find handle from all sources before matching posts so we catch migrated/aliased posts
+    let resolvedHandle = reqHandle
+      || normHandle(custom.handle)
+      || normHandle(remote && remote.username)
+      || '';
+
+    const isOwner = isOwnProfile(cleanName, resolvedHandle || me.handle && (normName(cleanName) === normName(me.name) ? me.handle : ''));
+    if (isOwner && !resolvedHandle && me.handle) resolvedHandle = me.handle;
+
+    // Match projects strictly using BOTH name AND handle
+    const matched = getAllProjects().filter((p) => matchProject(p, cleanName, resolvedHandle));
+    if (!resolvedHandle) {
+      resolvedHandle = normHandle(matched.map((p) => String(p.student || '').split('||')[1] || '').find(Boolean) || '');
+    }
+
+    const uni = (
+      (isOwner && me.uni) ||
+      (remote && remote.uni) ||
+      matched.map((p) => p.uni || '').find(Boolean) ||
+      ''
+    ).trim();
+    const stage = (
+      (isOwner && me.stage) ||
+      (remote && remote.stage) ||
+      matched.map((p) => p.stage || '').find(Boolean) ||
+      ''
+    ).trim();
+    const bio = (
+      custom.bio ||
+      (isOwner && me.bio) ||
+      (remote && remote.bio) ||
+      ''
+    ).trim();
+    const avatarUrl = (
+      custom.avatar ||
+      (remote && remote.avatar_url) ||
+      (isOwner && me.avatar) ||
+      ''
+    );
+
+    // Save unified state
+    state.raw = cleanName + (resolvedHandle ? ('||' + resolvedHandle) : '');
+    state.name = cleanName || (remote && remote.name) || resolvedHandle;
+    state.handle = resolvedHandle;
+    state.key = normName(state.name) || resolvedHandle;
+    state.uni = uni;
+    state.stage = stage;
+    state.bio = bio;
+    state.avatarUrl = avatarUrl;
+    state.bannerUrl = custom.banner || '';
+    state.posts = matched;
+    state.isOwner = isOwnProfile(state.name, state.handle);
+    state.tab = 'posts';
+
+    // Paint header & identity
+    if (tpHandleTop) tpHandleTop.textContent = state.handle ? ('@' + state.handle) : state.name;
+    if (tpName) tpName.textContent = state.name;
+    if (tpSub) {
+      const subParts = [state.uni, state.stage].filter(Boolean);
+      tpSub.textContent = subParts.join(' · ') || 'معماري في طابوگة';
+    }
+    if (tpBio) tpBio.textContent = state.bio;
+    if (tpBannerEl) {
+      tpBannerEl.style.backgroundImage = state.bannerUrl ? `url("${state.bannerUrl}")` : '';
+    }
+    if (tpEdHandle) tpEdHandle.value = state.handle ? ('@' + state.handle) : '';
+    if (tpEdBio) tpEdBio.value = state.bio;
+
+    paintAvatar(state.avatarUrl, state.name.slice(0, 1) || 'ط');
+    applyOwnerLock();
+    paintStats();
+
+    if (tpTabs) {
+      tpTabs.querySelectorAll('.tp-tab').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-tptab') === 'posts');
+      });
+    }
+    renderPosts();
+    if (tpScroll) tpScroll.scrollTop = 0;
 
     document.documentElement.classList.add('tp-lock');
     document.body.classList.add('tp-lock');
     tpModal.classList.add('open');
   }
 
-  // Expose globally so #dir-modal & #student= hash always open this crisp profile!
-  window.openStudentPortfolio = openTabokaProfile;
+  function closeProfile() {
+    if (tpModal) tpModal.classList.remove('open');
+    if (tpEditForm) tpEditForm.classList.remove('open');
+    if (location.hash && location.hash.startsWith('#student=')) {
+      try { history.replaceState(null, '', location.pathname + location.search); } catch {}
+    }
+    syncGlobalScrollLock();
+  }
 
-  // Also capture clicks on any .eng-card inside #dir-modal directly
+  // Expose single authoritative function globally
+  window.openStudentPortfolio = openTabokaProfile;
+  window.__tabokaEnforceOwner = applyOwnerLock;
+
+  // Capture clicks on #dir-modal .eng-card cleanly
   document.addEventListener('click', (e) => {
     const card = e.target && e.target.closest ? e.target.closest('#dir-modal .eng-card') : null;
     if (!card) return;
     e.preventDefault();
     e.stopImmediatePropagation();
     const raw = card.getAttribute('data-eng-raw');
-    if (raw) { openTabokaProfile(raw); if (window.__tabokaEnforceOwner) window.__tabokaEnforceOwner(raw); }
+    if (raw) window.openStudentPortfolio(raw);
   }, true);
 
-  if (tpFollowBtn) {
-    tpFollowBtn.addEventListener('click', () => {
-      if (!activeProfileKey) return;
-      const follows = loadFollows();
-      const next = !follows[activeProfileKey];
-      if (next) follows[activeProfileKey] = true;
-      else delete follows[activeProfileKey];
-      saveFollows(follows);
-      tpFollowBtn.classList.toggle('following', next);
-      tpFollowBtn.textContent = next ? 'Following' : 'Follow';
-      if (tpStFollowers) tpStFollowers.textContent = next ? '1' : '0';
-      if (typeof toast === 'function') toast(next ? 'Following ' + activeProfileName : 'Unfollowed');
+  // Tab switching — uses in-memory state, NEVER re-calls openStudentPortfolio, ZERO flicker!
+  if (tpTabs) {
+    tpTabs.querySelectorAll('.tp-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextTab = btn.getAttribute('data-tptab') || 'posts';
+        if (state.tab === nextTab) return;
+        state.tab = nextTab;
+        tpTabs.querySelectorAll('.tp-tab').forEach((b) => b.classList.toggle('active', b === btn));
+        renderPosts();
+      });
     });
   }
 
+  // Follow button — hard guard against self-follow!
+  if (tpFollowBtn) {
+    tpFollowBtn.addEventListener('click', () => {
+      if (state.isOwner || !state.key) return;
+      const follows = loadFollows();
+      const followKey = state.handle || state.key;
+      const next = !(follows[followKey] || follows[state.key]);
+      if (next) {
+        follows[followKey] = true;
+      } else {
+        delete follows[followKey];
+        delete follows[state.key];
+      }
+      saveFollows(follows);
+      paintStats();
+      if (typeof toast === 'function') toast(next ? ('تمت متابعة ' + state.name) : 'تم إلغاء المتابعة');
+    });
+  }
+
+  // Share profile link
   if (tpShareBtn) {
     tpShareBtn.addEventListener('click', async () => {
-      if (!activeProfileName) return;
-      const url = SITE_BASE + '/#student=' + encodeURIComponent(activeProfileName);
+      if (!state.name) return;
+      const url = SITE_BASE + '/#student=' + encodeURIComponent(state.handle || state.name);
       try {
         await navigator.clipboard.writeText(url);
-        if (typeof toast === 'function') toast('Profile link copied ✓');
+        if (typeof toast === 'function') toast('تم نسخ رابط البروفايل ✓');
       } catch {
         if (typeof toast === 'function') toast(url);
       }
     });
   }
 
-  if (tpClose) {
-    tpClose.addEventListener('click', () => {
-      tpModal.classList.remove('open');
-      document.documentElement.classList.remove('tp-lock');
-      document.body.classList.remove('tp-lock');
-      if (location.hash && location.hash.startsWith('#student=')) {
-        try { history.replaceState(null, '', location.pathname + location.search); } catch {}
-      }
-    });
-  }
-  if (tpModal) {
-    tpModal.addEventListener('click', (e) => {
-      if (e.target === tpModal) { tpModal.classList.remove('open'); document.documentElement.classList.remove('tp-lock'); document.body.classList.remove('tp-lock'); }
-    });
-  }
-
-  // Wire Quick CTA bar "طابوگاتنا" button + sync counts
-  document.addEventListener('click', (e) => {
-    const t = e.target && e.target.closest ? e.target.closest('[data-hq-tab="projects"]') : null;
-    if (!t) return;
-    const navProj = document.querySelector('.tab[data-tab="projects"]');
-    if (navProj) navProj.click();
-    const sec = document.querySelector('[data-panel="projects"]') || document.getElementById('spotlight-bar');
-    if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
-
-  function syncQuickCounts() {
-    const pCnt = null;
-    const aCnt = null;
-    const dCnt = document.getElementById('dir-cnt');
-    if (pCnt) pCnt.textContent = String(getAllProjects().length);
-    if (aCnt && dCnt) aCnt.textContent = dCnt.textContent;
-  }
-  setTimeout(syncQuickCounts, 300);
-  setTimeout(syncQuickCounts, 1200);
-  setInterval(syncQuickCounts, 4000);
-})();
-</script>
-
-
-<script>
-/* TABOKA ULTRA-PRO PROFILE JS */
-(function() {
-  const CLAP_KEY = 'taboka_claps_v1';
-  const bannerEl = document.getElementById('tp-banner-el');
-  const bannerBtn = document.getElementById('tp-banner-btn');
-  const bannerIn = document.getElementById('tp-banner-input');
-  const avBtn = document.getElementById('tp-av-btn');
-  const avIn = document.getElementById('tp-av-input');
-  const avInner = document.getElementById('tp-av-inner');
-  const bioEl = document.getElementById('tp-bio');
-  const editBtn = document.getElementById('tp-edit-btn');
-  const editForm = document.getElementById('tp-edit-form');
-  const edHandle = document.getElementById('tp-ed-handle');
-  const edBio = document.getElementById('tp-ed-bio');
-  const tabsWrap = document.getElementById('tp-tabs');
-  const tpGrid = document.getElementById('tp-posts-grid');
-  const tpName = document.getElementById('tp-name');
-  const tpHandleTop = document.getElementById('tp-handle-top');
-
-  let activeTab = 'posts';
-
-  function profKey() {
-    const n = (tpName ? tpName.textContent : '').trim().toLowerCase();
-    return n ? ('taboka_tp_custom_' + n) : '';
-  }
-  function loadCustom() {
-    const k = profKey();
-    if (!k) return {};
-    try { return JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch { return {}; }
-  }
-  function saveCustom(data) {
-    const k = profKey();
-    if (!k) return;
-    try { localStorage.setItem(k, JSON.stringify(data)); } catch {}
-  }
-
+  // Owner image upload helpers
   function resizeDataUrl(file, maxW, maxH, q) {
     return new Promise((res, rej) => {
       const fr = new FileReader();
@@ -12509,260 +13603,101 @@ populateProjUniFilter();
     });
   }
 
-  function getBrickCount(pid) {
-    try {
-      const m = JSON.parse(localStorage.getItem(CLAP_KEY) || '{}') || {};
-      const v = m[pid];
-      return typeof v === 'number' ? v : (v && v.count ? Number(v.count) : 0);
-    } catch { return 0; }
-  }
-
-  function applyCustomVisuals() {
-    const c = loadCustom();
-    const cleanName = (tpName ? tpName.textContent : '').trim();
-    if (bannerEl) {
-      if (c.banner) {
-        bannerEl.style.backgroundImage = `url("${c.banner}")`;
-      } else {
-        bannerEl.style.backgroundImage = '';
-      }
-    }
-    if (avInner) {
-      if (c.avatar) {
-        avInner.innerHTML = `<img src="${c.avatar}" alt="">`;
-      } else {
-        avInner.textContent = cleanName ? cleanName.slice(0, 1) : 'ط';
-      }
-    }
-    if (bioEl) bioEl.textContent = c.bio || '';
-    if (c.handle && tpHandleTop) tpHandleTop.textContent = c.handle.startsWith('@') ? c.handle : ('@' + c.handle);
-    if (edHandle) edHandle.value = c.handle || '';
-    if (edBio) edBio.value = c.bio || '';
-  }
-
-  function renderBricksTab() {
-    if (!tpGrid || typeof projects === 'undefined' || !Array.isArray(projects)) return;
-    const key = (tpName ? tpName.textContent : '').trim().toLowerCase();
-    const list = projects
-      .filter((p) => String(p.student || '').split('||')[0].trim().toLowerCase() === key)
-      .map((p) => ({ p, b: getBrickCount(p.id) }))
-      .sort((a, b) => b.b - a.b);
-
-    tpGrid.classList.add('is-feed-mode');
-    tpGrid.style.display = 'flex';
-    tpGrid.innerHTML = list.length
-      ? list.map(({ p, b }) => {
-          const img = Array.isArray(p.images) && p.images[0] ? p.images[0] : '';
-          return `<button type="button" class="tp-feed-card" data-tpb-pid="${p.id}">
-            ${img ? `<img class="tp-feed-img" src="${img}" alt="" loading="lazy">` : ''}
-            <div class="tp-feed-meta">
-              <span class="tp-feed-title">${(p.title || 'Project').replace(/</g,'&lt;')}</span>
-              <span class="tp-feed-bricks">🧱 ${b}</span>
-            </div>
-          </button>`;
-        }).join('')
-      : '<div class="tp-empty">No posts yet.</div>';
-
-    tpGrid.querySelectorAll('[data-tpb-pid]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const pid = btn.getAttribute('data-tpb-pid');
-        const m = document.getElementById('tp-modal');
-        if (m) m.classList.remove('open');
-        document.documentElement.classList.remove('tp-lock');
-        document.body.classList.remove('tp-lock');
-        if (typeof window.openProjectDetail === 'function') window.openProjectDetail(pid);
-      });
+  if (tpBannerBtn && tpBannerIn) {
+    tpBannerBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!state.isOwner) return;
+      tpBannerIn.click();
     });
-  }
-
-  if (bannerBtn && bannerIn) {
-    bannerBtn.addEventListener('click', (e) => { e.stopPropagation(); bannerIn.click(); });
-    bannerIn.addEventListener('change', async () => {
-      const f = bannerIn.files && bannerIn.files[0];
+    tpBannerIn.addEventListener('change', async () => {
+      if (!state.isOwner) return;
+      const f = tpBannerIn.files && tpBannerIn.files[0];
       if (!f) return;
       try {
-        const url = await resizeDataUrl(f, 1100, 420, 0.78);
-        const c = loadCustom(); c.banner = url; saveCustom(c);
-        applyCustomVisuals();
-        if (typeof toast === 'function') toast('Banner updated ✓');
+        const url = await resizeDataUrl(f, 1100, 420, 0.8);
+        const c = loadCustom(state.name, state.handle);
+        c.banner = url;
+        saveCustom(state.name, state.handle, c);
+        state.bannerUrl = url;
+        if (tpBannerEl) tpBannerEl.style.backgroundImage = `url("${url}")`;
+        if (typeof toast === 'function') toast('تم تحديث الغلاف ✓');
       } catch {}
-      bannerIn.value = '';
+      tpBannerIn.value = '';
     });
   }
 
-  if (avBtn && avIn) {
-    avBtn.addEventListener('click', () => avIn.click());
-    avIn.addEventListener('change', async () => {
-      const f = avIn.files && avIn.files[0];
+  if (tpAvBtn && tpAvIn) {
+    tpAvBtn.addEventListener('click', () => {
+      if (!state.isOwner) return;
+      tpAvIn.click();
+    });
+    tpAvIn.addEventListener('change', async () => {
+      if (!state.isOwner) return;
+      const f = tpAvIn.files && tpAvIn.files[0];
       if (!f) return;
       try {
-        const url = await resizeDataUrl(f, 360, 360, 0.8);
-        const c = loadCustom(); c.avatar = url; saveCustom(c);
-        applyCustomVisuals();
-        if (typeof toast === 'function') toast('Profile photo updated ✓');
+        const url = await resizeDataUrl(f, 360, 360, 0.82);
+        const c = loadCustom(state.name, state.handle);
+        c.avatar = url;
+        saveCustom(state.name, state.handle, c);
+        state.avatarUrl = url;
+        paintAvatar(url, state.name.slice(0, 1) || 'ط');
+        if (typeof toast === 'function') toast('تم تحديث الصورة الشخصية ✓');
       } catch {}
-      avIn.value = '';
+      tpAvIn.value = '';
     });
   }
 
-  if (editBtn && editForm) {
-    editBtn.addEventListener('click', () => editForm.classList.toggle('open'));
-    editForm.addEventListener('submit', (e) => {
+  // Edit profile form (owner only)
+  if (tpEditBtn && tpEditForm) {
+    tpEditBtn.addEventListener('click', () => {
+      if (!state.isOwner) return;
+      tpEditForm.classList.toggle('open');
+    });
+    tpEditForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const c = loadCustom();
-      c.handle = (edHandle.value || '').trim();
-      c.bio = (edBio.value || '').trim();
-      saveCustom(c);
-      editForm.classList.remove('open');
-      applyCustomVisuals();
-      if (typeof toast === 'function') toast('Profile saved ✓');
+      if (!state.isOwner) return;
+      const c = loadCustom(state.name, state.handle);
+      const nextH = normHandle(tpEdHandle.value);
+      const nextBio = (tpEdBio.value || '').trim();
+      c.handle = nextH;
+      c.bio = nextBio;
+      saveCustom(state.name, state.handle, c);
+      if (nextH) saveCustom(state.name, nextH, c);
+      state.handle = nextH;
+      state.bio = nextBio;
+      if (tpHandleTop) tpHandleTop.textContent = nextH ? ('@' + nextH) : state.name;
+      if (tpBio) tpBio.textContent = nextBio;
+      tpEditForm.classList.remove('open');
+      if (typeof toast === 'function') toast('تم حفظ البروفايل ✓');
     });
   }
 
-  if (tabsWrap) {
-    tabsWrap.querySelectorAll('.tp-tab').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        activeTab = btn.getAttribute('data-tptab') || 'posts';
-        tabsWrap.querySelectorAll('.tp-tab').forEach((b) => b.classList.toggle('active', b === btn));
-        if (activeTab === 'bricks') {
-          renderBricksTab();
-        } else if (typeof window.openStudentPortfolio === 'function') {
-          tpGrid.classList.remove('is-feed-mode'); tpGrid.style.display = 'grid';
-          window.openStudentPortfolio((tpName ? tpName.textContent : '').trim());
-          setTimeout(applyCustomVisuals, 30);
-        }
-      });
+  // Close handlers
+  if (tpClose) tpClose.addEventListener('click', closeProfile);
+  if (tpModal) {
+    tpModal.addEventListener('click', (e) => {
+      if (e.target === tpModal) closeProfile();
     });
   }
 
-  // Wrap openStudentPortfolio to apply custom banner/avatar/bio every time
-  if (typeof window.openStudentPortfolio === 'function') {
-    const _orig = window.openStudentPortfolio;
-    window.openStudentPortfolio = function() {
-      const r = _orig.apply(this, arguments);
-      activeTab = 'posts';
-      if (tpGrid) tpGrid.classList.remove('is-feed-mode'); tpGrid.style.display = 'grid';
-      if (tabsWrap) {
-        tabsWrap.querySelectorAll('.tp-tab').forEach((b) => b.classList.toggle('active', b.getAttribute('data-tptab') === 'posts'));
-      }
-      if (editForm) editForm.classList.remove('open');
-      applyCustomVisuals();
-      return r;
-    };
-  }
-
-  // Sync solo الأسطوات count
-  function syncSolo() {
-    const c1 = document.getElementById('dir-cnt');
-    const c2 = document.getElementById('solo-asatwa-cnt');
-    if (c1 && c2) c2.textContent = c1.textContent;
-  }
-  setTimeout(syncSolo, 300);
-  setTimeout(syncSolo, 1200);
-  setInterval(syncSolo, 4000);
-})();
-</script>
-
-
-<script>
-/* TABOKA OWNER GUARD & GLOBAL LOCK JS */
-(function() {
-  const USER_SESS_KEY = 'taboka_user_session_v1';
-
-  function getUserSess() {
-    try { return JSON.parse(localStorage.getItem(USER_SESS_KEY) || 'null'); } catch { return null; }
-  }
-
-  function getMyProfileName() {
-    const sess = getUserSess();
-    if (!sess || !sess.user) return '';
-    const uid = sess.user.id;
-    let local = {};
-    try { local = JSON.parse(localStorage.getItem('taboka_profile_' + uid) || '{}') || {}; } catch {}
-    const meta = sess.user.user_metadata || {};
-    return (local.name || meta.taboka_name || meta.full_name || meta.name || (sess.user.email || '').split('@')[0] || '').trim();
-  }
-
-  function isOwnProfile(targetName) {
-    const mine = getMyProfileName().toLowerCase();
-    const target = String(targetName || '').split('||')[0].trim().toLowerCase();
-    if (!mine || !target) return false;
-    return mine === target;
-  }
-
-  // Enforce strict owner-only editing UI inside #tp-modal
-  function enforceOwnerUI(targetName) {
-    const owned = isOwnProfile(targetName);
-    const tpM = document.getElementById('tp-modal');
-    if (tpM) tpM.classList.toggle('is-visitor', !owned);
-    const bannerBtn = document.getElementById('tp-banner-btn');
-    const avBtn = document.getElementById('tp-av-btn');
-    const avCam = document.querySelector('#tp-modal .tp-av-cam');
-    const editBtn = document.getElementById('tp-edit-btn');
-    const editForm = document.getElementById('tp-edit-form');
-    const followBtn = document.getElementById('tp-follow-btn');
-    const actionsRow = document.querySelector('#tp-modal .tp-actions');
-
-    if (bannerBtn) bannerBtn.style.display = owned ? 'inline-flex' : 'none';
-    if (avCam) avCam.style.display = owned ? 'flex' : 'none';
-    if (editBtn) editBtn.style.display = owned ? 'inline-flex' : 'none';
-    if (!owned && editForm) editForm.classList.remove('open');
-    if (avBtn) {
-      avBtn.style.cursor = owned ? 'pointer' : 'default';
-      avBtn.style.pointerEvents = owned ? 'auto' : 'none';
-    }
-    if (followBtn) followBtn.style.display = owned ? 'none' : 'inline-flex';
-    if (actionsRow) {
-      actionsRow.style.gridTemplateColumns = owned ? '1fr 48px' : '1.35fr 1fr';
-      actionsRow.style.alignItems = 'center';
-    }
-  }
-
-  // Wrap openStudentPortfolio so owner guard always applies immediately
-  if (typeof window.openStudentPortfolio === 'function') {
-    const _prev = window.openStudentPortfolio;
-    window.__tabokaEnforceOwner = enforceOwnerUI;
-    window.openStudentPortfolio = function(rawStudent) {
-      const r = _prev.apply(this, arguments);
-      enforceOwnerUI(rawStudent);
-      return r;
-    };
-  }
-
-  // Block any sneaky upload clicks if not owner
-  ['tp-banner-input', 'tp-av-input'].forEach((id) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.addEventListener('click', (e) => {
-      const nameEl = document.getElementById('tp-name');
-      const cur = nameEl ? nameEl.textContent : '';
-      if (!isOwnProfile(cur)) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        if (typeof toast === 'function') toast('تعديل الصورة والغلاف متاح لصاحب الحساب فقط.');
-      }
-    }, true);
-  });
-
-  // "عرض بروفايلي (My Profile)" button inside #acct-modal
+  // "عرض بروفايلي" button inside #acct-modal
   const myProfBtn = document.getElementById('igp-my-prof-btn');
   if (myProfBtn) {
     myProfBtn.addEventListener('click', () => {
-      const myName = getMyProfileName();
-      if (!myName) {
+      const me = getMyInfo();
+      if (!me.name && !me.handle) {
         if (typeof toast === 'function') toast('سجّل دخول Google أولاً.');
         return;
       }
       const acctModal = document.getElementById('acct-modal');
       if (acctModal) acctModal.classList.remove('open');
-      if (typeof window.openStudentPortfolio === 'function') {
-        window.openStudentPortfolio(myName);
-        enforceOwnerUI(myName);
-      }
+      const raw = me.name + (me.handle ? ('||' + me.handle) : '');
+      window.openStudentPortfolio(raw);
     });
   }
 
-  // Global scroll lock via MutationObserver for #tp-modal, #dir-modal, #acct-modal
+  // Global scroll lock across modals
   function syncGlobalScrollLock() {
     const anyOpen = ['tp-modal', 'dir-modal', 'acct-modal'].some((id) => {
       const el = document.getElementById(id);
@@ -12777,9 +13712,18 @@ populateProjUniFilter();
     if (el) mo.observe(el, { attributes: true, attributeFilter: ['class'] });
   });
   syncGlobalScrollLock();
+
+  // Sync solo الأسطوات count
+  function syncSolo() {
+    const c1 = document.getElementById('dir-cnt');
+    const c2 = document.getElementById('solo-asatwa-cnt');
+    if (c1 && c2) c2.textContent = c1.textContent;
+  }
+  setTimeout(syncSolo, 300);
+  setTimeout(syncSolo, 1200);
+  setInterval(syncSolo, 4000);
 })();
 </script>
-
 
 <script>
 /* TABOKA ALL-ACCOUNTS IG SEARCH JS */
@@ -13078,6 +14022,379 @@ populateProjUniFilter();
       fetchRemoteProfiles();
     }
   });
+})();
+</script>
+
+
+<div id="claim-modal" role="dialog" aria-modal="true" aria-label="ربط منشورات قديمة">
+  <div class="claim-sheet">
+    <div class="claim-hd">
+      <h4>🔗 ربط منشوراتك القديمة بحسابك</h4>
+      <button type="button" id="claim-close" class="ig-studio-x" aria-label="إغلاق">×</button>
+    </div>
+    <div class="claim-search-wrap">
+      <input type="search" id="claim-search" class="claim-search" placeholder="ابحث باسم المشروع أو اسمك القديم...">
+    </div>
+    <div id="claim-list" class="claim-list"></div>
+  </div>
+</div>
+
+<script>
+/* TABOKA CLAIM OLD POSTS & IMG RECOVERY JS */
+(function() {
+  const SUPA_BASE = 'https://oabzyfdthpbrnvfkqcqf.supabase.co';
+  const SUPA_ANON = 'sb_publishable_6EPuhDsbNIfhS5bDdWp5Hw_v6-0Jt3P';
+  const USER_SESS_KEY = 'taboka_user_session_v1';
+
+  const claimBtn = document.getElementById('tp-claim-btn');
+  const claimModal = document.getElementById('claim-modal');
+  const claimClose = document.getElementById('claim-close');
+  const claimSearch = document.getElementById('claim-search');
+  const claimList = document.getElementById('claim-list');
+
+  function esc(v) {
+    return String(v || '').replace(/[&<>"']/g, (m) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[m]));
+  }
+
+  function getTargetIdentity() {
+    const nameEl = document.getElementById('tp-name');
+    const handleEl = document.getElementById('tp-handle-top');
+    const name = (nameEl ? nameEl.textContent : '').trim();
+    const rawH = (handleEl ? handleEl.textContent : '').trim().replace(/^@/, '');
+    const handle = (rawH && rawH.toLowerCase() !== name.toLowerCase()) ? rawH : '';
+    return { name, handle, combined: name + (handle ? ('||' + handle) : '') };
+  }
+
+  function renderClaimList() {
+    if (!claimList || typeof projects === 'undefined' || !Array.isArray(projects)) return;
+    const me = getTargetIdentity();
+    const q = (claimSearch ? claimSearch.value : '').trim().toLowerCase();
+    const items = projects.filter((p) => {
+      const pn = String(p.student || '').split('||')[0].trim().toLowerCase();
+      if (me.name && pn === me.name.toLowerCase()) return false; // already linked!
+      if (!q) return true;
+      return (
+        String(p.title || '').toLowerCase().includes(q) ||
+        String(p.student || '').toLowerCase().includes(q) ||
+        String(p.uni || '').toLowerCase().includes(q)
+      );
+    });
+
+    if (!items.length) {
+      claimList.innerHTML = '<div style="text-align:center;padding:20px;font-size:12.5px;color:rgba(242,237,228,0.55);">ماكو منشورات مطابقة للبحث.</div>';
+      return;
+    }
+
+    claimList.innerHTML = items.map((p) => {
+      const img = Array.isArray(p.images) && p.images[0] ? p.images[0] : '';
+      const oldStu = String(p.student || '').replace('||', ' · ');
+      return `<div class="claim-row">
+        ${img ? `<img src="${esc(img)}" alt="">` : `<div style="width:48px;height:48px;border-radius:8px;background:#1B1A18;flex-shrink:0;"></div>`}
+        <div class="claim-row-info">
+          <div class="claim-row-t">${esc(p.title || 'مشروع')}</div>
+          <div class="claim-row-s">${esc(oldStu || 'بدون اسم')}</div>
+        </div>
+        <button type="button" class="claim-do-btn" data-claim-id="${esc(p.id)}">ربط بحسابي</button>
+      </div>`;
+    }).join('');
+
+    claimList.querySelectorAll('[data-claim-id]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const pid = btn.getAttribute('data-claim-id');
+        const proj = projects.find((x) => x.id === pid);
+        if (!proj || !me.name) return;
+        btn.disabled = true;
+        btn.textContent = 'جاري...';
+        const oldParts = String(proj.student || '').split('||');
+        const oldHandle = (oldParts[1] || '').trim().replace(/^@/, '');
+        const finalHandle = me.handle || oldHandle;
+        const newStudent = me.name + (finalHandle ? ('||' + finalHandle) : '');
+        let token = SUPA_ANON;
+        try {
+          const adm = JSON.parse(localStorage.getItem('taboka_supa_session_v1') || 'null');
+          if (adm && adm.access_token) token = adm.access_token;
+          else {
+            const u = JSON.parse(localStorage.getItem(USER_SESS_KEY) || 'null');
+            if (u && u.access_token) token = u.access_token;
+          }
+        } catch {}
+        try {
+          await fetch(SUPA_BASE + '/rest/v1/projects?id=eq.' + encodeURIComponent(pid), {
+            method: 'PATCH',
+            headers: {
+              apikey: SUPA_ANON,
+              Authorization: 'Bearer ' + token,
+              'Content-Type': 'application/json',
+              Prefer: 'return=minimal'
+            },
+            body: JSON.stringify({ student: newStudent })
+          });
+        } catch {}
+        // Update locally immediately for instant feedback
+        proj.student = newStudent;
+        try { if (typeof saveProjects === 'function') saveProjects(projects); } catch {}
+        if (typeof renderProjects === 'function') renderProjects();
+        renderClaimList();
+        if (typeof window.openStudentPortfolio === 'function') window.openStudentPortfolio(newStudent);
+        if (typeof toast === 'function') toast('تم ربط المنشور بحسابك ✓');
+      });
+    });
+  }
+
+  if (claimBtn && claimModal) {
+    claimBtn.addEventListener('click', () => {
+      renderClaimList();
+      claimModal.classList.add('open');
+    });
+  }
+  if (claimClose && claimModal) claimClose.addEventListener('click', () => claimModal.classList.remove('open'));
+  if (claimModal) claimModal.addEventListener('click', (e) => { if (e.target === claimModal) claimModal.classList.remove('open'); });
+  if (claimSearch) claimSearch.addEventListener('input', renderClaimList);
+
+  // Global eager-load + subtle broken image retry for iOS Safari carousels
+  function fixCarouselImages() {
+    document.querySelectorAll('img[loading="lazy"]').forEach((img) => {
+      if (img.closest('.card') || img.closest('.slide')) {
+        img.setAttribute('loading', 'eager');
+        img.setAttribute('decoding', 'async');
+      }
+    });
+  }
+  document.addEventListener('error', (e) => {
+    const t = e.target;
+    if (t && t.tagName === 'IMG' && t.src && !t.dataset.retried) {
+      t.dataset.retried = '1';
+      const orig = t.src;
+      if (orig.startsWith('http')) {
+        setTimeout(() => { t.src = orig + (orig.includes('?') ? '&' : '?') + 'r=' + Date.now(); }, 600);
+      }
+    }
+  }, true);
+  setTimeout(fixCarouselImages, 500);
+  setTimeout(fixCarouselImages, 1800);
+})();
+</script>
+
+
+<script>
+/* TABOKA AUTO-DEDUPE BY @USERNAME & CAROUSEL IMG CLEANER */
+(function() {
+  const SUPA_BASE = 'https://oabzyfdthpbrnvfkqcqf.supabase.co';
+  const SUPA_ANON = 'sb_publishable_6EPuhDsbNIfhS5bDdWp5Hw_v6-0Jt3P';
+  const USER_SESS_KEY = 'taboka_user_session_v1';
+
+  function normHandle(h) {
+    return String(h || '').trim().replace(/^@/, '').toLowerCase();
+  }
+
+  // Deduplicate DOM rows in #dir-list strictly by @username
+  // Prefer rows that come from real Google profiles (with avatar_url or newer row)
+  function dedupeDirList() {
+    const dirList = document.getElementById('dir-list');
+    if (!dirList) return;
+    const rows = Array.from(dirList.querySelectorAll('.ig-row-card'));
+    const byHandle = new Map();
+    const remoteList = Array.isArray(window.__tabokaRemoteProfiles) ? window.__tabokaRemoteProfiles : [];
+    const remoteHandles = new Map();
+    remoteList.forEach((rp) => {
+      const h = normHandle(rp.username);
+      if (h) remoteHandles.set(h, rp);
+    });
+
+    rows.forEach((row) => {
+      const raw = row.getAttribute('data-eng-raw') || '';
+      const parts = raw.split('||');
+      const name = (parts[0] || '').trim();
+      const handle = normHandle(parts[1] || '');
+      if (!handle) return;
+
+      const remote = remoteHandles.get(handle);
+      const isRemoteMatch = Boolean(remote && String(remote.name || '').trim().toLowerCase() === name.toLowerCase());
+
+      if (!byHandle.has(handle)) {
+        byHandle.set(handle, { row, isRemoteMatch });
+      } else {
+        const prev = byHandle.get(handle);
+        if (isRemoteMatch && !prev.isRemoteMatch) {
+          // New Google account beats old duplicate author — remove the old row!
+          prev.row.remove();
+          byHandle.set(handle, { row, isRemoteMatch });
+        } else {
+          // Duplicate older row — remove it cleanly!
+          row.remove();
+        }
+      }
+    });
+  }
+
+  // Wrap __tabokaRenderIgList so deduplication always runs immediately
+  const _prevR = window.__tabokaRenderIgList;
+  if (typeof _prevR === 'function') {
+    window.__tabokaRenderIgList = function() {
+      const out = _prevR.apply(this, arguments);
+      dedupeDirList();
+      return out;
+    };
+  }
+
+  // Auto-migrate old Supabase projects matching the signed-in user's @username!
+  async function autoMigrateOwnOldPosts() {
+    try {
+      const sess = JSON.parse(localStorage.getItem(USER_SESS_KEY) || 'null');
+      if (!sess || !sess.user || !sess.access_token) return;
+      const uid = sess.user.id;
+      let loc = {};
+      try { loc = JSON.parse(localStorage.getItem('taboka_profile_' + uid) || '{}') || {}; } catch {}
+      const meta = sess.user.user_metadata || {};
+      const myName = (loc.name || meta.taboka_name || meta.full_name || meta.name || '').trim();
+      const myHandle = normHandle(loc.ig || meta.taboka_ig || '');
+      if (!myName || !myHandle || typeof projects === 'undefined' || !Array.isArray(projects)) return;
+
+      const oldOnes = projects.filter((p) => {
+        const parts = String(p.student || '').split('||');
+        const pn = (parts[0] || '').trim();
+        const ph = normHandle(parts[1] || '');
+        return ph === myHandle && pn.toLowerCase() !== myName.toLowerCase();
+      });
+
+      for (const p of oldOnes) {
+        const newStu = myName + '||' + myHandle;
+        try {
+          await fetch(SUPA_BASE + '/rest/v1/projects?id=eq.' + encodeURIComponent(p.id), {
+            method: 'PATCH',
+            headers: {
+              apikey: SUPA_ANON,
+              Authorization: 'Bearer ' + sess.access_token,
+              'Content-Type': 'application/json',
+              Prefer: 'return=minimal'
+            },
+            body: JSON.stringify({ student: newStu })
+          });
+        } catch {}
+        p.student = newStu;
+      }
+      if (oldOnes.length) {
+        try { if (typeof saveProjects === 'function') saveProjects(projects); } catch {}
+        if (typeof renderProjects === 'function') renderProjects();
+        if (typeof window.__tabokaRenderIgList === 'function') window.__tabokaRenderIgList();
+      }
+    } catch {}
+  }
+
+  // Clean blank / unrenderable slides in cards (fixes grey/black empty slides!)
+  function auditProjectImages() {
+    document.querySelectorAll('.slide img, .tp-post-tile img, .card img').forEach((img) => {
+      if (img.dataset.tabokaAudited) return;
+      img.dataset.tabokaAudited = '1';
+      const srcVal = img.getAttribute('src') || '';
+      if (!srcVal || srcVal === 'null' || srcVal === 'undefined' || srcVal.length < 20) {
+        const slide = img.closest('.slide');
+        if (slide) slide.classList.add('tp-broken-slide');
+        img.style.display = 'none';
+        return;
+      }
+      img.addEventListener('error', () => {
+        const slide = img.closest('.slide');
+        if (slide) slide.classList.add('tp-broken-slide');
+      });
+    });
+  }
+
+  setTimeout(dedupeDirList, 800);
+  setTimeout(autoMigrateOwnOldPosts, 1500);
+  setTimeout(auditProjectImages, 900);
+  setTimeout(auditProjectImages, 2500);
+  const igpForm = document.getElementById('igp-form');
+  if (igpForm) igpForm.addEventListener('submit', () => setTimeout(autoMigrateOwnOldPosts, 700));
+  const tpEditForm = document.getElementById('tp-edit-form');
+  if (tpEditForm) tpEditForm.addEventListener('submit', () => setTimeout(autoMigrateOwnOldPosts, 700));
+})();
+</script>
+
+
+
+
+
+<script>
+/* TABOKA ENGLISH-ONLY USERNAME ENFORCER (IG RULES: a-z, 0-9, . , _) */
+(function() {
+  const IDS = ['tp-ed-handle', 'igp-in-ig', 'f-ig', 'tm-ig'];
+  let lastWarn = 0;
+
+  function cleanIgUsername(raw) {
+    return String(raw || '')
+      .toLowerCase()
+      .replace(/^@+/, '')
+      .replace(/[^a-z0-9._]/g, '')
+      .replace(/\.{2,}/g, '.')
+      .slice(0, 30);
+  }
+
+  function isValidIgUsername(v) {
+    if (!v) return true; // optional fields can be empty
+    return /^[a-z0-9._]{1,30}$/.test(v);
+  }
+
+  function warnEnglishOnly() {
+    const now = Date.now();
+    if (now - lastWarn < 2200) return;
+    lastWarn = now;
+    if (typeof toast === 'function') {
+      toast('اليوزر لازم يكون بالإنكليزي فقط (a-z, 0-9, . , _) مثل انستغرام');
+    }
+  }
+
+  function attach(el) {
+    if (!el || el.dataset.igEnforced) return;
+    el.dataset.igEnforced = '1';
+    el.setAttribute('dir', 'ltr');
+    el.setAttribute('autocapitalize', 'none');
+    el.setAttribute('autocorrect', 'off');
+    el.setAttribute('spellcheck', 'false');
+    el.setAttribute('maxlength', '30');
+
+    el.addEventListener('input', () => {
+      const before = el.value;
+      const after = cleanIgUsername(before);
+      if (before !== after) {
+        const hadBad = /[^a-zA-Z0-9._@\s]/.test(before);
+        el.value = after;
+        if (hadBad) warnEnglishOnly();
+      }
+    });
+
+    el.addEventListener('blur', () => {
+      el.value = cleanIgUsername(el.value).replace(/^\.+|\.+$/g, '');
+    });
+  }
+
+  function scan() {
+    IDS.forEach((id) => attach(document.getElementById(id)));
+  }
+
+  // Capture form submits to guarantee clean English-only usernames before save/upload
+  document.addEventListener('submit', (e) => {
+    const form = e.target;
+    if (!form || !form.querySelectorAll) return;
+    IDS.forEach((id) => {
+      const el = form.querySelector('#' + id);
+      if (!el) return;
+      const raw = el.value || '';
+      const cleaned = cleanIgUsername(raw).replace(/^\.+|\.+$/g, '');
+      if (raw && !isValidIgUsername(raw.replace(/^@+/, '').toLowerCase())) {
+        el.value = cleaned;
+        warnEnglishOnly();
+      } else {
+        el.value = cleaned;
+      }
+    });
+  }, true);
+
+  scan();
+  setTimeout(scan, 600);
+  setTimeout(scan, 1800);
 })();
 </script>
 
