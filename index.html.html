@@ -10079,7 +10079,128 @@ html.tb-lab-lock, body.tb-lab-lock {
   stroke-linejoin: round;
 }
 
+
+/* TABOKA V21: PWA INSTALL BANNER + IOS/ANDROID GUIDE */
+#tb-pwa-bar {
+  position: fixed;
+  inset-inline: 12px;
+  bottom: 14px;
+  z-index: 1400;
+  max-width: 460px;
+  margin: 0 auto;
+  background: rgba(20, 19, 17, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(201, 74, 41, 0.45);
+  border-radius: 16px;
+  padding: 10px 12px;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+}
+#tb-pwa-bar.show { display: flex; }
+#tb-pwa-bar img {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+.tb-pwa-txt {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.tb-pwa-t {
+  font-size: 13px;
+  font-weight: 800;
+  color: #F2EDE4;
+  line-height: 1.25;
+}
+.tb-pwa-s {
+  font-size: 11px;
+  color: rgba(242, 237, 228, 0.65);
+  margin-top: 1px;
+}
+#tb-pwa-go {
+  border: none;
+  background: #C94A29;
+  color: #fff;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+}
+#tb-pwa-x {
+  border: none;
+  background: transparent;
+  color: rgba(242, 237, 228, 0.55);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 2px 4px;
+  line-height: 1;
+}
+#tb-pwa-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1600;
+  background: rgba(8, 8, 7, 0.84);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+#tb-pwa-modal.open { display: flex; }
+.tb-pwa-card {
+  width: 100%;
+  max-width: 390px;
+  background: #141311;
+  border: 1px solid rgba(242, 237, 228, 0.14);
+  border-radius: 22px;
+  padding: 20px 18px;
+  text-align: center;
+  color: #F2EDE4;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+.tb-pwa-card img {
+  width: 68px;
+  height: 68px;
+  border-radius: 16px;
+  margin-bottom: 10px;
+}
+.tb-pwa-steps {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 14px 0 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(242, 237, 228, 0.88);
+}
+.tb-pwa-step {
+  background: rgba(242, 237, 228, 0.05);
+  border: 1px solid rgba(242, 237, 228, 0.08);
+  border-radius: 11px;
+  padding: 9px 11px;
+}
+
 </style>
+
+<!-- TABOKA PWA META -->
+<meta name="theme-color" content="#0E0E0D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TABOKA">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADhElEQVR42u3dPW7bMBiAYVrQGp/AQwxkMXKOHCOnyzFyjsJLAXfwQToQNYL8uDJF0qL4vFOXyDX15JOsKNFmu30I0ncNlkBwCA7BITgEh+BQW40VXuN8Olro7O32h9IvsSl0EQyIFUDJj+Mri8enZ/sve39+/ypNJBuOTyaAuCOUXEry4PgoA4slEMniYy4OLFZMZBaOiwwsFktkjo+BjFV22SlzPjYmTo74kli0MkLS5sdARg8jJG1+DGTwkQcHGV35GMjgYy4OPytZTdN35ZCgT61/vs2JwwGlz4PLMFGGOjy4DDeJU1cHF7cJKhWHs42ezzxMDiXhMDY6Hx4mh+AQHKqBwwmH0w6TQw4rgkNwCA7BITgEh+AQHIJDgkNwCA7BITgEh+AQHIJDcEhwCA7BoRKNlV/v61NCNL3Kv2M2YtFQcQ2rERkrszi+vtjHyR3e3msSGavJwGJ+cQ0vREr7GGq+K7W1mGVxxLFBRiEfpU/jfJTVPXAYG60PD5NDcAgOwSE4BIfgEByCQ3AIDgkOwaEMjQv8P8U7nW5t+o9/W99+pzjisu72h4SvjY+GuL7ErW+/98NK2spO/8LWt98pjsPb+8wF2u0PV0Z669s3OWRyCA7BITgEhwSH4BAcgkNwCA7BITgEh+Co3fH1Jd4Nldz5dLxyJ1Xr2zc5QvL6TvzC1rdfs2XdQxq/b9KWacr3XOvb7xpHnWVqfftOSAWH4BAcgkNwCA4JDsEhOASH4BAcgiOE8O/Zlov6ayRrKi5s0QdEmhy6Ew7Do92xUW9y8NHiYha/E+zx6Tk+wTC+JQ+LzMViDY8rv7yNj0Q0fz3XMDm+JaKFs6iN4y5vTz7KCg7BITgEh+AQHIJDgkNwCA7BITgEh+AQHIJDcAgOCQ7BITgEh+BQMzh2+0PwC2qrLu7cuKNNDjmsCA7dE4fTjp5POEwOzTisGB7djg2TQzlwGB4rGxt5cPx3+KjFpuzWYfqGDI9+zjZSzjn46OSAchsOB5euDig3Tw4Hl34OKCmHFT76kRESrnPw0YmMkHYRjI8eZIQQNtvtQ9qrnk/H+A9/lHjhn02SP0ykXz6/vKQRskoZsybHp/lhhCyNxfwLEHNxILJKFjlxfPKByB1ZhHxXLLPh+EkJKHVAhAJXsfPj+ImIylXohxulcIDSKIjaONRobhMUHIJDcAgOwSE41Fh/AcC8hhdc15b/AAAAAElFTkSuQmCC">
+<link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAADkUlEQVR42u3dPW7iUBSAUWPRhhVQgESDso4sI6ubZcw6IppIpGAhU1hCUQYR4/dnrs9XTTN54XHmPjtxJqvN5qWTptbbAgEkgASQAJIAEkACSItoXXm9y/lk00u33R+rrbWq8JVoaAJjKgjoppvd4dWbWrqvz49qkooA+kEHmvlgys4oM6DvdLiZraSMjLIBQmeZjPIAuupB57kYpRvq6Vlg13cq/QY5aQKhYxT19BhFKaOop4ehFEM9PUox1KevqkiGigMakNIT1dCjQ6inRymG+kf1aAmNf6/7aUjlYugxQA4vB1nmuzBpLCDjxxAygdRoAhk/hpAJpKbXQNJEQM4vp9j9U8wEkiNMACkgIBdA+vUyyASSI0wACSABJAEkgASQAJIAEkACSABJAAkgASSAJIAEkAASQAJIAkgA6blaN1n15u9kVGJNfgR0jU6Yhr2tzGjdhM7p/c37nb3jn7/1Ga0r60GnXMPeXhnVMdTXf4WKtMk1AA3jh57KhupcbrqN17wBGT+xh5AJJIAEkAASQBJAAkgACSAJIAEkgASQBJByt57/pzg8ozmh8c+QxFgCoNv7vt0fp/3dy/k0ZvdjLOEIy7zvXddt98df/93HWAKg/Ps+ZvdjLAGQ3IUJIAkgASSABJAEkAASQAJIAkgACSABJAGk6IBO72+X8ynxg9x/HjTGEgCVMjRm32Ms0bC5P1Sfsvsj9z3GEgC13MEYSzjCBJAAkgASQAJIAEkACSABJIAkgASQABJAUnFAu8Nrl/Cf3Gpaw4YPm28CadlHmCEUdfzUnkAMxdvkSs9E7w6vX58f15cX9QHh+dCpM366mg/VDy/pOyOV2+doE+gmIz01nTaAGr5UuY0XQAJIAkgACSABJIAkgASQABJAEkACSAAJIAkgASSABJAEkAASQAJIAkjFAG33x86PIS+74d0fJJhAcoQJIC0IkMsgF0B3LoBMIDnCNHNATjHnlwmkpkeYIWT8mEBqehFtCBk/eSYQQ0vQU+Q2fiRJBWj8e91P+LiGkMNr+hHGED157sIYWvKlTxKgK1KGgumZcJk7cQIxRE/qEcYQPV3XrTabl8RP4nI+DX/wO3gWRSd1AhlF9OSZQD/mkFH0LHdbWb4ynA0QRkujUwTQ/4xImo+brsD3o4oAuskIplZoCtEpDui+JNWp9LfAawCCKRialoAULI+0CiABJIAEkASQANLT9A/3mqovz67A5wAAAABJRU5ErkJggg==">
+<link rel="manifest" href="data:application/manifest+json;charset=utf-8,{%22name%22: %22TABOKA — طابوگة%22, %22short_name%22: %22TABOKA%22, %22description%22: %22منصة طلاب العمارة العراقيين — مشاريع، أسطوات، حاسبة، ومختبر شمس%22, %22start_url%22: %22https://taboka.vercel.app/%22, %22scope%22: %22https://taboka.vercel.app/%22, %22display%22: %22standalone%22, %22orientation%22: %22portrait%22, %22background_color%22: %22%230E0E0D%22, %22theme_color%22: %22%230E0E0D%22, %22lang%22: %22ar%22, %22dir%22: %22rtl%22, %22icons%22: [{%22src%22: %22data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAADkUlEQVR42u3dPW7iUBSAUWPRhhVQgESDso4sI6ubZcw6IppIpGAhU1hCUQYR4/dnrs9XTTN54XHmPjtxJqvN5qWTptbbAgEkgASQAJIAEkACSItoXXm9y/lk00u33R+rrbWq8JVoaAJjKgjoppvd4dWbWrqvz49qkooA+kEHmvlgys4oM6DvdLiZraSMjLIBQmeZjPIAuupB57kYpRvq6Vlg13cq/QY5aQKhYxT19BhFKaOop4ehFEM9PUox1KevqkiGigMakNIT1dCjQ6inRymG+kf1aAmNf6/7aUjlYugxQA4vB1nmuzBpLCDjxxAygdRoAhk/hpAJpKbXQNJEQM4vp9j9U8wEkiNMACkgIBdA+vUyyASSI0wACSABJAEkgASQAJIAEkACSABJAAkgASSAJIAEkAASQAJIAkgA6blaN1n15u9kVGJNfgR0jU6Yhr2tzGjdhM7p/c37nb3jn7/1Ga0r60GnXMPeXhnVMdTXf4WKtMk1AA3jh57KhupcbrqN17wBGT+xh5AJJIAEkAASQBJAAkgACSAJIAEkgASQBJByt57/pzg8ozmh8c+QxFgCoNv7vt0fp/3dy/k0ZvdjLOEIy7zvXddt98df/93HWAKg/Ps+ZvdjLAGQ3IUJIAkgASSABJAEkAASQAJIAkgACSABJAGk6IBO72+X8ynxg9x/HjTGEgCVMjRm32Ms0bC5P1Sfsvsj9z3GEgC13MEYSzjCBJAAkgASQAJIAEkACSABJIAkgASQABJAUnFAu8Nrl/Cf3Gpaw4YPm28CadlHmCEUdfzUnkAMxdvkSs9E7w6vX58f15cX9QHh+dCpM366mg/VDy/pOyOV2+doE+gmIz01nTaAGr5UuY0XQAJIAkgACSABJIAkgASQABJAEkACSAAJIAkgASSABJAEkAASQAJIAkjFAG33x86PIS+74d0fJJhAcoQJIC0IkMsgF0B3LoBMIDnCNHNATjHnlwmkpkeYIWT8mEBqehFtCBk/eSYQQ0vQU+Q2fiRJBWj8e91P+LiGkMNr+hHGED157sIYWvKlTxKgK1KGgumZcJk7cQIxRE/qEcYQPV3XrTabl8RP4nI+DX/wO3gWRSd1AhlF9OSZQD/mkFH0LHdbWb4ynA0QRkujUwTQ/4xImo+brsD3o4oAuskIplZoCtEpDui+JNWp9LfAawCCKRialoAULI+0CiABJIAEkASQANLT9A/3mqovz67A5wAAAABJRU5ErkJggg==%22, %22sizes%22: %22192x192%22, %22type%22: %22image/png%22, %22purpose%22: %22any maskable%22}, {%22src%22: %22data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAIAAAB7GkOtAAALS0lEQVR42u3dPU4rSxCAUTNyildAABKJxTpYBqtjGawDOUGCgIXc4EoWso3xz3R3ddc50dOLTMtT39SYa25Wq9sFAPlMjgBAAAAQAAAEAAABAEAAABAAAAQAAAEAQAAAEAAABAAAAQBAAAAQAAAEAAABAEAAABAAAAQAAAEAQAAAEAAAFovFYukILvD9uXEIEM3dw9ohnOVmtbp1CmY9qIIAYOiDGAiAoQ+IgQCY+zvuH5+8dSCar493JRCAmee+cQ8ZkpCwBLkCcOLcN/Ehcw/ylCBLAP4c/YY+iEG2DIwfgOOj39wHJUibgZEDcGT0m/vA6SUYNQNjBsDoB2QgXQCMfkAG0gXgt9Fv7gOzl2CMDAwSgIPT3+gHymVggAZ0HwA3/oBVIGMA3PgDVoF0ATD6ARm4Upd/Ecz0Bxo6OG16/Ebh/jaA/VM2+oEgq0Bfe0BPAXDjD8RvQEcZ6CYAbvwBq8C8+vgMwPQHItufSF18JNBBAEx/QANKiP4IaOcEjX4guJ3HQZGfBYXeAEx/oPdVIPIeEDcApj+gARkDYPoDGpAxAKY/oAEZA2D6AxqQMQCmP6ABGQNg+gMakDEApj+gARkDYPoDGpAxAKY/oAF5NwDTH8jZgNQB6PFv6ACMMQOnOD+5238g4RLQsAHNAmD6AxrQtgFTwLMAyNaARAHw6B+g+VScmv+cbv8BS0CTBkyhfn6AzA0YPAAe/gAEmZBTw5/N7T9AwwdBU5CfGUADKqsXAA9/AEJNyzYbgNt/gOZTsVIA3P4DRJuZDTYAt/8AEWZjjQD8TJnpD3BKAyosAZMTB8ipeADc/gPEXAJsAAA2gMK3/wCEmqL1NgDPfwBCTcuCAXD7DxB5llbaANz+A0SbmT4EBkiqVAD89ifAXEtAoadANgAAGwAAAnAlz38Arlf6KZANAMAGAIAAXMPzH4C5FH0KZAMAsAEAIAAACMB5fAAAMK9yHwPYAABsAAAIAAACcAZ/AQagtBknbakNwCfAAMEnqkdAAEkJAIAAACAAAAgAAAJwlC+BACinxBdC2AAAbAAACAAAAgCAAAAgAAAIAAACAIAAACAAAAgAAAIAgAAAIAAACAAAAgCAAAAgAAAIAAACAIAAACAAAAgAAAIAIAAACAAAAgCAAAAgAAAIAAACAIAAACAAAAgAAAIAgAAAIAAACAAAAgCAAAAgAAAIAAACAIAAACAAAAgAAAIAIACOAEAAABAAAAQAAAEAQAAAEAAABAAAAQBAAAAQAAAEAAABAEAAABAAAEpaOoIrfX28OwRo5f7xySEIgLkPqa9EJRAAcx+UQAkEwOiHxJeqDJzCh8CmP7hmbQBc+k7avDw7Jahv/fp2/Mq1BwhAqdFv7kNb22vwtxJ4HCQAM09/cx/6KoFV4Dc+AzD9YcASnLXN2wD4471i9ENHDdhfBewBNoCZbysA16wAjHz7750EYzTAgyABMP1BAxAA0x80QAAAEAC3/27/wRIgAN4xgCtaAAAQgAHZB8FVLwDYFsF1LQAACIBNEHDtC4A9EXB1CwAAAgCAAAAgAAAIAAACAIAAACAAAAgAAAIAgAAAIAAACAAAAgCAAAAgAAAIAAACAIAAAAgAAAIAgAAAIAAACAAAAgCAAAAgAAAIAAACAIAAACAAAAgAAAIAgAAAIAAACAAAAgDA+ZaOoBfr17cIL2Pz8uxMnElfZ4IAmPszv56GV7gzcSbMwiMg07+z1+ZMnAk2gHSj/+5hHeGFfX9udl5ktVs8Z+JMsAGkm/53D+sgV/XBF1PnFs+ZOBMEINf0D3VJH7m8S1/bzsSZIAC5xLyk275CZ+JMEIDxb/97uWa2r7PczZ0zcSYIQKLp7/U7E2eCACTV18pc59U6E2eCAAAgAGPp7qnuwZu7ebd7Z+JMEAAABAAAAQBAAAAQAAAEAAABAEAAABAAAAEAQAAAEAAABAAAAQBAAAAQAAAEAAABAEAAABAAAAQAAAEAQAAAEAAABAAAAQBAAAAQAAAEAAABAEAAABAAAAFwBAACAIAAACAAAAgAAAIAgAAwi83L8///+P7cdPfit695+1M4E2dS7UwQAAAEoH993dzVebXOxJkgACPrfS8u8fqdiTNBANI1oJfbpQpPdZ2JM0EA0ol/bdd/hc7EmSAAKZaA/1dOzItn54WVvq1zJs4EAcjYgGiX9/6LqXNVOxNnwuyWjiByA9avb5H36MqXtDNxJtgA8q4CXpszcSbYADI24OddXvLr2Zk4EwTANuBMnIkz4XIeAQEIAAACAIAAACAAAAgAAAIAgAAAIAAACAAAAgCAAAAgAAAIAAACAIAAACAAAAgAAAIAgAAAIAAACAAAAgCAAAAIAAACAIAAACAAAAgAAAIAgAAAIAAACAAAAgCAAAAgAAAIAAAC0NT69c0hgKtbAFK4f3xyCODaFwAABMCeCLiuBcAmCLjqBQAAAbAtAq5oARhyH/SOgVGnv+c/AgAgAFgCwO2/AGiABoDpLwAaoAFg+guAd5IGgGt2OEtHcHAJ+Pp4P/h+2rw8Ox/ocfS7/bcBnNEAtxVg+tsA7AGH32G2AQg+901/Abh2DziYASWA4HPf6BeAgqvA6e9CoNUNHEf4DMA7CVyzNgBOeD8dXwUAo18Axn9vKQGY+wKgBEoA5r4AeP8B9MOHwAACAIAAACAAAAgAAAIAgAAAIAAACAAAAgCAAAAgAAAIAAACAIAAACAAAAgAAAIAgAAAIAAACAAAAgCAAAAgAAACAIAAACAAAAgAAAIAgAAAIAAACAAAAgCAAAAgAAAIAAACAIAAACAAAAgAAAIAgAAAIAAACAAAAgCAAAAgAAAC4AgABAAAAQBAAAAQAAAEAAABAEAAABAAAAQAAAEAQAAAEAAABAAAAQCgiwDcPay3//318e5kAWb0c67+nLc2AAAEAAABAEAAABAAAIoGwC8CAQSfqHMGYK7fTAKgwqT1CAggKQEAEAAABOBivhACYF4lvgTCBgBgAwBAAAAQgAv5GABgLuU+ALABANgAABCA63kKBHC9os9/bAAANgAABGAWngIBXKP08x8bAIANoGLKAIgwMwsGwN+HAYg8S+s9ArIEAISalmUDYAkACDtFfQgMkFTxAPh9UIDTVfjtTxsAgA2gPEsAQLTb/zYbgAYARJiNlQLg14EAos3MNp8BWAIAmk/FegGwBACEmpbNfgvIEgDQdh5WDcBO1jQAYGcS1nxYUnsD8CAIIMiEbPwPwSwBgNv/VhoEwIMggEXThz8tNwAPggCaT8UQ3wVkCQCS3/430SwAHgQBpn/D2//GG4AGAKZ/w0fijR8B+TAAyKztDIz19wAsAUCq2/+22gfAgyAg5/Rv/ggkxAagAYDpnzQAGgCY/nkDoAGA6Z83ABoAmP55A6ABgOmfNwAaAJj+eQOgAYDpnzcAGgCY/nkDoAGA6V/UzWp1G/w0vz83O//n/vHJmwwIPvoX4b/ubIp/pvsnaBUATP8UAdAAwPQvoYNHQFv7z4IWHgcBwUb/op8vuu8pAL9lQAMAN/4pAmAVANz4z2Lq8egPnrJPBQDTf/wNwCoAGP3ZA/BbA2QAqDD6F53/YfPuA2AVANz4pw6AVQBw4583AMczoATA9XN/mNE/ZgBkADD6UwdABgCjP3UA/syAEgDH/wnRqKM/SwBOyYASgLmfavTnCsCJGRADyDz084z+jAE4twR6ABkmfra5nz0Al5VAEmCYcZ957gvAPCUAOpV57guAGIChLwACIAZg6AsAqgBmvQAAMLjJEQAIAAACAIAAACAAAAgAAAIAgAAAIAAACAAAAgCAAAAgAAAIAAACAIAAACAAAAgAAAIAgAAAIAAACAAAO/4Bji+HKuAGZt8AAAAASUVORK5CYII=%22, %22sizes%22: %22512x512%22, %22type%22: %22image/png%22, %22purpose%22: %22any maskable%22}]}">
+<!-- /TABOKA PWA META -->
 </head>
 <body class="locked">
 <div id="scroll-prog" aria-hidden="true"></div>
@@ -20330,6 +20451,105 @@ populateProjUniFilter();
   <div style="color:#555;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:13px;">ارفع سطوع الشاشة ووجّهها على ماكيتك حسب الاتجاه والارتفاع.</div>
   <button type="button" id="sl-lamp-close">× إغلاق الضوء</button>
 </div>
+
+
+<div id="tb-pwa-bar" role="region" aria-label="تثبيت تطبيق طابوگة">
+  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADhElEQVR42u3dPW7bMBiAYVrQGp/AQwxkMXKOHCOnyzFyjsJLAXfwQToQNYL8uDJF0qL4vFOXyDX15JOsKNFmu30I0ncNlkBwCA7BITgEh+BQW40VXuN8Olro7O32h9IvsSl0EQyIFUDJj+Mri8enZ/sve39+/ypNJBuOTyaAuCOUXEry4PgoA4slEMniYy4OLFZMZBaOiwwsFktkjo+BjFV22SlzPjYmTo74kli0MkLS5sdARg8jJG1+DGTwkQcHGV35GMjgYy4OPytZTdN35ZCgT61/vs2JwwGlz4PLMFGGOjy4DDeJU1cHF7cJKhWHs42ezzxMDiXhMDY6Hx4mh+AQHKqBwwmH0w6TQw4rgkNwCA7BITgEh+AQHIJDgkNwCA7BITgEh+AQHIJDcEhwCA7BoRKNlV/v61NCNL3Kv2M2YtFQcQ2rERkrszi+vtjHyR3e3msSGavJwGJ+cQ0vREr7GGq+K7W1mGVxxLFBRiEfpU/jfJTVPXAYG60PD5NDcAgOwSE4BIfgEByCQ3AIDgkOwaEMjQv8P8U7nW5t+o9/W99+pzjisu72h4SvjY+GuL7ErW+/98NK2spO/8LWt98pjsPb+8wF2u0PV0Z669s3OWRyCA7BITgEhwSH4BAcgkNwCA7BITgEh+Co3fH1Jd4Nldz5dLxyJ1Xr2zc5QvL6TvzC1rdfs2XdQxq/b9KWacr3XOvb7xpHnWVqfftOSAWH4BAcgkNwCA4JDsEhOASH4BAcgiOE8O/Zlov6ayRrKi5s0QdEmhy6Ew7Do92xUW9y8NHiYha/E+zx6Tk+wTC+JQ+LzMViDY8rv7yNj0Q0fz3XMDm+JaKFs6iN4y5vTz7KCg7BITgEh+AQHIJDgkNwCA7BITgEh+AQHIJDcAgOCQ7BITgEh+BQMzh2+0PwC2qrLu7cuKNNDjmsCA7dE4fTjp5POEwOzTisGB7djg2TQzlwGB4rGxt5cPx3+KjFpuzWYfqGDI9+zjZSzjn46OSAchsOB5euDig3Tw4Hl34OKCmHFT76kRESrnPw0YmMkHYRjI8eZIQQNtvtQ9qrnk/H+A9/lHjhn02SP0ykXz6/vKQRskoZsybHp/lhhCyNxfwLEHNxILJKFjlxfPKByB1ZhHxXLLPh+EkJKHVAhAJXsfPj+ImIylXohxulcIDSKIjaONRobhMUHIJDcAgOwSE41Fh/AcC8hhdc15b/AAAAAElFTkSuQmCC" alt="TABOKA">
+  <div class="tb-pwa-txt">
+    <div class="tb-pwa-t">نزّل تطبيق طابوگة</div>
+    <div class="tb-pwa-s">مجاناً للآيفون والأندرويد · بدون متجر</div>
+  </div>
+  <button type="button" id="tb-pwa-go">تثبيت</button>
+  <button type="button" id="tb-pwa-x" aria-label="إغلاق">×</button>
+</div>
+
+<div id="tb-pwa-modal" role="dialog" aria-modal="true" aria-label="طريقة تثبيت طابوگة">
+  <div class="tb-pwa-card">
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADhElEQVR42u3dPW7bMBiAYVrQGp/AQwxkMXKOHCOnyzFyjsJLAXfwQToQNYL8uDJF0qL4vFOXyDX15JOsKNFmu30I0ncNlkBwCA7BITgEh+BQW40VXuN8Olro7O32h9IvsSl0EQyIFUDJj+Mri8enZ/sve39+/ypNJBuOTyaAuCOUXEry4PgoA4slEMniYy4OLFZMZBaOiwwsFktkjo+BjFV22SlzPjYmTo74kli0MkLS5sdARg8jJG1+DGTwkQcHGV35GMjgYy4OPytZTdN35ZCgT61/vs2JwwGlz4PLMFGGOjy4DDeJU1cHF7cJKhWHs42ezzxMDiXhMDY6Hx4mh+AQHKqBwwmH0w6TQw4rgkNwCA7BITgEh+AQHIJDgkNwCA7BITgEh+AQHIJDcEhwCA7BoRKNlV/v61NCNL3Kv2M2YtFQcQ2rERkrszi+vtjHyR3e3msSGavJwGJ+cQ0vREr7GGq+K7W1mGVxxLFBRiEfpU/jfJTVPXAYG60PD5NDcAgOwSE4BIfgEByCQ3AIDgkOwaEMjQv8P8U7nW5t+o9/W99+pzjisu72h4SvjY+GuL7ErW+/98NK2spO/8LWt98pjsPb+8wF2u0PV0Z669s3OWRyCA7BITgEhwSH4BAcgkNwCA7BITgEh+Co3fH1Jd4Nldz5dLxyJ1Xr2zc5QvL6TvzC1rdfs2XdQxq/b9KWacr3XOvb7xpHnWVqfftOSAWH4BAcgkNwCA4JDsEhOASH4BAcgiOE8O/Zlov6ayRrKi5s0QdEmhy6Ew7Do92xUW9y8NHiYha/E+zx6Tk+wTC+JQ+LzMViDY8rv7yNj0Q0fz3XMDm+JaKFs6iN4y5vTz7KCg7BITgEh+AQHIJDgkNwCA7BITgEh+AQHIJDcAgOCQ7BITgEh+BQMzh2+0PwC2qrLu7cuKNNDjmsCA7dE4fTjp5POEwOzTisGB7djg2TQzlwGB4rGxt5cPx3+KjFpuzWYfqGDI9+zjZSzjn46OSAchsOB5euDig3Tw4Hl34OKCmHFT76kRESrnPw0YmMkHYRjI8eZIQQNtvtQ9qrnk/H+A9/lHjhn02SP0ykXz6/vKQRskoZsybHp/lhhCyNxfwLEHNxILJKFjlxfPKByB1ZhHxXLLPh+EkJKHVAhAJXsfPj+ImIylXohxulcIDSKIjaONRobhMUHIJDcAgOwSE41Fh/AcC8hhdc15b/AAAAAElFTkSuQmCC" alt="TABOKA">
+    <h3 style="margin:0 0 4px;font-size:17px;font-weight:800;">تثبيت تطبيق طابوگة</h3>
+    <div style="font-size:12px;color:rgba(242,237,228,0.62);">يشتغل بملء الشاشة مثل التطبيق الحقيقي</div>
+    <div class="tb-pwa-steps" id="tb-pwa-steps"></div>
+    <button type="button" id="tb-pwa-close" style="width:100%;border:none;background:#C94A29;color:#fff;border-radius:12px;padding:11px;font-size:14px;font-weight:700;cursor:pointer;font-family:'IBM Plex Sans Arabic',sans-serif;">تمام فهمت</button>
+  </div>
+</div>
+
+<script>
+/* TABOKA V21: PWA INSTALL (ANDROID NATIVE PROMPT + IOS GUIDE) */
+(function() {
+  const bar = document.getElementById('tb-pwa-bar');
+  const goBtn = document.getElementById('tb-pwa-go');
+  const xBtn = document.getElementById('tb-pwa-x');
+  const modal = document.getElementById('tb-pwa-modal');
+  const steps = document.getElementById('tb-pwa-steps');
+  const closeBtn = document.getElementById('tb-pwa-close');
+  if (!bar || !goBtn || !modal) return;
+
+  const DISMISS_KEY = 'taboka_pwa_dismiss_v1';
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  let deferredPrompt = null;
+
+  function showStepsModal(ios) {
+    if (steps) {
+      const iosBox = `<div class="tb-pwa-step" style="${ios ? 'border-color:rgba(201,74,41,0.5);' : ''}">
+        <div style="font-weight:800;color:#F2B5A0;margin-bottom:5px;">🍎 للآيفون (Safari)</div>
+        <div><b>1.</b> افتح الموقع في <b>Safari</b>.</div>
+        <div><b>2.</b> اضغط زر <b>المشاركة (⬆)</b> أسفل الشاشة.</div>
+        <div><b>3.</b> اختر <b>«إضافة إلى الشاشة الرئيسية»</b> ثم <b>إضافة</b>.</div>
+      </div>`;
+      const andBox = `<div class="tb-pwa-step" style="${!ios ? 'border-color:rgba(201,74,41,0.5);' : ''}">
+        <div style="font-weight:800;color:#F2B5A0;margin-bottom:5px;">🤖 للأندرويد (Chrome)</div>
+        <div><b>1.</b> افتح الموقع في <b>Chrome</b>.</div>
+        <div><b>2.</b> اضغط النقاط الثلاث <b>(⋮)</b> أعلى الشاشة.</div>
+        <div><b>3.</b> اختر <b>«تثبيت التطبيق»</b> (أو «إضافة إلى الشاشة الرئيسية»).</div>
+      </div>`;
+      steps.innerHTML = ios ? (iosBox + andBox) : (andBox + iosBox);
+    }
+    modal.classList.add('open');
+  }
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (!isStandalone && localStorage.getItem(DISMISS_KEY) !== '1') {
+      bar.classList.add('show');
+    }
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredPrompt = null;
+    bar.classList.remove('show');
+    try { localStorage.setItem(DISMISS_KEY, '1'); } catch {}
+  });
+
+  // On iPhone Safari, show clean subtle install bar after 2.5s if not dismissed/installed
+  if (!isStandalone && localStorage.getItem(DISMISS_KEY) !== '1') {
+    setTimeout(() => {
+      if (isIOS || !deferredPrompt) bar.classList.add('show');
+    }, 2500);
+  }
+
+  goBtn.addEventListener('click', async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      try { await deferredPrompt.userChoice; } catch {}
+      deferredPrompt = null;
+      bar.classList.remove('show');
+    } else {
+      showStepsModal(isIOS);
+    }
+  });
+
+  if (xBtn) {
+    xBtn.addEventListener('click', () => {
+      bar.classList.remove('show');
+      try { localStorage.setItem(DISMISS_KEY, '1'); } catch {}
+    });
+  }
+  if (closeBtn) closeBtn.addEventListener('click', () => modal.classList.remove('open'));
+  modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+})();
+</script>
 
 </body>
 </html>
