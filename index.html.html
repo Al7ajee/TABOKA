@@ -10199,6 +10199,25 @@ html.tb-lab-lock, body.tb-lab-lock {
   -webkit-overflow-scrolling: touch !important;
 }
 
+
+/* TABOKA V24: REMOVE FLOATING PWA BANNER FOREVER + IRONCLAD PD-MODAL SCROLL LOCK */
+/* V25: #tb-pwa-bar restored */
+html.tp-lock, body.tp-lock, body.lb-open {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+  touch-action: none !important;
+}
+#pd-modal, #pd-modal .pd-sheet, #pd-modal .pd-body,
+#pe-modal, #pe-modal .pe-sheet,
+#lab-modal, #lab-modal .lab-body,
+#sc-modal, #sc-modal .sc-body,
+#dir-modal, #dir-modal .dir-list,
+#tp-modal, #tp-modal .tp-sheet,
+#acct-modal, #acct-modal .acct-sheet {
+  touch-action: pan-y !important;
+  overscroll-behavior: contain !important;
+}
+
 </style>
 
 <!-- TABOKA PWA META -->
@@ -20545,7 +20564,7 @@ populateProjUniFilter();
     e.preventDefault();
     deferredPrompt = e;
     if (!isStandalone && sessionStorage.getItem(DISMISS_KEY) !== '1') {
-      bar.classList.add('show');
+      void 0;
     }
   });
 
