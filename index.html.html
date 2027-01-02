@@ -10189,6 +10189,16 @@ html.tb-lab-lock, body.tb-lab-lock {
   padding: 9px 11px;
 }
 
+
+/* TABOKA V22: LOCK #pd-modal SCROLL + CLEAN BROKEN IMAGES */
+#pd-modal {
+  overscroll-behavior: contain !important;
+}
+#pd-modal .pd-sheet, #pd-modal .pd-body {
+  overscroll-behavior: contain !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
 </style>
 
 <!-- TABOKA PWA META -->
@@ -17158,7 +17168,7 @@ populateProjUniFilter();
 
   // Global scroll lock across modals
   function syncGlobalScrollLock() {
-    const anyOpen = ['tp-modal', 'dir-modal', 'acct-modal', 'sc-modal', 'jb-modal', 'pe-modal', 'flw-modal'].some((id) => {
+    const anyOpen = ['tp-modal', 'dir-modal', 'acct-modal', 'sc-modal', 'jb-modal', 'pe-modal', 'flw-modal', 'pd-modal', 'lab-modal', 'qr-modal', 'tb-pwa-modal'].some((id) => {
       const el = document.getElementById(id);
       return el && el.classList.contains('open');
     });
@@ -17166,7 +17176,7 @@ populateProjUniFilter();
     document.body.classList.toggle('tp-lock', anyOpen);
   }
   const mo = new MutationObserver(syncGlobalScrollLock);
-  ['tp-modal', 'dir-modal', 'acct-modal', 'sc-modal', 'jb-modal', 'pe-modal', 'flw-modal'].forEach((id) => {
+  ['tp-modal', 'dir-modal', 'acct-modal', 'sc-modal', 'jb-modal', 'pe-modal', 'flw-modal', 'pd-modal', 'lab-modal', 'qr-modal', 'tb-pwa-modal'].forEach((id) => {
     const el = document.getElementById(id);
     if (el) mo.observe(el, { attributes: true, attributeFilter: ['class'] });
   });
@@ -18165,7 +18175,7 @@ populateProjUniFilter();
             body: JSON.stringify({
               title: nextTitle,
               desc: nextDesc,
-              images: nextImages,
+              image: JSON.stringify(nextImages),
               student: nextStudent
             })
           });
@@ -19071,6 +19081,29 @@ populateProjUniFilter();
       }
     });
   }
+
+
+  // Also add a permanent "📲 تثبيت التطبيق" button inside #acct-modal so users can open it anytime
+  function injectAcctInstallBtn() {
+    const acct = document.getElementById('acct-modal');
+    if (!acct || acct.querySelector('#tb-acct-install-btn')) return;
+    const host = acct.querySelector('.ig-acct-actions') || acct.querySelector('.acct-body') || acct.querySelector('.acct-sheet');
+    if (!host) return;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.id = 'tb-acct-install-btn';
+    b.style.cssText = 'width:100%;margin-top:8px;padding:11px 14px;border-radius:12px;border:1px solid rgba(201,74,41,0.45);background:rgba(201,74,41,0.14);color:#FFE4DA;font-size:13.5px;font-weight:700;cursor:pointer;font-family:"IBM Plex Sans Arabic",sans-serif;';
+    b.textContent = '📲 تثبيت تطبيق طابوگة (iPhone / Android)';
+    b.addEventListener('click', () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+      } else {
+        showStepsModal(isIOS);
+      }
+    });
+    host.appendChild(b);
+  }
+  setTimeout(injectAcctInstallBtn, 600);
 
   if (closeBtn) closeBtn.addEventListener('click', () => modal.classList.remove('open'));
   if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
@@ -20511,7 +20544,7 @@ populateProjUniFilter();
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredPrompt = e;
-    if (!isStandalone && localStorage.getItem(DISMISS_KEY) !== '1') {
+    if (!isStandalone && sessionStorage.getItem(DISMISS_KEY) !== '1') {
       bar.classList.add('show');
     }
   });
@@ -20519,11 +20552,11 @@ populateProjUniFilter();
   window.addEventListener('appinstalled', () => {
     deferredPrompt = null;
     bar.classList.remove('show');
-    try { localStorage.setItem(DISMISS_KEY, '1'); } catch {}
+    try { sessionStorage.setItem(DISMISS_KEY, '1'); } catch {}
   });
 
   // On iPhone Safari, show clean subtle install bar after 2.5s if not dismissed/installed
-  if (!isStandalone && localStorage.getItem(DISMISS_KEY) !== '1') {
+  if (!isStandalone && sessionStorage.getItem(DISMISS_KEY) !== '1') {
     setTimeout(() => {
       if (isIOS || !deferredPrompt) bar.classList.add('show');
     }, 2500);
@@ -20543,11 +20576,33 @@ populateProjUniFilter();
   if (xBtn) {
     xBtn.addEventListener('click', () => {
       bar.classList.remove('show');
-      try { localStorage.setItem(DISMISS_KEY, '1'); } catch {}
+      try { sessionStorage.setItem(DISMISS_KEY, '1'); } catch {}
     });
   }
   if (closeBtn) closeBtn.addEventListener('click', () => modal.classList.remove('open'));
   modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+})();
+</script>
+
+
+<script>
+/* TABOKA V22: AUTO-HIDE BROKEN/EMPTY GREY SLIDES + PD-MODAL BACKDROP LOCK */
+(function() {
+  const pd = document.getElementById('pd-modal');
+  if (pd) {
+    pd.addEventListener('touchmove', (e) => {
+      if (e.target === pd) e.preventDefault();
+    }, { passive: false });
+  }
+  // Hide empty or failed image tiles cleanly so grey dead squares don't clutter cards/profiles
+  document.addEventListener('error', (e) => {
+    const img = e.target;
+    if (!img || img.tagName !== 'IMG') return;
+    const thumb = img.closest('.pd-thumb, .tp-grid-item, .pe-img-item');
+    if (thumb && !img.closest('.pe-img-item')) {
+      thumb.style.display = 'none';
+    }
+  }, true);
 })();
 </script>
 
