@@ -8357,6 +8357,1728 @@ nav.tabs .tab {
   color: #F2B5A3 !important;
 }
 
+
+/* TABOKA V7: BRICK-HEAD DEFAULT AVATAR + UNIFIED CALC TABS + PROFILE IG */
+.sc-tool-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 13px;
+  background: rgba(242, 237, 228, 0.05);
+  border: 1px solid rgba(242, 237, 228, 0.09);
+}
+.sc-tool-tab {
+  height: 38px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: rgba(242, 237, 228, 0.65);
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sc-tool-tab.active {
+  background: rgba(201, 74, 41, 0.24);
+  border: 1px solid rgba(201, 74, 41, 0.55);
+  color: #F2EDE4;
+}
+#st-type-modes {
+  grid-template-columns: repeat(3, 1fr) !important;
+}
+.tb-brick-av {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+/* Make IG handle pill clearly clickable inside #tp-modal */
+#tp-modal .tp-handle-top {
+  cursor: pointer !important;
+  text-decoration: none !important;
+}
+#tp-modal .tp-handle-top:hover {
+  border-color: rgba(201, 74, 41, 0.65) !important;
+}
+/* Clean #acct-modal: streamline clutter so edits live in Profile */
+#acct-modal #igp-edit-btn {
+  display: none !important;
+}
+
+
+/* =========================================================
+   TABOKA V8: STABLE CALC HEIGHT + FOLLOW SHEET + SMOOTH MOTION
+   ========================================================= */
+
+/* Fix #sc-modal jumping height when switching Scale <-> Stair tabs */
+#sc-modal .sc-sheet {
+  height: 82dvh !important;
+  max-height: 680px !important;
+  min-height: 520px !important;
+  transform: translateY(28px);
+  opacity: 0;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+#sc-modal.open .sc-sheet {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Smooth spring entrance for ALL major sheets */
+#jb-modal .jb-sheet,
+#pe-modal .pe-sheet,
+#dir-modal .dir-sheet,
+#acct-modal .acct-sheet,
+#pd-modal .pd-sheet {
+  animation: tbSheetRise 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes tbSheetRise {
+  from { opacity: 0.4; transform: translateY(24px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Clickable Followers / Following metric cells */
+#tp-modal .tp-stats-row > div[data-flw-open] {
+  cursor: pointer !important;
+  border-radius: 12px !important;
+  padding: 4px 2px !important;
+  transition: background 0.16s ease, transform 0.12s ease !important;
+}
+#tp-modal .tp-stats-row > div[data-flw-open]:active {
+  background: rgba(201, 74, 41, 0.14) !important;
+  transform: scale(0.95) !important;
+}
+
+/* Followers / Following Modal (#flw-modal) */
+#flw-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1600;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(5, 5, 4, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+#flw-modal.open { display: flex; }
+@media (min-width: 640px) {
+  #flw-modal { align-items: center; padding: 20px; }
+}
+.flw-sheet {
+  width: 100%;
+  max-width: 480px;
+  height: 70dvh;
+  max-height: 580px;
+  display: flex;
+  flex-direction: column;
+  background: #141412;
+  border: 1px solid rgba(242, 237, 228, 0.12);
+  border-radius: 22px 22px 0 0;
+  overflow: hidden;
+  direction: rtl;
+  animation: tbSheetRise 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (min-width: 640px) {
+  .flw-sheet { border-radius: 22px; }
+}
+.flw-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 16px;
+  border-bottom: 1px solid rgba(242, 237, 228, 0.08);
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #F2EDE4;
+  flex-shrink: 0;
+}
+.flw-x {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: rgba(242, 237, 228, 0.07);
+  border: 1px solid rgba(242, 237, 228, 0.14);
+  color: #F2EDE4;
+  font-size: 18px;
+  cursor: pointer;
+}
+.flw-list {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 12px 14px calc(20px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.flw-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px;
+  border-radius: 15px;
+  background: rgba(242, 237, 228, 0.04);
+  border: 1px solid rgba(242, 237, 228, 0.08);
+  text-align: right;
+  color: #F2EDE4;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+.flw-row:active {
+  transform: scale(0.985);
+  background: rgba(242, 237, 228, 0.08);
+}
+.flw-av {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #1C1917;
+  border: 1px solid rgba(201, 74, 41, 0.35);
+}
+.flw-av img, .flw-av svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+.flw-info { flex: 1 1 0%; min-width: 0; }
+.flw-name { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.flw-sub { font-size: 11.5px; color: rgba(242, 237, 228, 0.55); font-family: 'Space Grotesk', 'IBM Plex Sans Arabic', sans-serif; }
+.flw-empty {
+  text-align: center;
+  padding: 48px 20px;
+  color: rgba(242, 237, 228, 0.5);
+  font-size: 13.5px;
+}
+
+
+/* =========================================================
+   TABOKA V9: TOP-DOCKED CALC + SEPARATED PROFILE INFO CHIPS
+   ========================================================= */
+
+/* 1) Dock #sc-modal cleanly at the TOP (great even with iOS keyboard open!) */
+#sc-modal {
+  align-items: flex-start !important;
+  padding: calc(16px + env(safe-area-inset-top)) 12px 16px !important;
+}
+#sc-modal .sc-sheet {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: 82dvh !important;
+  border-radius: 22px !important;
+  transform: translateY(-20px) !important;
+}
+#sc-modal.open .sc-sheet {
+  transform: translateY(0) !important;
+}
+@media (min-width: 640px) {
+  #sc-modal {
+    padding-top: 40px !important;
+  }
+}
+
+/* 2) Separated, clean Profile Info Chips inside #tp-modal (Uni · Stage · Instagram) */
+#tp-modal .tp-sub {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  margin-top: 6px !important;
+}
+.tp-info-chip {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  padding: 5px 11px !important;
+  border-radius: 999px !important;
+  font-family: 'IBM Plex Sans Arabic', 'Space Grotesk', sans-serif !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  text-decoration: none !important;
+}
+.tp-info-uni {
+  background: rgba(242, 237, 228, 0.06) !important;
+  border: 1px solid rgba(242, 237, 228, 0.12) !important;
+  color: rgba(242, 237, 228, 0.88) !important;
+}
+.tp-info-stage {
+  background: rgba(201, 74, 41, 0.14) !important;
+  border: 1px solid rgba(201, 74, 41, 0.34) !important;
+  color: #F2B5A3 !important;
+  direction: ltr !important;
+}
+.tp-info-ig {
+  background: linear-gradient(135deg, rgba(225, 48, 108, 0.18) 0%, rgba(201, 74, 41, 0.16) 100%) !important;
+  border: 1px solid rgba(225, 48, 108, 0.42) !important;
+  color: #F2EDE4 !important;
+  direction: ltr !important;
+  cursor: pointer !important;
+  transition: transform 0.14s ease, border-color 0.16s ease !important;
+}
+.tp-info-ig:active {
+  transform: scale(0.95) !important;
+}
+
+/* 3) Clean Search Box clear button inside #dir-modal */
+#dir-search-clear {
+  position: absolute;
+  inset-inline-end: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(242, 237, 228, 0.14);
+  color: #F2EDE4;
+  font-size: 14px;
+  line-height: 1;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 4;
+}
+#dir-search-clear.show {
+  display: inline-flex;
+}
+
+
+/* =========================================================
+   TABOKA V10: PRINTABLE ARCHITECT PORTFOLIO QR CARD
+   ========================================================= */
+#tp-qr-btn {
+  flex: 0 0 46px !important;
+  height: 42px !important;
+  border-radius: 13px !important;
+  background: rgba(201, 74, 41, 0.14) !important;
+  border: 1px solid rgba(201, 74, 41, 0.42) !important;
+  color: #F2EDE4 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  transition: transform 0.14s ease, background 0.16s ease !important;
+}
+#tp-qr-btn:active { transform: scale(0.92) !important; }
+
+#qr-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1620;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(5, 5, 4, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+#qr-modal.open { display: flex; }
+.qr-sheet {
+  width: 100%;
+  max-width: 380px;
+  background: #141412;
+  border: 1px solid rgba(242, 237, 228, 0.14);
+  border-radius: 22px;
+  overflow: hidden;
+  direction: rtl;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+  animation: tbSheetRise 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.qr-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 16px;
+  border-bottom: 1px solid rgba(242, 237, 228, 0.08);
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #F2EDE4;
+}
+.qr-x {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: rgba(242, 237, 228, 0.07);
+  border: 1px solid rgba(242, 237, 228, 0.14);
+  color: #F2EDE4;
+  font-size: 18px;
+  cursor: pointer;
+}
+.qr-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.qr-card-preview {
+  width: 100%;
+  max-width: 280px;
+  background: #0D0D0C;
+  border: 1.5px solid rgba(242, 237, 228, 0.16);
+  border-radius: 16px;
+  padding: 16px 14px 14px;
+  text-align: center;
+  position: relative;
+}
+.qr-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: rgba(242, 237, 228, 0.55);
+  margin-bottom: 12px;
+  direction: ltr;
+}
+.qr-card-top::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: #C94A29;
+  display: inline-block;
+  margin-inline-end: 6px;
+}
+.qr-frame {
+  width: 200px;
+  height: 200px;
+  margin: 0 auto 12px;
+  padding: 10px;
+  border-radius: 14px;
+  background: #F2EDE4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#qr-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+.qr-p-name {
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: #F2EDE4;
+  line-height: 1.3;
+}
+.qr-p-user {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: #E8967E;
+  direction: ltr;
+  margin-top: 2px;
+}
+.qr-p-uni {
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  font-size: 11px;
+  color: rgba(242, 237, 228, 0.56);
+  margin-top: 4px;
+}
+.qr-p-foot {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(242, 237, 228, 0.1);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 10px;
+  color: rgba(242, 237, 228, 0.45);
+  direction: ltr;
+}
+.qr-hint {
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  font-size: 12px;
+  color: rgba(242, 237, 228, 0.58);
+  text-align: center;
+  line-height: 1.5;
+}
+.qr-acts {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.qr-dl-btn, .qr-copy-btn {
+  height: 42px;
+  border-radius: 12px;
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.qr-dl-btn {
+  border: none;
+  background: #C94A29;
+  color: #F2EDE4;
+}
+.qr-copy-btn {
+  border: 1px solid rgba(242, 237, 228, 0.16);
+  background: rgba(242, 237, 228, 0.06);
+  color: #F2EDE4;
+}
+
+
+/* =========================================================
+   TABOKA V11: ZERO-WOBBLE CALC + CLEAN AIRY DIRECTORY SEARCH
+   ========================================================= */
+
+/* Lock #sc-modal completely — ZERO horizontal or vertical wobble */
+#sc-modal {
+  overflow: hidden !important;
+  touch-action: pan-y !important;
+}
+#sc-modal .sc-sheet {
+  width: 100% !important;
+  max-width: 500px !important;
+  height: min(610px, 82dvh) !important;
+  max-height: 82dvh !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  box-sizing: border-box !important;
+}
+#sc-modal .sc-body {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior: contain !important;
+  box-sizing: border-box !important;
+}
+#sc-modal .sc-chips {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 5px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+#sc-modal .sc-chip,
+#sc-modal .sc-input-row > *,
+#sc-modal .sc-modes > *,
+#sc-modal .sc-result-box {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+#sc-modal .sc-num-in,
+#sc-modal .sc-unit-sel {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+/* Clean, airy Instagram-style #dir-modal (remove nested box-inside-box clutter!) */
+#dir-modal .dir-sheet {
+  background: #10100F !important;
+  border: 1px solid rgba(242, 237, 228, 0.08) !important;
+}
+#dir-modal .dir-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+  padding: 4px 12px 24px !important;
+  background: #10100F !important;
+}
+#dir-list .ig-row-card,
+#dir-list .eng-card {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(242, 237, 228, 0.065) !important;
+  border-radius: 0 !important;
+  padding: 12px 4px !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+}
+#dir-list .ig-row-card:last-child,
+#dir-list .eng-card:last-child {
+  border-bottom: none !important;
+}
+#dir-list .ig-row-card:active,
+#dir-list .eng-card:active {
+  background: rgba(242, 237, 228, 0.04) !important;
+  border-radius: 12px !important;
+  transform: none !important;
+}
+#dir-list .ig-row-av,
+#dir-list .eng-av {
+  flex: 0 0 48px !important;
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 999px !important;
+  border: 1.5px solid rgba(201, 74, 41, 0.35) !important;
+}
+#dir-list .ig-row-user {
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+  color: #F2EDE4 !important;
+}
+#dir-list .ig-row-name {
+  font-size: 12px !important;
+  color: rgba(242, 237, 228, 0.52) !important;
+}
+#dir-list .ig-row-act {
+  background: rgba(242, 237, 228, 0.08) !important;
+  border: 1px solid rgba(242, 237, 228, 0.14) !important;
+  color: #F2EDE4 !important;
+  padding: 6px 14px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+#dir-modal #dir-search {
+  border-radius: 999px !important;
+  background: #1C1B19 !important;
+  border: 1px solid rgba(242, 237, 228, 0.1) !important;
+  padding: 0 18px !important;
+  height: 44px !important;
+  font-size: 16px !important;
+}
+
+
+/* =========================================================
+   TABOKA V12: CLEAN DIRECTORY CARDS + POLISHED POSTS FEED
+   ========================================================= */
+
+/* Directory modal shell & search bar */
+#dir-modal .dir-sheet {
+  background: #0F0F0E !important;
+  border: 1px solid rgba(242, 237, 228, 0.08) !important;
+  border-radius: 22px 22px 0 0 !important;
+  overflow: hidden !important;
+}
+#dir-modal .dir-hd {
+  padding: 16px 18px 10px !important;
+  border-bottom: 1px solid rgba(242, 237, 228, 0.06) !important;
+}
+#dir-modal .dir-controls {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 12px 14px 10px !important;
+  position: relative !important;
+}
+#dir-modal #dir-search {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  height: 44px !important;
+  border-radius: 999px !important;
+  background: #1A1917 !important;
+  border: 1px solid rgba(242, 237, 228, 0.10) !important;
+  color: #F2EDE4 !important;
+  padding: 0 18px !important;
+  font-size: 16px !important;
+  outline: none !important;
+}
+#dir-modal #dir-search:focus {
+  border-color: rgba(201, 74, 41, 0.55) !important;
+  background: #1E1D1A !important;
+}
+#dir-shuffle-btn {
+  flex: 0 0 44px !important;
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(242, 237, 228, 0.10) !important;
+  background: #1A1917 !important;
+  color: #F2EDE4 !important;
+  font-size: 17px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease !important;
+}
+#dir-shuffle-btn:active {
+  transform: scale(0.92) rotate(90deg) !important;
+  border-color: rgba(201, 74, 41, 0.6) !important;
+  background: rgba(201, 74, 41, 0.16) !important;
+}
+
+/* Directory list — airy refined rows, zero clutter */
+#dir-modal .dir-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  padding: 6px 14px 28px !important;
+  background: #0F0F0E !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+#dir-list .ig-row-card,
+#dir-list .eng-card {
+  width: 100% !important;
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 10px 12px !important;
+  margin: 0 !important;
+  border-radius: 14px !important;
+  background: rgba(242, 237, 228, 0.032) !important;
+  border: 1px solid rgba(242, 237, 228, 0.065) !important;
+  box-shadow: none !important;
+  text-align: right !important;
+  cursor: pointer !important;
+  transition: background 0.15s ease, border-color 0.15s ease !important;
+}
+#dir-list .ig-row-card:active,
+#dir-list .eng-card:active {
+  background: rgba(242, 237, 228, 0.075) !important;
+  border-color: rgba(201, 74, 41, 0.35) !important;
+  transform: none !important;
+}
+#dir-list .ig-row-av,
+#dir-list .eng-av {
+  flex: 0 0 46px !important;
+  width: 46px !important;
+  height: 46px !important;
+  border-radius: 999px !important;
+  overflow: hidden !important;
+  background: #1C1B19 !important;
+  border: 1px solid rgba(242, 237, 228, 0.12) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+}
+#dir-list .ig-row-av img,
+#dir-list .eng-av img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+#dir-list .ig-row-av svg,
+#dir-list .eng-av svg {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+}
+#dir-list .ig-row-info {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+  overflow: hidden !important;
+}
+#dir-list .ig-row-user {
+  font-family: 'IBM Plex Sans Arabic', 'Space Grotesk', sans-serif !important;
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  color: #F2EDE4 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+#dir-list .ig-row-name {
+  font-size: 12px !important;
+  line-height: 1.3 !important;
+  color: rgba(242, 237, 228, 0.56) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+#dir-list .ig-meta-handle {
+  color: #E0704E !important;
+  font-family: 'Space Grotesk', sans-serif !important;
+  font-weight: 500 !important;
+  flex-shrink: 0 !important;
+}
+#dir-list .ig-meta-dot {
+  opacity: 0.4 !important;
+  flex-shrink: 0 !important;
+}
+#dir-list .ig-meta-uni {
+  min-width: 0 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+#dir-list .ig-row-end {
+  flex: 0 0 auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+#dir-list .ig-row-cnt {
+  min-width: 22px !important;
+  height: 22px !important;
+  padding: 0 7px !important;
+  border-radius: 999px !important;
+  background: rgba(201, 74, 41, 0.16) !important;
+  color: #E68A6B !important;
+  font-family: 'Space Grotesk', sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+#dir-list .ig-row-act {
+  background: rgba(242, 237, 228, 0.08) !important;
+  border: 1px solid rgba(242, 237, 228, 0.13) !important;
+  color: #F2EDE4 !important;
+  border-radius: 999px !important;
+  padding: 5px 13px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+}
+
+/* Main Posts Feed (.grid / .card) — crisp, uniform, zero overlap */
+.grid {
+  gap: 16px !important;
+  align-items: start !important;
+}
+.card {
+  background: #141412 !important;
+  border: 1px solid rgba(242, 237, 228, 0.08) !important;
+  border-radius: 18px !important;
+  overflow: hidden !important;
+  margin-bottom: 0 !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+.card .carousel {
+  width: 100% !important;
+  aspect-ratio: 4 / 3 !important;
+  background: #0D0D0C !important;
+  overflow: hidden !important;
+}
+.card .carousel .slide img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+.card .card-in {
+  padding: 13px 14px 10px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+}
+.card .card-title {
+  margin: 0 !important;
+  font-family: 'IBM Plex Sans Arabic', 'Space Grotesk', sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+  color: #F2EDE4 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+}
+.card .pd-meta-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin: 0 !important;
+  min-width: 0 !important;
+}
+.card .pd-chip {
+  font-size: 11.5px !important;
+  line-height: 1.2 !important;
+  padding: 4px 9px !important;
+  border-radius: 8px !important;
+  background: rgba(242, 237, 228, 0.055) !important;
+  border: 1px solid rgba(242, 237, 228, 0.09) !important;
+  color: rgba(242, 237, 228, 0.78) !important;
+  max-width: 100% !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  box-sizing: border-box !important;
+}
+.card .pd-chip.terra {
+  background: rgba(201, 74, 41, 0.14) !important;
+  border-color: rgba(201, 74, 41, 0.34) !important;
+  color: #F2C6B8 !important;
+  font-weight: 600 !important;
+}
+.card .card-ft {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  flex-wrap: nowrap !important;
+  padding: 10px 14px !important;
+  border-top: 1px solid rgba(242, 237, 228, 0.065) !important;
+  background: rgba(255, 255, 255, 0.015) !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+.card .card-ft > div {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  min-width: 0 !important;
+}
+
+
+/* =========================================================
+   TABOKA V13: INLINE SHUFFLE ROW + UNIFORM CLEAN ACCOUNTS + NO ZOOM
+   ========================================================= */
+#dir-modal .dir-controls {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 12px 14px 10px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+#dir-modal #dir-search {
+  flex: 1 1 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  font-size: 16px !important;
+}
+#dir-modal #dir-shuffle-btn {
+  flex: 0 0 44px !important;
+  margin: 0 !important;
+}
+#sc-modal input,
+#sc-modal select {
+  font-size: 16px !important;
+}
+#dir-list .ig-row-card {
+  min-height: 68px !important;
+}
+#dir-list .ig-row-info {
+  justify-content: center !important;
+}
+
+
+/* =========================================================
+   TABOKA V15: STUDIO LAB (DIMENSIONS, SUN LAB, PERSONA, SOUND)
+   ========================================================= */
+.tb-tools-bar.tb-tools-pair {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+.tb-tools-bar.tb-tools-pair .tb-tool-pill {
+  min-width: 0 !important;
+  width: 100% !important;
+  padding: 10px 12px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  border-radius: 14px !important;
+  box-sizing: border-box !important;
+}
+.tb-tools-bar.tb-tools-pair .tb-scale-l {
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  white-space: nowrap !important;
+}
+.tb-tools-bar.tb-tools-pair .tb-scale-tag {
+  font-size: 11px !important;
+  opacity: 0.78 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 100% !important;
+}
+.tb-lab-hero {
+  background: #171614 !important;
+  border: 1px solid rgba(201, 74, 41, 0.36) !important;
+  color: #F2EDE4 !important;
+}
+.tb-lab-hero:active {
+  background: rgba(201, 74, 41, 0.14) !important;
+}
+
+/* Lab Modal — top-docked, zero horizontal wobble */
+#lab-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1460;
+  background: rgba(8, 8, 7, 0.84);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 14px 12px 20px;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+#lab-modal.open {
+  display: flex;
+}
+#lab-modal .lab-sheet {
+  width: 100%;
+  max-width: 520px;
+  height: min(680px, 88dvh);
+  max-height: 88dvh;
+  background: #11110F;
+  border: 1px solid rgba(242, 237, 228, 0.12);
+  border-radius: 22px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+  box-sizing: border-box;
+  animation: tbLabRise 0.22s ease;
+}
+@keyframes tbLabRise {
+  from { opacity: 0; transform: translateY(-10px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.lab-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid rgba(242, 237, 228, 0.08);
+  flex-shrink: 0;
+}
+.lab-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: #F2EDE4;
+  font-family: 'IBM Plex Sans Arabic', 'Space Grotesk', sans-serif;
+}
+.lab-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  padding: 10px 12px 8px;
+  background: #0D0D0B;
+  border-bottom: 1px solid rgba(242, 237, 228, 0.06);
+  flex-shrink: 0;
+}
+.lab-tab {
+  min-width: 0;
+  border: 1px solid rgba(242, 237, 228, 0.1);
+  background: rgba(242, 237, 228, 0.03);
+  color: rgba(242, 237, 228, 0.72);
+  border-radius: 10px;
+  padding: 8px 4px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+}
+.lab-tab.active {
+  background: #C94A29;
+  border-color: #C94A29;
+  color: #FFF;
+}
+.lab-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 14px;
+  -webkit-overflow-scrolling: touch;
+  box-sizing: border-box;
+}
+.lab-pane { display: none; }
+.lab-pane.active { display: block; }
+
+/* Shared lab controls */
+.lab-search, .lab-select {
+  width: 100%;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid rgba(242, 237, 228, 0.14);
+  background: #1A1917;
+  color: #F2EDE4;
+  padding: 0 14px;
+  font-size: 16px !important;
+  box-sizing: border-box;
+  outline: none;
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+}
+.lab-cats {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 10px 0 8px;
+  scrollbar-width: none;
+}
+.lab-cats::-webkit-scrollbar { display: none; }
+.lab-cat {
+  flex: 0 0 auto;
+  border: 1px solid rgba(242, 237, 228, 0.12);
+  background: #171614;
+  color: rgba(242, 237, 228, 0.78);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.lab-cat.active {
+  background: rgba(201, 74, 41, 0.2);
+  border-color: #C94A29;
+  color: #F6C6B6;
+}
+.dim-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+.dim-card {
+  background: #171614;
+  border: 1px solid rgba(242, 237, 228, 0.08);
+  border-radius: 12px;
+  padding: 11px 12px;
+}
+.dim-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.dim-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #F2EDE4;
+}
+.dim-badge {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #F2B5A0;
+  background: rgba(201, 74, 41, 0.16);
+  border: 1px solid rgba(201, 74, 41, 0.35);
+  border-radius: 8px;
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+.dim-meta {
+  font-size: 12px;
+  color: rgba(242, 237, 228, 0.62);
+  margin-top: 4px;
+  line-height: 1.45;
+}
+
+/* Sun Lab */
+.sun-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.sun-label {
+  display: block;
+  font-size: 11.5px;
+  color: rgba(242, 237, 228, 0.6);
+  margin-bottom: 4px;
+}
+.sun-dial-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #161513;
+  border: 1px solid rgba(242, 237, 228, 0.09);
+  border-radius: 16px;
+  padding: 12px;
+  margin: 10px 0;
+}
+.sun-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  margin-top: 8px;
+}
+.sun-m-box {
+  background: #0F0F0D;
+  border: 1px solid rgba(242, 237, 228, 0.08);
+  border-radius: 10px;
+  padding: 8px 10px;
+  text-align: center;
+}
+.sun-m-k { font-size: 11px; color: rgba(242, 237, 228, 0.56); }
+.sun-m-v { font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700; color: #F2EDE4; margin-top: 2px; }
+.sun-tip {
+  background: rgba(201, 74, 41, 0.14);
+  border: 1px solid rgba(201, 74, 41, 0.35);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #F6DDD4;
+  text-align: center;
+}
+.lab-btn {
+  width: 100%;
+  border: none;
+  border-radius: 12px;
+  padding: 11px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  background: #C94A29;
+  color: #fff;
+  margin-top: 10px;
+}
+.lab-btn.ghost {
+  background: #1C1B19;
+  border: 1px solid rgba(242, 237, 228, 0.16);
+  color: #F2EDE4;
+}
+
+/* Persona Card */
+.per-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1.5px dashed rgba(201, 74, 41, 0.5);
+  background: rgba(201, 74, 41, 0.06);
+  border-radius: 16px;
+  padding: 20px 14px;
+  text-align: center;
+  cursor: pointer;
+  color: #F2EDE4;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.per-card {
+  margin-top: 12px;
+  background: #0E0E0D;
+  border: 1.5px solid #C94A29;
+  border-radius: 16px;
+  padding: 14px;
+  display: none;
+}
+.per-card.show { display: block; }
+.per-preview {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 10px;
+  object-fit: cover;
+  margin-bottom: 10px;
+  display: block;
+}
+.per-arch {
+  font-size: 17px;
+  font-weight: 800;
+  color: #F2EDE4;
+  margin: 0 0 4px;
+}
+.per-roast {
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(242, 237, 228, 0.82);
+  margin: 0 0 10px;
+}
+.per-bars { display: flex; flex-direction: column; gap: 7px; }
+.per-bar-row { font-size: 12px; color: #F2EDE4; }
+.per-bar-lbl { display: flex; justify-content: space-between; margin-bottom: 3px; }
+.per-bar-track { height: 7px; background: #1D1C1A; border-radius: 999px; overflow: hidden; }
+.per-bar-fill { height: 100%; background: #C94A29; border-radius: 999px; }
+
+/* Soundscape Mixer */
+.snd-hero {
+  background: #171614;
+  border: 1px solid rgba(242, 237, 228, 0.1);
+  border-radius: 16px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.snd-deck-title { font-size: 14px; font-weight: 800; color: #F2EDE4; }
+.snd-deck-sub { font-size: 11.5px; color: rgba(242, 237, 228, 0.56); }
+.snd-master-btn {
+  border: none;
+  background: #C94A29;
+  color: #fff;
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+}
+.snd-master-btn.playing {
+  background: #23221F;
+  border: 1px solid #C94A29;
+  color: #F6C6B6;
+}
+.snd-ch {
+  background: #161513;
+  border: 1px solid rgba(242, 237, 228, 0.08);
+  border-radius: 13px;
+  padding: 11px 12px;
+  margin-bottom: 8px;
+}
+.snd-ch-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #F2EDE4;
+  margin-bottom: 6px;
+}
+.snd-ch-pct {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  color: #E0704E;
+}
+.snd-slider {
+  width: 100%;
+  accent-color: #C94A29;
+  cursor: pointer;
+}
+
+
+/* TABOKA V16: UPGRADED SUN LAB + LOCKED BACKDROP + 3-TAB POLISH */
+#lab-modal {
+  overscroll-behavior: contain !important;
+}
+#lab-modal .lab-sheet {
+  overscroll-behavior: contain !important;
+}
+#lab-modal .lab-body {
+  overscroll-behavior: contain !important;
+  touch-action: pan-y !important;
+}
+.sun-visuals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  margin: 10px 0;
+}
+.sun-box {
+  background: #161513;
+  border: 1px solid rgba(242, 237, 228, 0.09);
+  border-radius: 14px;
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.sun-box-lbl {
+  font-size: 11px;
+  color: rgba(242, 237, 228, 0.58);
+  font-weight: 600;
+}
+.sun-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 8px;
+}
+.sun-step {
+  background: #141311;
+  border: 1px solid rgba(242, 237, 228, 0.08);
+  border-radius: 11px;
+  padding: 8px 6px;
+  text-align: center;
+}
+.sun-step-n {
+  font-size: 10.5px;
+  color: #E0704E;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+.sun-step-v {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #F2EDE4;
+  font-family: 'Space Grotesk', 'IBM Plex Sans Arabic', sans-serif;
+}
+.sun-rot-wrap {
+  margin-top: 10px;
+  background: #141311;
+  border: 1px solid rgba(242, 237, 228, 0.07);
+  border-radius: 12px;
+  padding: 9px 12px;
+}
+.snd-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 16px;
+  margin-inline-start: 6px;
+  vertical-align: middle;
+}
+.snd-eq span {
+  width: 3px;
+  height: 4px;
+  background: #C94A29;
+  border-radius: 2px;
+  transition: height 0.2s ease;
+}
+.snd-eq.on span:nth-child(1) { animation: tbEq 0.7s infinite alternate; }
+.snd-eq.on span:nth-child(2) { animation: tbEq 0.55s 0.15s infinite alternate; }
+.snd-eq.on span:nth-child(3) { animation: tbEq 0.8s 0.3s infinite alternate; }
+@keyframes tbEq {
+  from { height: 4px; }
+  to { height: 15px; }
+}
+html.tb-lab-lock, body.tb-lab-lock {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+
+
+/* TABOKA V17: ULTRA-SIMPLE STUDENT SUN & FLASHLIGHT LAB */
+.sl-how {
+  background: rgba(242, 237, 228, 0.04);
+  border: 1px solid rgba(242, 237, 228, 0.09);
+  border-radius: 12px;
+  padding: 9px 12px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: rgba(242, 237, 228, 0.78);
+  margin-bottom: 10px;
+}
+.sl-how b { color: #F2EDE4; }
+.sl-seg {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.sl-seg-btn {
+  border: 1px solid rgba(242, 237, 228, 0.12);
+  background: #171614;
+  color: rgba(242, 237, 228, 0.78);
+  border-radius: 10px;
+  padding: 8px 4px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+}
+.sl-seg-btn.active {
+  background: #C94A29;
+  border-color: #C94A29;
+  color: #fff;
+}
+.sl-times {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  margin-bottom: 10px;
+}
+.sl-tbtn {
+  border: 1px solid rgba(242, 237, 228, 0.12);
+  background: #171614;
+  color: rgba(242, 237, 228, 0.8);
+  border-radius: 10px;
+  padding: 7px 2px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+}
+.sl-tbtn.active {
+  background: rgba(201, 74, 41, 0.22);
+  border-color: #C94A29;
+  color: #FFE4DA;
+}
+.sl-stage {
+  background: linear-gradient(180deg, #161513 0%, #10100E 100%);
+  border: 1px solid rgba(242, 237, 228, 0.1);
+  border-radius: 16px;
+  padding: 8px 8px 4px;
+  margin-bottom: 10px;
+}
+.sl-stage svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.sl-recipe {
+  background: rgba(201, 74, 41, 0.12);
+  border: 1.5px solid rgba(201, 74, 41, 0.42);
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+.sl-rec-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #F2B5A0;
+  margin-bottom: 8px;
+}
+.sl-rec-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.sl-rec-item {
+  background: #11100E;
+  border: 1px solid rgba(242, 237, 228, 0.08);
+  border-radius: 10px;
+  padding: 8px 5px;
+  text-align: center;
+}
+.sl-rec-k { font-size: 10.5px; color: rgba(242, 237, 228, 0.56); margin-bottom: 2px; }
+.sl-rec-v { font-size: 13px; font-weight: 800; color: #F2EDE4; }
+.sl-rec-sub { font-size: 10px; color: #E0704E; margin-top: 2px; }
+.sl-rec-note {
+  margin-top: 8px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #F6DDD4;
+  text-align: center;
+  font-weight: 600;
+}
+#sl-lamp-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #FFFFFF;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 20px;
+  text-align: center;
+}
+#sl-lamp-overlay.open { display: flex; }
+#sl-lamp-close {
+  border: 2px solid #111;
+  background: #111;
+  color: #fff;
+  border-radius: 999px;
+  padding: 12px 26px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+}
+
+
+/* TABOKA V18: PRO + INSTANTLY CLEAR SUN & SHADOW LAB */
+.sl-mode-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  background: #0D0D0B;
+  border: 1px solid rgba(242, 237, 228, 0.08);
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 10px;
+}
+.sl-mode-btn {
+  border: none;
+  background: transparent;
+  color: rgba(242, 237, 228, 0.65);
+  border-radius: 9px;
+  padding: 8px 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+}
+.sl-mode-btn.active {
+  background: #C94A29;
+  color: #fff;
+}
+.sl-h-input-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #171614;
+  border: 1px solid rgba(242, 237, 228, 0.1);
+  border-radius: 12px;
+  padding: 7px 12px;
+  margin-bottom: 8px;
+}
+.sl-h-input-row label {
+  font-size: 12.5px;
+  color: rgba(242, 237, 228, 0.85);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.sl-h-num {
+  width: 82px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid rgba(242, 237, 228, 0.18);
+  background: #0F0F0D;
+  color: #F2EDE4;
+  font-size: 16px !important;
+  font-weight: 700;
+  text-align: center;
+  font-family: 'Space Grotesk', sans-serif;
+}
+.sl-slider-wrap {
+  margin-bottom: 10px;
+}
+.sl-slider-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: rgba(242, 237, 228, 0.72);
+  margin-bottom: 3px;
+}
+.sl-cmp-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.sl-cmp-card {
+  background: #151412;
+  border: 1px solid rgba(242, 237, 228, 0.08);
+  border-radius: 11px;
+  padding: 8px 6px;
+  text-align: center;
+  cursor: pointer;
+}
+.sl-cmp-card.active {
+  border-color: #C94A29;
+  background: rgba(201, 74, 41, 0.14);
+}
+.sl-cmp-t { font-size: 11px; color: rgba(242, 237, 228, 0.62); font-weight: 600; }
+.sl-cmp-v { font-size: 13.5px; font-weight: 800; color: #F2EDE4; font-family: 'Space Grotesk', 'IBM Plex Sans Arabic', sans-serif; margin-top: 2px; }
+.sl-cmp-a { font-size: 10px; color: #E0704E; font-family: 'Space Grotesk', sans-serif; }
+.sl-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.sl-actions .lab-btn { margin-top: 0 !important; font-size: 12.5px !important; padding: 10px 8px !important; }
+
+
+/* TABOKA V19: SUN LAB MASTER EDITION */
+.sl-play-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.sl-play-btn {
+  border: 1px solid rgba(201, 74, 41, 0.48);
+  background: rgba(201, 74, 41, 0.16);
+  color: #FFE4DA;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+}
+.sl-play-btn.on {
+  background: #C94A29;
+  color: #fff;
+}
+.sl-sun-times {
+  font-size: 11px;
+  color: rgba(242, 237, 228, 0.68);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.sl-arch-tip {
+  background: rgba(242, 237, 228, 0.045);
+  border: 1px solid rgba(242, 237, 228, 0.10);
+  border-right: 3px solid #C94A29;
+  border-radius: 10px;
+  padding: 8px 11px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(242, 237, 228, 0.88);
+  margin-bottom: 8px;
+}
+.sl-help-toggle {
+  width: 100%;
+  background: transparent;
+  border: 1px dashed rgba(242, 237, 228, 0.18);
+  color: rgba(242, 237, 228, 0.65);
+  border-radius: 10px;
+  padding: 6px;
+  font-size: 11.5px;
+  cursor: pointer;
+  margin-top: 8px;
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+}
+.sl-help-box {
+  display: none;
+  margin-top: 6px;
+  background: #141311;
+  border: 1px solid rgba(242, 237, 228, 0.08);
+  border-radius: 10px;
+  padding: 9px 11px;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: rgba(242, 237, 228, 0.78);
+}
+.sl-help-box.open { display: block; }
+
+
+/* TABOKA V20: FINAL RELEASE POLISH (ZERO CLIPPING IN SUN SVG + CLEAN SPACING) */
+#sl-svg {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+}
+#lab-modal .lab-body {
+  padding-bottom: 36px !important;
+}
+#sl-shadow-lbl {
+  paint-order: stroke;
+  stroke: #11110F;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
 </style>
 </head>
 <body class="locked">
@@ -8412,10 +10134,14 @@ nav.tabs .tab {
     </nav>
   </div>
 </header>
-<div class="tb-tools-bar tb-tools-solo" aria-label="أدوات طابوگة">
+<div class="tb-tools-bar tb-tools-pair" aria-label="أدوات طابوگة">
   <button type="button" class="tb-tool-pill is-accent tb-scale-hero" id="sc-open-home">
-    <span class="tb-scale-l">📏 <span>حاسبة السكيل والماكيت</span></span>
-    <span class="tb-scale-tag">1:50 · 1:100 · حر</span>
+    <span class="tb-scale-l">🧮 <span>حاسبة</span></span>
+    <span class="tb-scale-tag">سكيل · درج</span>
+  </button>
+  <button type="button" class="tb-tool-pill tb-lab-hero" id="lab-open-home">
+    <span class="tb-scale-l">🧪 <span>مختبر</span></span>
+    <span class="tb-scale-tag">أبعاد · شمس · صوت</span>
   </button>
 </div>
 
@@ -13129,7 +14855,7 @@ populateProjUniFilter();
       </div>
       <button type="button" id="igp-my-prof-btn" class="igp-btn-main" style="width:100%;margin-bottom:8px;background:linear-gradient(135deg,#C94A29,#9E361B);">عرض بروفايلي (My Profile)</button>
       <button type="button" id="jb-open-acct" class="jb-launch-btn">📐 مولّد شيت الجوري (بوستر جاهز للطباعة)</button>
-      <button type="button" id="sc-open-acct" class="jb-launch-btn" style="margin-top:8px;">📏 حاسبة السكيل والماكيت (Scale Calculator)</button>
+      <button type="button" id="sc-open-acct" class="jb-launch-btn" style="margin-top:8px;">🧮 حاسبة (سكيل · درج ورامب)</button>
       <div class="igp-actions">
         <button type="button" id="igp-post-btn" class="igp-btn-main">+ انشر بوست جديد</button>
         <button type="button" id="igp-link-btn" class="igp-btn-sec">🔗 رابط حسابي</button>
@@ -13732,15 +15458,34 @@ populateProjUniFilter();
     const items = [];
     const sess = getUserSess();
     const myUid = (sess && sess.user && sess.user.id) ? sess.user.id : '';
+    if (!myUid) return items; // Never leak notifications when signed out!
+
+    const meta = (sess.user && sess.user.user_metadata) || {};
+    let loc = {};
+    try { loc = JSON.parse(localStorage.getItem('taboka_profile_' + myUid) || '{}') || {}; } catch {}
+    const myName = String(loc.name || meta.taboka_name || meta.full_name || meta.name || '').trim().toLowerCase();
+    const myIg = String(loc.ig || meta.taboka_ig || '').trim().replace(/^@+/, '').toLowerCase();
+
+    function isMyProject(proj) {
+      if (!proj) return false;
+      const parts = String(proj.student || '').split('||');
+      const pn = String(parts[0] || '').trim().toLowerCase();
+      const ph = String(parts[1] || '').trim().replace(/^@+/, '').toLowerCase();
+      if (myIg && ph && ph === myIg) return true;
+      if (myName && pn && pn === myName) return true;
+      return false;
+    }
+
     const list = visibleProjects();
     const byId = {};
     list.forEach((p) => { byId[p.id] = p; });
 
-    // Recent comments from Supabase
-    commentRows.slice(0, 12).forEach((c) => {
+    // Recent comments from Supabase — STRICTLY ONLY on MY OWN projects!
+    commentRows.slice(0, 30).forEach((c) => {
       if (!c || !c.project_id) return;
-      if (myUid && c.user_id === myUid) return; // skip own comments
+      if (c.user_id === myUid) return; // skip own comments
       const proj = byId[c.project_id];
+      if (!isMyProject(proj)) return; // ONLY notify project owner!
       const pTitle = proj ? (proj.title || 'مشروع') : 'مشروع';
       const ts = Date.parse(c.created_at || 0) || 0;
       items.push({
@@ -14084,6 +15829,7 @@ populateProjUniFilter();
     </div>
     <div class="dir-controls">
       <input type="search" id="dir-search" class="dir-search" placeholder="ابحث بالاسم أو اليوزر (@username)...">
+      <button type="button" id="dir-shuffle-btn" title="ترتيب عشوائي" aria-label="ترتيب عشوائي">🔀</button>
     </div>
     <div id="dir-list" class="dir-list"></div>
   </div>
@@ -14713,10 +16459,22 @@ populateProjUniFilter();
         <button type="button" id="tp-follow-btn" class="tp-follow-btn">متابعة</button>
         <button type="button" id="tp-edit-btn" class="tp-edit-icon-btn">✎ تعديل الملف</button>
         <button type="button" id="tp-share-btn" class="tp-share-btn">مشاركة</button>
+        <button type="button" id="tp-qr-btn" title="بطاقة QR للبوستر" aria-label="بطاقة QR للبوستر"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M14 20h6M20 20v0"/></svg></button>
       </div>
       <button type="button" id="tp-claim-btn" class="tp-claim-btn">🔗 عندك منشورات قديمة باسم مختلف؟ اربطها بحسابك</button>
       <form id="tp-edit-form" class="tp-edit-form">
-        <input type="text" id="tp-ed-handle" class="tp-ed-in" placeholder="اليوزر بالانكليزي فقط (username)" dir="ltr" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="30">
+        <input type="text" id="tp-ed-name" class="tp-ed-in" placeholder="الاسم الظاهر">
+        <input type="text" id="tp-ed-handle" class="tp-ed-in" placeholder="يوزر إنستغرام بالإنكليزي فقط (username)" dir="ltr" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="30">
+        <select id="tp-ed-uni" class="tp-ed-in"><option value="">اختر الجامعة</option></select>
+        <select id="tp-ed-stage" class="tp-ed-in">
+          <option value="">اختر المرحلة</option>
+          <option value="1st Stage">المرحلة الأولى (1st Stage)</option>
+          <option value="2nd Stage">المرحلة الثانية (2nd Stage)</option>
+          <option value="3rd Stage">المرحلة الثالثة (3rd Stage)</option>
+          <option value="4th Stage">المرحلة الرابعة (4th Stage)</option>
+          <option value="5th Stage">المرحلة الخامسة (5th Stage)</option>
+          <option value="Graduated">خريج (Graduated)</option>
+        </select>
         <input type="text" id="tp-ed-bio" class="tp-ed-in" placeholder="نبذة قصيرة عنك...">
         <button type="submit" class="tp-follow-btn" style="flex:0 0 42px;">حفظ التعديلات</button>
       </form>
@@ -14968,9 +16726,7 @@ populateProjUniFilter();
     tpGrid.querySelectorAll('[data-tp-pid]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const pid = btn.getAttribute('data-tp-pid');
-        closeProfile();
-        const dm = document.getElementById('dir-modal');
-        if (dm) dm.classList.remove('open');
+        // Keep #tp-modal and #dir-modal open underneath so closing post returns to Profile -> Search -> Home!
         if (typeof window.openProjectDetail === 'function') window.openProjectDetail(pid);
       });
     });
@@ -15124,6 +16880,13 @@ populateProjUniFilter();
   if (tpFollowBtn) {
     tpFollowBtn.addEventListener('click', () => {
       if (state.isOwner || !state.key) return;
+      const sess = getUserSess();
+      if (!sess || !sess.user || !sess.access_token) {
+        if (typeof toast === 'function') toast('سجّل دخول بحساب Google أولاً حتى تتابع الحسابات.');
+        const am = document.getElementById('acct-modal');
+        if (am) am.classList.add('open');
+        return;
+      }
       const follows = loadFollows();
       const followKey = state.handle || state.key;
       const next = !(follows[followKey] || follows[state.key]);
@@ -15274,7 +17037,7 @@ populateProjUniFilter();
 
   // Global scroll lock across modals
   function syncGlobalScrollLock() {
-    const anyOpen = ['tp-modal', 'dir-modal', 'acct-modal'].some((id) => {
+    const anyOpen = ['tp-modal', 'dir-modal', 'acct-modal', 'sc-modal', 'jb-modal', 'pe-modal', 'flw-modal'].some((id) => {
       const el = document.getElementById(id);
       return el && el.classList.contains('open');
     });
@@ -15282,7 +17045,7 @@ populateProjUniFilter();
     document.body.classList.toggle('tp-lock', anyOpen);
   }
   const mo = new MutationObserver(syncGlobalScrollLock);
-  ['tp-modal', 'dir-modal', 'acct-modal'].forEach((id) => {
+  ['tp-modal', 'dir-modal', 'acct-modal', 'sc-modal', 'jb-modal', 'pe-modal', 'flw-modal'].forEach((id) => {
     const el = document.getElementById(id);
     if (el) mo.observe(el, { attributes: true, attributeFilter: ['class'] });
   });
@@ -15397,7 +17160,46 @@ populateProjUniFilter();
       } catch {}
     });
 
-    return Object.values(map).sort((a, b) => b.posts - a.posts || a.name.localeCompare(b.name));
+    // Deduplicate accounts sharing the same @username (e.g. Maryam hatam + Maryam hatam abd -> @arch_m19)
+    const __byHandle = Object.create(null);
+    const __noHandle = [];
+    Object.values(map).forEach((acc) => {
+      const h = String(acc.handle || '').trim().toLowerCase().replace(/^@/, '');
+      if (!h) {
+        __noHandle.push(acc);
+        return;
+      }
+      const prev = __byHandle[h];
+      if (!prev) {
+        __byHandle[h] = acc;
+      } else {
+        // Keep the richer entry (has avatar, longer full name, or more posts)
+        const prevScore = (prev.avatar ? 10 : 0) + (prev.posts || 0) + (prev.name ? prev.name.length * 0.01 : 0);
+        const curScore  = (acc.avatar  ? 10 : 0) + (acc.posts  || 0) + (acc.name  ? acc.name.length  * 0.01 : 0);
+        if (curScore > prevScore) {
+          if (!acc.avatar && prev.avatar) acc.avatar = prev.avatar;
+          acc.posts = Math.max(acc.posts || 0, prev.posts || 0);
+          __byHandle[h] = acc;
+        } else {
+          if (!prev.avatar && acc.avatar) prev.avatar = acc.avatar;
+          prev.posts = Math.max(prev.posts || 0, acc.posts || 0);
+        }
+      }
+    });
+    const __arr = Object.values(__byHandle).concat(__noHandle);
+    // Assign each account a STABLE random rank for this open session (never jumps while open!)
+    if (!window.__tabokaDirRankMap) window.__tabokaDirRankMap = Object.create(null);
+    const __rk = window.__tabokaDirRankMap;
+    __arr.forEach((acc) => {
+      const k = String(acc.handle || acc.name || '').toLowerCase();
+      if (__rk[k] === undefined) __rk[k] = Math.random();
+    });
+    __arr.sort((a, b) => {
+      const ka = String(a.handle || a.name || '').toLowerCase();
+      const kb = String(b.handle || b.name || '').toLowerCase();
+      return (__rk[ka] || 0) - (__rk[kb] || 0);
+    });
+    return __arr;
   }
 
   function renderIgList() {
@@ -15410,20 +17212,25 @@ populateProjUniFilter();
     );
 
     if (!filtered.length) {
-      dirList.innerHTML = '<div class="dir-empty">No account found.</div>';
+      dirList.innerHTML = '<div class="dir-empty">ما لگينا حساب بهذا الاسم — جرّب بحث ثاني.</div>';
       return;
     }
 
     dirList.innerHTML = filtered.map((a) => {
-      const top = a.handle ? ('@' + a.handle) : a.name;
-      const sub = a.handle ? a.name : (a.uni || 'TABOKA Architect');
+      const displayName = (a.name || (a.handle ? '@' + a.handle : 'معماري طابوگة')).trim();
+      const handleTxt = a.handle ? ('@' + a.handle.replace(/^@/, '')) : '';
+      const avHtml = a.avatar
+        ? `<img src="${esc(a.avatar)}" alt="${esc(displayName)}" loading="lazy">`
+        : `<span class="ig-row-initial">${esc(displayName.slice(0, 1))}</span>`;
       return `<button type="button" class="ig-row-card" data-eng-raw="${esc(a.raw)}">
-        <div class="ig-row-av">${a.avatar ? `<img src="${esc(a.avatar)}" alt="">` : esc(a.name.slice(0, 1))}</div>
+        <div class="ig-row-av">${avHtml}</div>
         <div class="ig-row-info">
-          <div class="ig-row-user">${esc(top)}</div>
-          <div class="ig-row-name">${esc(sub)}</div>
+          <div class="ig-row-user">${esc(displayName)}</div>
+          ${handleTxt ? `<div class="ig-row-name"><span class="ig-meta-handle ltr">${esc(handleTxt)}</span></div>` : ''}
         </div>
-        <span class="ig-row-act">View</span>
+        <div class="ig-row-end">
+          <span class="ig-row-act">عرض</span>
+        </div>
       </button>`;
     }).join('');
 
@@ -15448,10 +17255,12 @@ populateProjUniFilter();
     }, true);
   }
   document.addEventListener('click', (e) => {
-    const trig = e.target && e.target.closest ? e.target.closest('[data-open-asatwa]') : null;
+    const trig = e.target && e.target.closest ? e.target.closest('[data-open-asatwa], .bento-asatwa, [data-dir-open]') : null;
     if (!trig) return;
-    setTimeout(renderIgList, 20);
-  });
+    // Generate ONE fresh random order BEFORE opening the modal — then lock it while open!
+    window.__tabokaDirRankMap = Object.create(null);
+    renderIgList();
+  }, true);
 
   // Expose helper
   window.__tabokaRenderIgList = renderIgList;
@@ -15568,12 +17377,16 @@ populateProjUniFilter();
       btn.type = 'button';
       btn.className = 'ig-row-card';
       btn.setAttribute('data-eng-raw', raw);
-      btn.innerHTML = `<div class="ig-row-av">${rp.avatar_url ? `<img src="${esc(rp.avatar_url)}" alt="">` : esc(n.slice(0, 1))}</div>
+      const disp = (n || (u ? ('@' + u) : 'معماري طابوگة')).trim();
+      const hTxt = u ? ('@' + u.replace(/^@/, '')) : '';
+      btn.innerHTML = `<div class="ig-row-av">${rp.avatar_url ? `<img src="${esc(rp.avatar_url)}" alt="${esc(disp)}" loading="lazy">` : `<span class="ig-row-initial">${esc(disp.slice(0, 1))}</span>`}</div>
         <div class="ig-row-info">
-          <div class="ig-row-user">${esc(u ? ('@' + u) : n)}</div>
-          <div class="ig-row-name">${esc(u ? n : (rp.uni || 'TABOKA Architect'))}</div>
+          <div class="ig-row-user">${esc(disp)}</div>
+          ${hTxt ? `<div class="ig-row-name"><span class="ig-meta-handle ltr">${esc(hTxt)}</span></div>` : ''}
         </div>
-        <span class="ig-row-act">View</span>`;
+        <div class="ig-row-end">
+          <span class="ig-row-act">عرض</span>
+        </div>`;
       btn.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopImmediatePropagation();
@@ -15989,6 +17802,10 @@ populateProjUniFilter();
         <label class="pe-lbl" for="pe-desc">الوصف / الفكرة التصميمية</label>
         <textarea id="pe-desc" class="pe-ta" placeholder="اكتب فكرة المشروع..."></textarea>
       </div>
+      <div id="pe-owner-wrap" style="display:none;">
+        <label class="pe-lbl" for="pe-owner-sel">نقل ملكية المنشور لحساب آخر (للمدير)</label>
+        <select id="pe-owner-sel" class="pe-in"><option value="">إبقاء المالك الحالي</option></select>
+      </div>
       <div>
         <label class="pe-lbl">صور المشروع (اضغط × لحذف أي صورة رمادية أو غير مرغوبة)</label>
         <div class="pe-imgs-grid" id="pe-imgs-grid"></div>
@@ -16205,33 +18022,51 @@ populateProjUniFilter();
       const nextTitle = (peTitle.value || '').trim() || p.title;
       const nextDesc = (peDesc.value || '').trim();
       const nextImages = draftImages.filter(Boolean);
+      const ownerSel = document.getElementById('pe-owner-sel');
+      const nextStudent = (ownerSel && ownerSel.value) ? ownerSel.value : p.student;
       const token = getAuthToken();
 
       peSaveBtn.disabled = true;
       peSaveBtn.textContent = 'جاري الحفظ...';
 
+      let remoteOk = false;
+      let remoteErr = '';
       if (token) {
         try {
-          await fetch(SUPA_BASE + '/rest/v1/projects?id=eq.' + encodeURIComponent(p.id), {
+          const r = await fetch(SUPA_BASE + '/rest/v1/projects?id=eq.' + encodeURIComponent(p.id), {
             method: 'PATCH',
             headers: {
               apikey: SUPA_ANON,
               Authorization: 'Bearer ' + token,
               'Content-Type': 'application/json',
-              Prefer: 'return=minimal'
+              Prefer: 'return=representation'
             },
             body: JSON.stringify({
               title: nextTitle,
               desc: nextDesc,
-              images: nextImages
+              images: nextImages,
+              student: nextStudent
             })
           });
-        } catch {}
+          if (r.ok) {
+            const rows = await r.json().catch(() => []);
+            remoteOk = Array.isArray(rows) ? rows.length > 0 : true;
+            if (!remoteOk) remoteErr = 'لم يسمح السيرفر بالتعديل (صلاحية RLS أو المعرّف غير مطابق).';
+          } else {
+            const t = await r.text().catch(() => '');
+            remoteErr = 'فشل الحفظ بالسيرفر (' + r.status + '): ' + t.slice(0, 80);
+          }
+        } catch (err) {
+          remoteErr = 'تعذّر الاتصال بالسيرفر.';
+        }
+      } else {
+        remoteErr = 'سجّل دخول كمدير أو صاحب المنشور أولاً.';
       }
 
       p.title = nextTitle;
       p.desc = nextDesc;
       p.images = nextImages;
+      p.student = nextStudent;
       try { if (typeof saveProjects === 'function') saveProjects(projects); } catch {}
       try { if (typeof renderProjects === 'function') renderProjects(); } catch {}
 
@@ -16239,7 +18074,7 @@ populateProjUniFilter();
       peSaveBtn.textContent = 'حفظ التعديلات';
       closeEditor();
       if (typeof window.openProjectDetail === 'function') window.openProjectDetail(p.id);
-      if (typeof toast === 'function') toast('تم حفظ تعديلات المنشور ✓');
+      if (typeof toast === 'function') toast(remoteOk ? 'تم حفظ التعديلات بالسيرفر نهائياً ✓' : (remoteErr || 'حُفظ محلياً فقط'));
     });
   }
 
@@ -16914,10 +18749,15 @@ populateProjUniFilter();
 <div id="sc-modal" role="dialog" aria-modal="true" aria-label="حاسبة السكيل والماكيت">
   <div class="sc-sheet">
     <div class="sc-hd">
-      <span>📏 حاسبة السكيل والماكيت — TABOKA</span>
+      <span>🧮 حاسبة — TABOKA</span>
       <button type="button" class="sc-x" id="sc-close" aria-label="إغلاق">×</button>
     </div>
     <div class="sc-body">
+      <div class="sc-tool-tabs" id="sc-tool-tabs">
+        <button type="button" class="sc-tool-tab active" data-sctool="scale">📏 سكيل وماكيت</button>
+        <button type="button" class="sc-tool-tab" data-sctool="stair">🪜 درج ورامب</button>
+      </div>
+      <div id="sc-pane-scale" style="display:flex;flex-direction:column;gap:13px;">
       <div class="sc-modes">
         <button type="button" class="sc-mode-btn active" data-scmode="toModel">حقيقي ← ماكيت/رسم</button>
         <button type="button" class="sc-mode-btn" data-scmode="toReal">ماكيت/رسم ← حقيقي</button>
@@ -16976,6 +18816,28 @@ populateProjUniFilter();
           <button type="button" class="sc-preset" data-pv="3" data-pu="m">ارتفاع طابق 3م</button>
           <button type="button" class="sc-preset" data-pv="4" data-pu="m">ارتفاع قاعة 4م</button>
           <button type="button" class="sc-preset" data-pv="5" data-pu="m">موقف سيارة 5م</button>
+        </div>
+      </div>
+      </div>
+
+      <div id="sc-pane-stair" style="display:none;flex-direction:column;gap:12px;">
+        <div class="sc-modes" id="st-type-modes">
+          <button type="button" class="sc-mode-btn active" data-sttype="res">درج سكني</button>
+          <button type="button" class="sc-mode-btn" data-sttype="pub">درج عام</button>
+          <button type="button" class="sc-mode-btn" data-sttype="ramp">رامب 1:12</button>
+        </div>
+        <div>
+          <label class="sc-lbl" for="st-height">فرق الارتفاع بين الطابقين (متر)</label>
+          <input type="number" inputmode="decimal" step="0.05" min="0.1" id="st-height" class="sc-num-in" style="width:100%;" value="3.0">
+        </div>
+        <div class="sc-result-box" id="st-res-box">
+          <div class="sc-res-main" id="st-res-main">17 باية</div>
+          <div class="sc-res-sub">
+            <span class="sc-res-pill" id="st-res-riser">Riser: 17.6 cm</span>
+            <span class="sc-res-pill" id="st-res-tread">Tread: 28 cm</span>
+            <span class="sc-res-pill" id="st-res-run">الطول الأفقي: 4.48 m</span>
+          </div>
+          <div style="margin-top:8px;font-size:11.5px;color:rgba(242,237,228,0.62);" id="st-res-note">المعادلة المعمارية (2R + T) متوازنة ومريحة.</div>
         </div>
       </div>
     </div>
@@ -17152,6 +19014,1322 @@ populateProjUniFilter();
   }
 })();
 </script>
+
+
+<script>
+/* TABOKA V7 MEGA UPGRADE: BRICK-HEAD AVATAR + SHUFFLE + STAIR CALC + UNIFIED PROFILE EDIT */
+(function() {
+  const BRICK_AV_SVG = `<svg class="tb-brick-av" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect width="100" height="100" fill="#1C1917"/>
+    <!-- Rounded person shoulders -->
+    <path d="M18 96 C18 74 32 63 50 63 C68 63 82 74 82 96 Z" fill="#2F2B28"/>
+    <path d="M24 96 C24 78 35 69 50 69 C65 69 76 78 76 96 Z" fill="#3B3531" opacity="0.6"/>
+    <!-- Iconic TABOKA 3-hole terracotta brick HEAD -->
+    <rect x="20" y="25" width="60" height="31" rx="7" fill="#C94A29"/>
+    <rect x="23" y="28" width="54" height="25" rx="5" fill="none" stroke="rgba(242,237,228,0.45)" stroke-width="1.2"/>
+    <rect x="29" y="36.5" width="10" height="8" rx="2.4" fill="#111110"/>
+    <rect x="45" y="36.5" width="10" height="8" rx="2.4" fill="#111110"/>
+    <rect x="61" y="36.5" width="10" height="8" rx="2.4" fill="#111110"/>
+  </svg>`;
+
+  // 1) Replace plain letter default avatars with the TABOKA Brick-Head person avatar!
+  function applyBrickDefaultAvatars() {
+    document.querySelectorAll('#dir-list .ig-row-av, #dir-list .eng-av, #tp-av-inner').forEach((el) => {
+      if (el.querySelector('img')) return;
+      if (el.querySelector('.tb-brick-av')) return;
+      el.innerHTML = BRICK_AV_SVG;
+    });
+  }
+
+  // 2) Shuffle #dir-list randomly EVERY time #dir-modal opens!
+  function shuffleDirList() {
+    const list = document.getElementById('dir-list');
+    if (!list) return;
+    const search = document.getElementById('dir-search');
+    if (search && search.value.trim()) return; // don't reshuffle during active typing
+    const nodes = Array.from(list.querySelectorAll('.ig-row-card, .eng-card'));
+    if (nodes.length < 2) return;
+    for (let i = nodes.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = nodes[i];
+      nodes[i] = nodes[j];
+      nodes[j] = tmp;
+    }
+    nodes.forEach((n) => list.appendChild(n));
+  }
+
+  const dirModal = document.getElementById('dir-modal');
+  if (dirModal) {
+    new MutationObserver(() => {
+      if (dirModal.classList.contains('open')) {
+        setTimeout(() => {
+          applyBrickDefaultAvatars();
+        }, 120);
+      }
+    }).observe(dirModal, { attributes: true, attributeFilter: ['class'] });
+  }
+  const dirListEl = document.getElementById('dir-list');
+  if (dirListEl) {
+    new MutationObserver(applyBrickDefaultAvatars).observe(dirListEl, { childList: true });
+  }
+  const tpModalEl = document.getElementById('tp-modal');
+  if (tpModalEl) {
+    new MutationObserver(() => {
+      if (tpModalEl.classList.contains('open')) {
+        setTimeout(applyBrickDefaultAvatars, 60);
+      }
+    }).observe(tpModalEl, { attributes: true, attributeFilter: ['class'] });
+  }
+  setTimeout(applyBrickDefaultAvatars, 600);
+  setTimeout(applyBrickDefaultAvatars, 2000);
+
+  // 3) Make #tp-handle-top open Instagram directly when it holds a valid English @username
+  const tpHandleTop = document.getElementById('tp-handle-top');
+  if (tpHandleTop) {
+    tpHandleTop.title = 'افتح حساب إنستغرام';
+    tpHandleTop.addEventListener('click', () => {
+      const txt = (tpHandleTop.textContent || '').trim();
+      if (!txt.startsWith('@')) return;
+      const u = txt.slice(1).trim();
+      if (/^[a-z0-9._]{1,30}$/i.test(u)) {
+        window.open('https://instagram.com/' + encodeURIComponent(u), '_blank', 'noopener');
+      }
+    });
+  }
+
+  // 4) Clone all Iraqi universities into #tp-ed-uni inside #tp-modal
+  function populateTpUni() {
+    const src = document.getElementById('f-uni');
+    const dst = document.getElementById('tp-ed-uni');
+    if (!src || !dst || dst.options.length > 2) return;
+    Array.from(src.options).forEach((opt) => {
+      if (!opt.value) return;
+      const o = document.createElement('option');
+      o.value = opt.value;
+      o.textContent = opt.textContent;
+      dst.appendChild(o);
+    });
+  }
+  setTimeout(populateTpUni, 400);
+  setTimeout(populateTpUni, 1500);
+
+  // Sync #tp-edit-form extra fields (Name, Uni, Stage) into Supabase & local profile!
+  const tpEditForm = document.getElementById('tp-edit-form');
+  const tpEditBtn = document.getElementById('tp-edit-btn');
+  if (tpEditBtn) {
+    tpEditBtn.addEventListener('click', () => {
+      populateTpUni();
+      const edName = document.getElementById('tp-ed-name');
+      const tpName = document.getElementById('tp-name');
+      if (edName && tpName && !edName.value) edName.value = tpName.textContent.trim();
+    });
+  }
+  if (tpEditForm) {
+    tpEditForm.addEventListener('submit', () => {
+      const nameVal = (document.getElementById('tp-ed-name')?.value || '').trim();
+      const uniVal = (document.getElementById('tp-ed-uni')?.value || '').trim();
+      const stageVal = (document.getElementById('tp-ed-stage')?.value || '').trim();
+      const handleVal = (document.getElementById('tp-ed-handle')?.value || '').trim().replace(/^@+/, '').toLowerCase();
+      const bioVal = (document.getElementById('tp-ed-bio')?.value || '').trim();
+      if (nameVal) {
+        const tn = document.getElementById('tp-name');
+        if (tn) tn.textContent = nameVal;
+      }
+      if (uniVal || stageVal) {
+        const ts = document.getElementById('tp-sub');
+        if (ts) ts.textContent = [uniVal, stageVal].filter(Boolean).join(' · ');
+      }
+      try {
+        const sess = JSON.parse(localStorage.getItem('taboka_user_session_v1') || 'null');
+        if (sess && sess.user) {
+          const k = 'taboka_profile_' + sess.user.id;
+          const loc = JSON.parse(localStorage.getItem(k) || '{}') || {};
+          if (nameVal) loc.name = nameVal;
+          if (handleVal) loc.ig = handleVal;
+          if (uniVal) loc.uni = uniVal;
+          if (stageVal) loc.stage = stageVal;
+          if (bioVal) loc.bio = bioVal;
+          localStorage.setItem(k, JSON.stringify(loc));
+        }
+      } catch {}
+      if (typeof window.__tabokaSyncMyProfileToSupa === 'function') {
+        const upd = {};
+        if (nameVal) upd.name = nameVal;
+        if (handleVal) upd.username = handleVal;
+        if (uniVal) upd.uni = uniVal;
+        if (stageVal) upd.stage = stageVal;
+        if (bioVal) upd.bio = bioVal;
+        window.__tabokaSyncMyProfileToSupa(upd);
+      }
+    });
+  }
+
+  // 5) Unified Calculator tab switcher + Stair & Ramp Calculator logic
+  const paneScale = document.getElementById('sc-pane-scale');
+  const paneStair = document.getElementById('sc-pane-stair');
+  document.querySelectorAll('#sc-tool-tabs .sc-tool-tab').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const tool = btn.getAttribute('data-sctool');
+      document.querySelectorAll('#sc-tool-tabs .sc-tool-tab').forEach((x) => x.classList.toggle('active', x === btn));
+      if (paneScale) paneScale.style.display = tool === 'scale' ? 'flex' : 'none';
+      if (paneStair) paneStair.style.display = tool === 'stair' ? 'flex' : 'none';
+      if (tool === 'stair') calcStair();
+    });
+  });
+
+  let stType = 'res';
+  const stHeight = document.getElementById('st-height');
+  const stMain = document.getElementById('st-res-main');
+  const stRiser = document.getElementById('st-res-riser');
+  const stTread = document.getElementById('st-res-tread');
+  const stRun = document.getElementById('st-res-run');
+  const stNote = document.getElementById('st-res-note');
+
+  function calcStair() {
+    if (!stHeight || !stMain) return;
+    const h = Math.max(0.1, parseFloat(stHeight.value) || 3.0);
+    if (stType === 'ramp') {
+      const runM = h * 12; // 1:12 standard accessible ramp
+      const landing = runM > 9 ? ' + استراحة كل 9 م' : '';
+      stMain.textContent = runM.toFixed(2) + ' m';
+      stRiser.textContent = 'ميل: 1:12 (8.3%)';
+      stTread.textContent = 'عرض موصى: 1.2 m';
+      stRun.textContent = 'الارتفاع: ' + h.toFixed(2) + ' m';
+      stNote.textContent = 'طول الرامب الأفقي القياسي لذوي الاحتياجات' + landing + '.';
+      return;
+    }
+    const maxRiser = stType === 'pub' ? 0.165 : 0.18;
+    const treadCm = stType === 'pub' ? 30 : 28;
+    const risers = Math.ceil(h / maxRiser);
+    const riserCm = (h / risers) * 100;
+    const treads = Math.max(1, risers - 1);
+    const runM = (treads * treadCm) / 100;
+    const blondel = (2 * riserCm) + treadCm;
+
+    stMain.textContent = risers + ' باية';
+    stRiser.textContent = 'Riser: ' + riserCm.toFixed(1) + ' cm';
+    stTread.textContent = 'Tread: ' + treadCm + ' cm';
+    stRun.textContent = 'الطول الأفقي: ' + runM.toFixed(2) + ' m';
+    stNote.textContent = 'معادلة بلوندل (2R+T) = ' + blondel.toFixed(1) + ' cm (المثالي 60–64 cm).';
+  }
+
+  document.querySelectorAll('#st-type-modes .sc-mode-btn').forEach((b) => {
+    b.addEventListener('click', () => {
+      stType = b.getAttribute('data-sttype') || 'res';
+      document.querySelectorAll('#st-type-modes .sc-mode-btn').forEach((x) => x.classList.toggle('active', x === b));
+      calcStair();
+    });
+  });
+  if (stHeight) stHeight.addEventListener('input', calcStair);
+  calcStair();
+})();
+</script>
+
+
+<div id="flw-modal" role="dialog" aria-modal="true" aria-label="المتابعين">
+  <div class="flw-sheet">
+    <div class="flw-hd">
+      <span id="flw-title">المتابعين</span>
+      <button type="button" class="flw-x" id="flw-close" aria-label="إغلاق">×</button>
+    </div>
+    <div class="flw-list" id="flw-list"></div>
+  </div>
+</div>
+
+<script>
+/* TABOKA V8 JS: FOLLOWERS/FOLLOWING MODAL + ADMIN POST REASSIGN POPULATOR */
+(function() {
+  const FOLLOW_KEY = 'taboka_follows_v1';
+  const ADMIN_SESS_KEY = 'taboka_supa_session_v1';
+  const BRICK_AV_SVG = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="#1C1917"/><path d="M18 96 C18 74 32 63 50 63 C68 63 82 74 82 96 Z" fill="#2F2B28"/><rect x="20" y="25" width="60" height="31" rx="7" fill="#C94A29"/><rect x="29" y="36.5" width="10" height="8" rx="2.4" fill="#111110"/><rect x="45" y="36.5" width="10" height="8" rx="2.4" fill="#111110"/><rect x="61" y="36.5" width="10" height="8" rx="2.4" fill="#111110"/></svg>`;
+
+  const flwModal = document.getElementById('flw-modal');
+  const flwTitle = document.getElementById('flw-title');
+  const flwList = document.getElementById('flw-list');
+  const flwClose = document.getElementById('flw-close');
+
+  function esc(v) { return String(v || '').replace(/[&<>"']/g, (m) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+  function norm(v) { return String(v || '').trim().replace(/^@+/, '').toLowerCase(); }
+
+  function gatherPeople() {
+    const map = new Map();
+    function add(name, handle, avatar) {
+      const n = String(name || '').trim();
+      const h = String(handle || '').trim().replace(/^@+/, '');
+      if (!n && !h) return;
+      const k = norm(h) || norm(n);
+      if (!map.has(k)) map.set(k, { name: n || h, handle: h, avatar: avatar || '' });
+      else if (avatar && !map.get(k).avatar) map.get(k).avatar = avatar;
+    }
+    const remotes = Array.isArray(window.__tabokaRemoteProfiles) ? window.__tabokaRemoteProfiles : [];
+    remotes.forEach((rp) => add(rp.name, rp.username, rp.avatar_url));
+    if (typeof projects !== 'undefined' && Array.isArray(projects)) {
+      projects.forEach((p) => {
+        const parts = String(p.student || '').split('||');
+        add(parts[0], parts[1], '');
+      });
+    }
+    return Array.from(map.values());
+  }
+
+  function openFollowSheet(kind) {
+    if (!flwModal || !flwList) return;
+    let follows = {};
+    try { follows = JSON.parse(localStorage.getItem(FOLLOW_KEY) || '{}') || {}; } catch {}
+    const activeKeys = Object.keys(follows).filter((k) => Boolean(follows[k]));
+    const all = gatherPeople();
+    const profName = (document.getElementById('tp-name')?.textContent || '').trim();
+
+    flwTitle.textContent = kind === 'following' ? 'يتابع' : 'المتابعين';
+
+    let rows = [];
+    if (kind === 'following') {
+      rows = activeKeys.map((k) => {
+        const hit = all.find((x) => norm(x.handle) === norm(k) || norm(x.name) === norm(k));
+        return hit || { name: k, handle: '', avatar: '' };
+      });
+    } else {
+      const isFollowed = activeKeys.some((k) => norm(k) === norm(profName) || norm(k) === norm((document.getElementById('tp-handle-top')?.textContent || '')));
+      if (isFollowed) {
+        try {
+          const sess = JSON.parse(localStorage.getItem('taboka_user_session_v1') || 'null');
+          if (sess && sess.user) {
+            const m = sess.user.user_metadata || {};
+            rows.push({ name: m.taboka_name || m.full_name || m.name || 'أنت', handle: m.taboka_ig || '', avatar: m.avatar_url || m.picture || '' });
+          } else {
+            rows.push({ name: 'أنت (متابع)', handle: '', avatar: '' });
+          }
+        } catch {}
+      }
+    }
+
+    if (!rows.length) {
+      flwList.innerHTML = `<div class="flw-empty">${kind === 'following' ? 'لا يتابع أحداً بعد.' : 'لا يوجد متابعون بعد.'}</div>`;
+    } else {
+      flwList.innerHTML = rows.map((r) => `
+        <button type="button" class="flw-row" data-flw-raw="${esc(r.name + (r.handle ? '||' + r.handle : ''))}">
+          <div class="flw-av">${r.avatar ? `<img src="${esc(r.avatar)}" alt="" referrerpolicy="no-referrer">` : BRICK_AV_SVG}</div>
+          <div class="flw-info">
+            <div class="flw-name">${esc(r.name)}</div>
+            <div class="flw-sub">${r.handle ? ('@' + esc(r.handle)) : 'معماري في طابوگة'}</div>
+          </div>
+          <span class="ig-row-act">عرض</span>
+        </button>
+      `).join('');
+      flwList.querySelectorAll('[data-flw-raw]').forEach((b) => {
+        b.addEventListener('click', () => {
+          flwModal.classList.remove('open');
+          const raw = b.getAttribute('data-flw-raw');
+          if (raw && typeof window.openStudentPortfolio === 'function') window.openStudentPortfolio(raw);
+        });
+      });
+    }
+    flwModal.classList.add('open');
+  }
+
+  // Wire clicking Followers / Following metric cells inside #tp-modal
+  const stFollowersCell = document.getElementById('tp-st-followers')?.parentElement;
+  const stFollowingCell = document.getElementById('tp-st-following')?.parentElement;
+  if (stFollowersCell) {
+    stFollowersCell.setAttribute('data-flw-open', 'followers');
+    stFollowersCell.addEventListener('click', () => openFollowSheet('followers'));
+  }
+  if (stFollowingCell) {
+    stFollowingCell.setAttribute('data-flw-open', 'following');
+    stFollowingCell.addEventListener('click', () => openFollowSheet('following'));
+  }
+  if (flwClose) flwClose.addEventListener('click', () => flwModal.classList.remove('open'));
+  if (flwModal) flwModal.addEventListener('click', (e) => { if (e.target === flwModal) flwModal.classList.remove('open'); });
+
+  // Populate Admin Reassign dropdown (#pe-owner-sel) whenever Post Editor opens!
+  const peEditBtn = document.getElementById('pd-edit-post-btn');
+  function populateOwnerSel() {
+    const wrap = document.getElementById('pe-owner-wrap');
+    const sel = document.getElementById('pe-owner-sel');
+    if (!wrap || !sel) return;
+    let isAdm = false;
+    try {
+      const a = JSON.parse(localStorage.getItem(ADMIN_SESS_KEY) || 'null');
+      isAdm = Boolean(a && a.access_token);
+    } catch {}
+    wrap.style.display = isAdm ? 'block' : 'none';
+    if (!isAdm) return;
+    const people = gatherPeople();
+    sel.innerHTML = '<option value="">إبقاء المالك الحالي</option>' + people.map((p) => {
+      const val = p.name + (p.handle ? ('||' + p.handle) : '');
+      const lbl = p.name + (p.handle ? (' (@' + p.handle + ')') : '');
+      return `<option value="${esc(val)}">${esc(lbl)}</option>`;
+    }).join('');
+  }
+  if (peEditBtn) peEditBtn.addEventListener('click', () => setTimeout(populateOwnerSel, 40));
+})();
+</script>
+
+
+<script>
+/* TABOKA V9 JS: GUARANTEED RANDOM SHUFFLE + SEPARATED PROFILE CHIPS + IG LINK + SEARCH CLEAR */
+(function() {
+  let openShuffleToken = 0;
+  let lastShuffledToken = -1;
+
+  function doFisherYatesShuffle() {
+    const list = document.getElementById('dir-list');
+    const search = document.getElementById('dir-search');
+    if (!list) return false;
+    if (search && search.value.trim()) return false;
+    const nodes = Array.from(list.querySelectorAll('.ig-row-card, .eng-card'));
+    if (nodes.length < 2) return false;
+    for (let i = nodes.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = nodes[i];
+      nodes[i] = nodes[j];
+      nodes[j] = tmp;
+    }
+    const frag = document.createDocumentFragment();
+    nodes.forEach((n) => frag.appendChild(n));
+    list.appendChild(frag);
+    return true;
+  }
+
+  function triggerFreshShuffle() {
+    // Disabled post-open DOM shuffle: gatherAllAccounts() already shuffles synchronously before paint,
+    // preventing visible jumping/reordering while the user is looking at #dir-modal.
+    return;
+  }
+
+  // Trigger fresh shuffle whenever any button opens #dir-modal
+  document.addEventListener('click', (e) => {
+    const btn = e.target && e.target.closest ? e.target.closest('[data-open-asatwa], .bento-asatwa, [data-dir-open]') : null;
+    if (btn) triggerFreshShuffle();
+  }, true);
+
+  const dirModal = document.getElementById('dir-modal');
+  if (dirModal) {
+    new MutationObserver(() => {
+      if (dirModal.classList.contains('open')) triggerFreshShuffle();
+    }).observe(dirModal, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  // Add 1-tap clear (×) button inside #dir-search wrapper
+  const dirSearch = document.getElementById('dir-search');
+  if (dirSearch && dirSearch.parentElement && !document.getElementById('dir-search-clear')) {
+    const parent = dirSearch.parentElement;
+    if (getComputedStyle(parent).position === 'static') parent.style.position = 'relative';
+    const clr = document.createElement('button');
+    clr.type = 'button';
+    clr.id = 'dir-search-clear';
+    clr.setAttribute('aria-label', 'مسح البحث');
+    clr.textContent = '×';
+    parent.appendChild(clr);
+    dirSearch.addEventListener('input', () => {
+      clr.classList.toggle('show', Boolean(dirSearch.value.trim()));
+    });
+    clr.addEventListener('click', () => {
+      dirSearch.value = '';
+      clr.classList.remove('show');
+      dirSearch.dispatchEvent(new Event('input', { bubbles: true }));
+      dirSearch.focus();
+      triggerFreshShuffle();
+    });
+  }
+
+  // Upgrade #tp-sub into separated Uni · Stage · Instagram chips!
+  function formatTpChips() {
+    const sub = document.getElementById('tp-sub');
+    const handleTop = document.getElementById('tp-handle-top');
+    if (!sub) return;
+    const raw = (sub.getAttribute('data-raw-sub') || sub.textContent || '').trim();
+    if (!raw || sub.querySelector('.tp-info-chip')) return;
+
+    sub.setAttribute('data-raw-sub', raw);
+    const parts = raw.split('·').map((s) => s.trim()).filter(Boolean);
+    const chips = [];
+
+    parts.forEach((p) => {
+      if (/stage|المرحلة|graduat|خريج/i.test(p)) {
+        chips.push(`<span class="tp-info-chip tp-info-stage">📐 ${p.replace(/</g, '&lt;')}</span>`);
+      } else {
+        chips.push(`<span class="tp-info-chip tp-info-uni">🎓 ${p.replace(/</g, '&lt;')}</span>`);
+      }
+    });
+
+    const ht = (handleTop ? handleTop.textContent : '').trim();
+    if (ht.startsWith('@')) {
+      const cleanU = ht.slice(1).trim();
+      if (/^[a-z0-9._]{1,30}$/i.test(cleanU)) {
+        chips.push(`<a class="tp-info-chip tp-info-ig" href="https://instagram.com/${encodeURIComponent(cleanU)}" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>@${cleanU}</a>`);
+      }
+    }
+
+    if (chips.length) sub.innerHTML = chips.join('');
+  }
+
+  // Re-format chips cleanly whenever openStudentPortfolio runs
+  if (typeof window.openStudentPortfolio === 'function') {
+    const _origOpen = window.openStudentPortfolio;
+    window.openStudentPortfolio = function() {
+      const sub = document.getElementById('tp-sub');
+      if (sub) sub.removeAttribute('data-raw-sub');
+      const r = _origOpen.apply(this, arguments);
+      setTimeout(formatTpChips, 10);
+      setTimeout(formatTpChips, 90);
+      return r;
+    };
+  }
+})();
+</script>
+
+
+<div id="qr-modal" role="dialog" aria-modal="true" aria-label="بطاقة QR للبوستر">
+  <div class="qr-sheet">
+    <div class="qr-hd">
+      <span>بطاقة بورتفوليو QR للطباعة</span>
+      <button type="button" class="qr-x" id="qr-close" aria-label="إغلاق">×</button>
+    </div>
+    <div class="qr-body">
+      <div class="qr-card-preview">
+        <div class="qr-card-top"><span>TABOKA // PORTFOLIO QR</span></div>
+        <div class="qr-frame">
+          <img id="qr-img" src="" alt="QR Code" crossorigin="anonymous">
+        </div>
+        <div class="qr-p-name" id="qr-p-name">—</div>
+        <div class="qr-p-user" id="qr-p-user">@arch.taboka</div>
+        <div class="qr-p-uni" id="qr-p-uni"></div>
+        <div class="qr-p-foot">Scan to view projects · @arch.taboka</div>
+      </div>
+      <div class="qr-hint">اطبعها وخليها بزاوية شيت الجوري — أي أستاذ يمسحها يفتح بروفايلك ومشاريعك فوراً.</div>
+      <div class="qr-acts">
+        <button type="button" class="qr-dl-btn" id="qr-dl-btn">⬇ تحميل البطاقة PNG</button>
+        <button type="button" class="qr-copy-btn" id="qr-copy-btn">نسخ الرابط</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* TABOKA V10: PRINTABLE PORTFOLIO QR CARD */
+(function() {
+  const SITE_BASE = 'https://taboka.vercel.app';
+  const qrBtn = document.getElementById('tp-qr-btn');
+  const qrModal = document.getElementById('qr-modal');
+  const qrClose = document.getElementById('qr-close');
+  const qrImg = document.getElementById('qr-img');
+  const qrName = document.getElementById('qr-p-name');
+  const qrUser = document.getElementById('qr-p-user');
+  const qrUni = document.getElementById('qr-p-uni');
+  const qrDl = document.getElementById('qr-dl-btn');
+  const qrCopy = document.getElementById('qr-copy-btn');
+
+  let currentUrl = SITE_BASE;
+  let currentName = 'TABOKA';
+  let currentUser = '@arch.taboka';
+  let currentUni = '';
+
+  function openQr() {
+    if (!qrModal) return;
+    currentName = (document.getElementById('tp-name')?.textContent || 'معماري طابوگة').trim();
+    const ht = (document.getElementById('tp-handle-top')?.textContent || '').trim();
+    const cleanHandle = ht.startsWith('@') ? ht.slice(1).trim() : '';
+    currentUser = cleanHandle ? ('@' + cleanHandle) : '@arch.taboka';
+
+    const uniChip = document.querySelector('#tp-sub .tp-info-uni');
+    const stageChip = document.querySelector('#tp-sub .tp-info-stage');
+    currentUni = [
+      uniChip ? uniChip.textContent.replace(/^🎓\s*/, '').trim() : '',
+      stageChip ? stageChip.textContent.replace(/^📐\s*/, '').trim() : ''
+    ].filter(Boolean).join(' · ');
+
+    currentUrl = SITE_BASE + '/#student=' + encodeURIComponent(cleanHandle || currentName);
+
+    if (qrName) qrName.textContent = currentName;
+    if (qrUser) qrUser.textContent = currentUser;
+    if (qrUni) qrUni.textContent = currentUni;
+    if (qrImg) {
+      qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=480x480&margin=12&color=141412&bgcolor=F2EDE4&data=' + encodeURIComponent(currentUrl);
+    }
+    qrModal.classList.add('open');
+  }
+
+  function downloadQrPoster() {
+    const c = document.createElement('canvas');
+    const W = 800, H = 1040;
+    c.width = W; c.height = H;
+    const ctx = c.getContext('2d');
+
+    ctx.fillStyle = '#0D0D0C';
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = 'rgba(242,237,228,0.16)';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(36, 36, W - 72, H - 72);
+
+    ctx.fillStyle = '#C94A29';
+    ctx.fillRect(68, 72, 16, 28);
+    ctx.fillStyle = 'rgba(242,237,228,0.68)';
+    ctx.font = '700 24px "Space Grotesk", sans-serif';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('TABOKA // PORTFOLIO QR', 98, 86);
+
+    // QR Frame
+    const fx = 150, fy = 156, fw = 500, fh = 500;
+    ctx.fillStyle = '#F2EDE4';
+    ctx.fillRect(fx, fy, fw, fh);
+    try {
+      if (qrImg && qrImg.complete && qrImg.naturalWidth > 0) {
+        ctx.drawImage(qrImg, fx + 24, fy + 24, fw - 48, fh - 48);
+      }
+    } catch {}
+
+    ctx.fillStyle = '#F2EDE4';
+    ctx.textAlign = 'center';
+    ctx.font = '700 44px "IBM Plex Sans Arabic", sans-serif';
+    ctx.fillText(currentName, W / 2, 740);
+
+    ctx.fillStyle = '#E8967E';
+    ctx.font = '700 28px "Space Grotesk", sans-serif';
+    ctx.fillText(currentUser, W / 2, 796);
+
+    if (currentUni) {
+      ctx.fillStyle = 'rgba(242,237,228,0.62)';
+      ctx.font = '500 24px "IBM Plex Sans Arabic", sans-serif';
+      ctx.fillText(currentUni, W / 2, 846);
+    }
+
+    ctx.strokeStyle = 'rgba(242,237,228,0.14)';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(90, 912); ctx.lineTo(W - 90, 912); ctx.stroke();
+
+    ctx.fillStyle = 'rgba(242,237,228,0.48)';
+    ctx.font = '600 22px "Space Grotesk", sans-serif';
+    ctx.fillText('Scan to view projects · taboka.vercel.app', W / 2, 956);
+
+    try {
+      const a = document.createElement('a');
+      a.download = ('TABOKA_QR_' + (currentUser.replace(/^@/, '') || 'profile')).replace(/[^\w-]+/g, '_') + '.png';
+      a.href = c.toDataURL('image/png', 0.96);
+      a.click();
+      if (typeof toast === 'function') toast('تم تحميل بطاقة QR ✓');
+    } catch {
+      if (typeof toast === 'function') toast('خذ لقطة شاشة للبطاقة (المتصفح منع تصدير الصورة الخارجية)');
+    }
+  }
+
+  if (qrBtn) qrBtn.addEventListener('click', openQr);
+  if (qrClose) qrClose.addEventListener('click', () => qrModal.classList.remove('open'));
+  if (qrModal) qrModal.addEventListener('click', (e) => { if (e.target === qrModal) qrModal.classList.remove('open'); });
+  if (qrDl) qrDl.addEventListener('click', downloadQrPoster);
+  if (qrCopy) {
+    qrCopy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(currentUrl);
+        if (typeof toast === 'function') toast('تم نسخ رابط البروفايل ✓');
+      } catch {
+        if (typeof toast === 'function') toast(currentUrl);
+      }
+    });
+  }
+})();
+</script>
+
+
+<script>
+/* TABOKA V12/V14: INSTANT MANUAL SHUFFLE BUTTON */
+(function() {
+  const btn = document.getElementById('dir-shuffle-btn');
+  if (!btn) return;
+  btn.addEventListener('click', () => {
+    window.__tabokaDirRankMap = Object.create(null);
+    const search = document.getElementById('dir-search');
+    if (search && search.value.trim()) search.value = '';
+    if (typeof window.__tabokaRenderIgList === 'function') {
+      window.__tabokaRenderIgList();
+    }
+    const list = document.getElementById('dir-list');
+    if (list) list.scrollTop = 0;
+  });
+})();
+</script>
+
+
+<div id="lab-modal" role="dialog" aria-modal="true" aria-label="مختبر طابوگة">
+  <div class="lab-sheet">
+    <div class="lab-hd">
+      <h3 class="lab-title">🧪 مختبر طابوگة</h3>
+      <button type="button" id="lab-close" class="ig-studio-x" aria-label="إغلاق">×</button>
+    </div>
+    <div class="lab-tabs" role="tablist">
+      <button type="button" class="lab-tab active" data-lab-tab="dims">📐 الأبعاد</button>
+      <button type="button" class="lab-tab" data-lab-tab="sun">☀️ الشمس</button>
+      <button type="button" class="lab-tab" data-lab-tab="sound">🎧 الصوت</button>
+    </div>
+    <div class="lab-body">
+
+      <!-- TAB 1: Quick Space Standards -->
+      <section class="lab-pane active" id="lab-pane-dims">
+        <input type="search" id="dim-search" class="lab-search" placeholder="ابحث: غرفة نوم، موقف، حمام، مطبخ، درج...">
+        <div class="lab-cats" id="dim-cats"></div>
+        <div class="dim-list" id="dim-list"></div>
+      </section>
+
+      <!-- TAB 2: V18 Pro + Ultra-Clear Student Sun & Shadow Lab -->
+      <section class="lab-pane" id="lab-pane-sun">
+        <div class="sl-mode-row" role="group" aria-label="وضع الحساب">
+          <button type="button" class="sl-mode-btn active" data-sl-mode="model">📱 للماكيت (فلاش)</button>
+          <button type="button" class="sl-mode-btn" data-sl-mode="site">🏢 للمبنى (تحليل موقع)</button>
+        </div>
+
+        <div class="sun-row" style="margin-bottom:8px;">
+          <select id="sl-city" class="lab-select" aria-label="المدينة" style="height:40px;">
+            <option value="35.4681">📍 كركوك</option>
+            <option value="33.3152">📍 بغداد</option>
+            <option value="36.1911">📍 أربيل</option>
+            <option value="36.3489">📍 الموصل</option>
+            <option value="30.5085">📍 البصرة</option>
+            <option value="35.5572">📍 السليمانية</option>
+            <option value="32.0259">📍 النجف</option>
+            <option value="32.6160">📍 كربلاء</option>
+          </select>
+          <div class="sl-h-input-row" style="margin-bottom:0;height:40px;padding:0 8px;">
+            <label for="sl-obj-h" id="sl-obj-lbl" style="font-size:11px;">ارتفاع الماكيت</label>
+            <input type="number" id="sl-obj-h" class="sl-h-num" value="10" min="1" max="300" step="1" style="width:54px;height:30px;">
+            <span id="sl-obj-unit" style="font-size:11px;color:#E0704E;font-weight:700;">سم</span>
+          </div>
+        </div>
+
+        <div class="sl-seg" role="group" aria-label="الموسم">
+          <button type="button" class="sl-seg-btn active" data-sl-dec="23.44">☀️ صيف</button>
+          <button type="button" class="sl-seg-btn" data-sl-dec="0">🌤️ ربيع / خريف</button>
+          <button type="button" class="sl-seg-btn" data-sl-dec="-23.44">❄️ شتاء</button>
+        </div>
+
+        <div class="sl-play-bar">
+          <button type="button" class="sl-play-btn" id="sl-play-btn">▶ شغّل اليوم كامل</button>
+          <div class="sl-sun-times ltr" id="sl-day-info">🌅 05:00 · ☀️ 12:00 · 🌇 19:00</div>
+        </div>
+        <div class="sl-slider-wrap">
+          <div class="sl-slider-top">
+            <span>اسحب الساعة لتشوف حركة الظل لايف:</span>
+            <strong id="sl-hr-txt" class="ltr" style="color:#FFE48A;">15:00</strong>
+          </div>
+          <input type="range" id="sl-hr-slider" class="snd-slider" min="6.5" max="17.5" step="0.5" value="15">
+        </div>
+
+        <!-- Live sky + model + sun/flashlight + shadow scene -->
+        <div class="sl-stage" id="sl-stage-box">
+          <svg id="sl-svg" viewBox="0 0 320 180" aria-label="حركة الشمس والظل">
+            <defs>
+              <linearGradient id="slBeamGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFE48A" stop-opacity="0.48"/>
+                <stop offset="100%" stop-color="#FFE48A" stop-opacity="0.02"/>
+              </linearGradient>
+            </defs>
+            <polygon id="sl-beam" points="65,45 140,120 180,136" fill="url(#slBeamGrad)"/>
+            <rect x="14" y="136" width="292" height="9" rx="4.5" fill="#2A2825"/>
+            <text x="300" y="164" text-anchor="end" fill="rgba(242,237,228,0.68)" font-size="10.5" font-weight="600" font-family="IBM Plex Sans Arabic">يمين · شرق</text>
+            <text x="20" y="164" text-anchor="start" fill="rgba(242,237,228,0.68)" font-size="10.5" font-weight="600" font-family="IBM Plex Sans Arabic">يسار · غرب</text>
+            <rect id="sl-shadow" x="184" y="134" width="60" height="6" rx="3" fill="rgba(0,0,0,0.92)"/>
+            <text id="sl-shadow-lbl" x="214" y="127" text-anchor="middle" fill="#F2B5A0" font-size="9.5" font-weight="700" font-family="Space Grotesk">ظل</text>
+            <rect x="136" y="100" width="48" height="36" rx="3" fill="#C94A29" stroke="#F2EDE4" stroke-width="1.4"/>
+            <polygon points="131,101 160,81 189,101" fill="#A83A1E" stroke="#F2EDE4" stroke-width="1.1"/>
+            <rect x="155" y="116" width="10" height="20" rx="1" fill="#171614"/>
+            <g id="sl-phone" transform="translate(65,45)">
+              <circle cx="0" cy="0" r="16" fill="rgba(255,228,138,0.22)"/>
+              <circle cx="0" cy="0" r="8.5" fill="#FFE48A" stroke="#C94A29" stroke-width="2"/>
+              <text id="sl-src-lbl" x="0" y="-17" text-anchor="middle" fill="#FFE48A" font-size="10" font-weight="700" font-family="IBM Plex Sans Arabic">📱 فلاش</text>
+            </g>
+            <line id="sl-h-line" x1="65" y1="62" x2="65" y2="136" stroke="rgba(255,228,138,0.32)" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <text id="sl-badge-txt" x="160" y="18" text-anchor="middle" fill="#F2EDE4" font-size="11" font-weight="700" font-family="IBM Plex Sans Arabic">ظل متوسط — العصر</text>
+          </svg>
+        </div>
+
+        <!-- 3-time comparison strip (tap to jump!) -->
+        <div class="sl-cmp-strip" id="sl-cmp-strip">
+          <div class="sl-cmp-card" data-sl-jump="8">
+            <div class="sl-cmp-t">الصبح 8:00</div>
+            <div class="sl-cmp-v ltr" id="sl-c-8">--</div>
+            <div class="sl-cmp-a" id="sl-ca-8">--°</div>
+          </div>
+          <div class="sl-cmp-card" data-sl-jump="12">
+            <div class="sl-cmp-t">الظهر 12:00</div>
+            <div class="sl-cmp-v ltr" id="sl-c-12">--</div>
+            <div class="sl-cmp-a" id="sl-ca-12">--°</div>
+          </div>
+          <div class="sl-cmp-card active" data-sl-jump="15">
+            <div class="sl-cmp-t">العصر 3:00</div>
+            <div class="sl-cmp-v ltr" id="sl-c-15">--</div>
+            <div class="sl-cmp-a" id="sl-ca-15">--°</div>
+          </div>
+        </div>
+
+        <!-- Practical Recipe Card -->
+        <div class="sl-recipe" style="padding:10px 11px;">
+          <div class="sl-rec-grid">
+            <div class="sl-rec-item">
+              <div class="sl-rec-k" id="sl-rk1">مكان الفلاش</div>
+              <div class="sl-rec-v" id="sl-r-side">يسار</div>
+              <div class="sl-rec-sub" id="sl-r-dir">غرب</div>
+            </div>
+            <div class="sl-rec-item">
+              <div class="sl-rec-k" id="sl-rk2">طول الظل الحقيقي</div>
+              <div class="sl-rec-v ltr" id="sl-r-dist">--</div>
+              <div class="sl-rec-sub" id="sl-r-ratio">نسبة 1:1</div>
+            </div>
+            <div class="sl-rec-item">
+              <div class="sl-rec-k" id="sl-rk3">ارتفاع الفلاش</div>
+              <div class="sl-rec-v ltr" id="sl-r-h">34 cm</div>
+              <div class="sl-rec-sub" id="sl-r-hand">شبرين تقريباً</div>
+            </div>
+          </div>
+          <div class="sl-rec-note" id="sl-r-note" style="font-size:12px;"></div>
+        </div>
+
+        <div class="sl-arch-tip" id="sl-arch-tip">💡 نصيحة معمارية: شمس العصر الغربية هي الأقوى — قلّل الفتحات بالغرب واستخدم كاسرات عمودية.</div>
+        <div class="sl-actions">
+          <button type="button" class="lab-btn" id="sl-lamp-btn">💡 مصباح شاشة أبيض</button>
+          <button type="button" class="lab-btn ghost" id="sl-copy-btn">📋 نسخ التقرير للشيت</button>
+        </div>
+        <button type="button" class="sl-help-toggle" id="sl-help-btn">❓ شلون أستخدمها للماكيت أو للمشروع؟ (دليل سريع)</button>
+        <div class="sl-help-box" id="sl-help-box">
+          1. <b>دوس «▶ شغّل اليوم كامل»</b> وشوف الظل شلون يمشي حول الماكيت من الصبح للمغرب.<br>
+          2. <b>إذا تشتغل بماكيت:</b> حط فلاش موبايلك بنفس الجهة والارتفاع المكتوب (الارتفاع بالـ cm أو بالشبر).<br>
+          3. <b>إذا تكتب تحليل موقع:</b> بدّل للوضع <b>«للمبنى»</b> واكتب ارتفاع مشروعك، بعدين دوس <b>«نسخ التقرير للشيت»</b>.
+        </div>
+      </section>
+
+      <!-- TAB 4: Studio Soundscape Mixer -->
+      <section class="lab-pane" id="lab-pane-sound">
+        <div class="snd-hero">
+          <div>
+            <div class="snd-deck-title">كاسيت الاستوديو <span class="snd-eq" id="snd-eq"><span></span><span></span><span></span></span></div>
+            <div class="snd-deck-sub">أصوات شغل حقيقية تشتغل بدون نت</div>
+          </div>
+          <button type="button" class="snd-master-btn" id="snd-toggle">▶ تشغيل</button>
+        </div>
+        <div class="snd-ch">
+          <div class="snd-ch-top"><span>🔪 قصف الكاتر بالكارتون</span><span class="snd-ch-pct ltr" id="snd-p-cutter">40%</span></div>
+          <input type="range" class="snd-slider" data-snd="cutter" min="0" max="100" value="40">
+        </div>
+        <div class="snd-ch">
+          <div class="snd-ch-top"><span>✏️ قلم رابيدو على ورق كلك</span><span class="snd-ch-pct ltr" id="snd-p-pen">35%</span></div>
+          <input type="range" class="snd-slider" data-snd="pen" min="0" max="100" value="35">
+        </div>
+        <div class="snd-ch">
+          <div class="snd-ch-top"><span>🌧️ مطر على شباك الكلية</span><span class="snd-ch-pct ltr" id="snd-p-rain">55%</span></div>
+          <input type="range" class="snd-slider" data-snd="rain" min="0" max="100" value="55">
+        </div>
+        <div class="snd-ch">
+          <div class="snd-ch-top"><span>☕ هدوء المقهى / همسة الاستوديو</span><span class="snd-ch-pct ltr" id="snd-p-cafe">30%</span></div>
+          <input type="range" class="snd-slider" data-snd="cafe" min="0" max="100" value="30">
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<script>
+/* TABOKA V16: STUDIO LAB ENGINE (3 CLEAN TABS + UPGRADED SUN LAB + RELIABLE WEB AUDIO) */
+(function() {
+  const modal = document.getElementById('lab-modal');
+  const openBtn = document.getElementById('lab-open-home');
+  const closeBtn = document.getElementById('lab-close');
+  if (!modal || !openBtn) return;
+
+  let savedScrollY = 0;
+  function openLab(tab) {
+    savedScrollY = window.scrollY || 0;
+    modal.classList.add('open');
+    document.documentElement.classList.add('tb-lab-lock');
+    document.body.classList.add('tb-lab-lock');
+    document.body.style.overflow = 'hidden';
+    if (tab) switchTab(tab);
+  }
+  function closeLab() {
+    modal.classList.remove('open');
+    document.documentElement.classList.remove('tb-lab-lock');
+    document.body.classList.remove('tb-lab-lock');
+    document.body.style.overflow = '';
+    window.scrollTo(0, savedScrollY);
+  }
+  openBtn.addEventListener('click', () => openLab());
+  if (closeBtn) closeBtn.addEventListener('click', closeLab);
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeLab(); });
+  // Prevent background scroll when dragging backdrop
+  modal.addEventListener('touchmove', (e) => {
+    if (!e.target.closest('.lab-body')) e.preventDefault();
+  }, { passive: false });
+
+  function switchTab(id) {
+    modal.querySelectorAll('.lab-tab').forEach((b) => b.classList.toggle('active', b.dataset.labTab === id));
+    modal.querySelectorAll('.lab-pane').forEach((p) => p.classList.toggle('active', p.id === 'lab-pane-' + id));
+  }
+  modal.querySelectorAll('.lab-tab').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.labTab)));
+
+  /* ---------- 1) QUICK SPACE STANDARDS ---------- */
+  const DIMS = [
+    { cat: 'سكني', name: 'غرفة نوم ماستر', dim: '4.0 × 4.5 m', note: 'الحد الأدنى المريح 3.6×4.0م + مسافة 0.75م حول السرير' },
+    { cat: 'سكني', name: 'غرفة نوم مفردة / أطفال', dim: '3.2 × 3.8 m', note: 'الحد الأدنى 3.0×3.2م لسرير ومكتب ودولاب' },
+    { cat: 'سكني', name: 'صالة معيشة عائلية', dim: '4.5 × 6.0 m', note: 'عمق الجلوس المريح للتلفزيون 2.5 – 3.5م' },
+    { cat: 'سكني', name: 'مطبخ منزلي', dim: '3.0 × 4.0 m', note: 'عرض الكاونتر 0.60م والممر بين جهتين ≥ 1.20م' },
+    { cat: 'سكني', name: 'حمام كامل', dim: '2.0 × 2.6 m', note: 'أقل عرض مريح 1.80م مع مراعاة اتجاه فتح الباب' },
+    { cat: 'سكني', name: 'درج سكني قياسي', dim: 'عرض ≥ 1.05 m', note: 'الباية 16–17.5سم / النائمة 28–30سم (2R+T≈63سم)' },
+    { cat: 'مواقف وحركة', name: 'موقف سيارة واحدة', dim: '2.5 × 5.0 m', note: 'موقف ذوي احتياجات: 3.6×5.0م · ممر دوران 6.0م' },
+    { cat: 'مواقف وحركة', name: 'شارع محلي باتجاهين', dim: 'عرض ≥ 6.0 m', note: 'مسار واحد 3.0م + رصيف لا يقل عن 1.5م لكل جهة' },
+    { cat: 'مواقف وحركة', name: 'ممر داخلي (Corridor)', dim: '1.20 – 1.80 m', note: 'سكني 1.20م · عام/دراسي 1.80–2.40م' },
+    { cat: 'مواقف وحركة', name: 'رامب كراسي متحركة', dim: 'ميل 1:12', note: 'لكل 10سم ارتفاع = 1.20م طول أفقي · عرض ≥ 1.20م' },
+    { cat: 'ذوي الاحتياجات', name: 'دائرة دوران كرسي متحرك', dim: 'Ø 1.50 m', note: 'ضرورية داخل الحمام وعند المداخل وتغير الاتجاه' },
+    { cat: 'ذوي الاحتياجات', name: 'حمام ذوي احتياجات', dim: '2.2 × 2.4 m', note: 'مسكة جانبية بارتفاع 0.75م · باب يفتح للخارج' },
+    { cat: 'أبواب ونوافذ', name: 'باب مدخل رئيسي', dim: '1.00 – 1.20 × 2.20 m', note: 'مزدوج للفلل: 1.60–1.80م' },
+    { cat: 'أبواب ونوافذ', name: 'باب غرفة / مكتب', dim: '0.90 × 2.10 m', note: 'ذوي الاحتياجات: صافي الفتحة ≥ 0.90م' },
+    { cat: 'أبواب ونوافذ', name: 'باب حمام / مخزن', dim: '0.75 – 0.80 × 2.10 m', note: 'مع عتبة مائية خفيفة وفتحة تهوية سفلية' },
+    { cat: 'كافيهات ومطاعم', name: 'طاولة شخصين', dim: '0.70 × 0.70 m', note: 'المساحة مع الكراسي تقريباً 1.60×0.80م' },
+    { cat: 'كافيهات ومطاعم', name: 'طاولة 4 أشخاص', dim: '0.90 × 1.20 m', note: 'اترك 0.90–1.10م ممر خدمة بين الطاولات' },
+    { cat: 'كافيهات ومطاعم', name: 'بار القهوة / الكاشير', dim: 'ارتفاع 0.90 – 1.05 m', note: 'عمق الكاونتر 0.70م · منطقة عمل الباريستا 1.20م' },
+    { cat: 'مكاتب ودراسة', name: 'مكتب عمل فردي', dim: '0.75 × 1.50 m', note: 'مساحة الكرسي للخلف ≥ 0.90م · مساحة الشخص 5–7م²' },
+    { cat: 'مكاتب ودراسة', name: 'قاعة محاضرات', dim: '1.5 – 2.0 m² / طالب', note: 'ممر بين الصفوف 0.90م · مسافة السبورة الأولى 2.2م' },
+    { cat: 'مكاتب ودراسة', name: 'مرسم معماري (ستوديو)', dim: '3.5 – 4.5 m² / طالب', note: 'لطاولة الرسم + مساحة ماكيت وحركة سهلة' }
+  ];
+  const cats = ['الكل', ...Array.from(new Set(DIMS.map((d) => d.cat)))];
+  let activeCat = 'الكل';
+  const catsEl = document.getElementById('dim-cats');
+  const listEl = document.getElementById('dim-list');
+  const searchEl = document.getElementById('dim-search');
+
+  function renderDims() {
+    if (!listEl) return;
+    const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+    const res = DIMS.filter((d) => {
+      if (activeCat !== 'الكل' && d.cat !== activeCat) return false;
+      if (!q) return true;
+      return d.name.toLowerCase().includes(q) || d.cat.toLowerCase().includes(q) || d.note.toLowerCase().includes(q);
+    });
+    if (!res.length) {
+      listEl.innerHTML = '<div style="text-align:center;opacity:0.6;padding:24px;font-size:13px;">ما لگينا هذا الفضاء — جرّب كلمة ثانية.</div>';
+      return;
+    }
+    listEl.innerHTML = res.map((d) => `
+      <div class="dim-card">
+        <div class="dim-top">
+          <span class="dim-name">${d.name}</span>
+          <span class="dim-badge ltr">${d.dim}</span>
+        </div>
+        <div class="dim-meta">${d.cat} · ${d.note}</div>
+      </div>`).join('');
+  }
+  if (catsEl) {
+    catsEl.innerHTML = cats.map((c) => `<button type="button" class="lab-cat${c === activeCat ? ' active' : ''}" data-c="${c}">${c}</button>`).join('');
+    catsEl.addEventListener('click', (e) => {
+      const b = e.target.closest('.lab-cat');
+      if (!b) return;
+      activeCat = b.dataset.c;
+      catsEl.querySelectorAll('.lab-cat').forEach((x) => x.classList.toggle('active', x.dataset.c === activeCat));
+      renderDims();
+    });
+  }
+  if (searchEl) searchEl.addEventListener('input', renderDims);
+  renderDims();
+
+  /* ---------- 2) V18 PRO + ULTRA-CLEAR STUDENT SUN & SHADOW LAB ---------- */
+  const slCity = document.getElementById('sl-city');
+  const slObjH = document.getElementById('sl-obj-h');
+  const slObjLbl = document.getElementById('sl-obj-lbl');
+  const slObjUnit = document.getElementById('sl-obj-unit');
+  const slHrSlider = document.getElementById('sl-hr-slider');
+  const slHrTxt = document.getElementById('sl-hr-txt');
+  const slStageBox = document.getElementById('sl-stage-box');
+  const slBeam = document.getElementById('sl-beam');
+  const slShadow = document.getElementById('sl-shadow');
+  const slShadowLbl = document.getElementById('sl-shadow-lbl');
+  const slPhone = document.getElementById('sl-phone');
+  const slSrcLbl = document.getElementById('sl-src-lbl');
+  const slHLine = document.getElementById('sl-h-line');
+  const slBadge = document.getElementById('sl-badge-txt');
+  const slRk1 = document.getElementById('sl-rk1');
+  const slRk2 = document.getElementById('sl-rk2');
+  const slRk3 = document.getElementById('sl-rk3');
+  const slRSide = document.getElementById('sl-r-side');
+  const slRDir = document.getElementById('sl-r-dir');
+  const slRDist = document.getElementById('sl-r-dist');
+  const slRH = document.getElementById('sl-r-h');
+  const slRHand = document.getElementById('sl-r-hand');
+  const slRRatio = document.getElementById('sl-r-ratio');
+  const slRNote = document.getElementById('sl-r-note');
+  const slLampBtn = document.getElementById('sl-lamp-btn');
+  const slLampOv = document.getElementById('sl-lamp-overlay');
+  const slLampCl = document.getElementById('sl-lamp-close');
+  const slCopyBtn = document.getElementById('sl-copy-btn');
+
+  let slDec = 23.44;
+  let slHr = 15;
+  let slMode = 'model'; // 'model' or 'site'
+
+  function calcAlt(latRad, decRad, hr) {
+    const H = ((hr - 12) * 15) * Math.PI / 180;
+    const sinAlt = Math.sin(latRad) * Math.sin(decRad) + Math.cos(latRad) * Math.cos(decRad) * Math.cos(H);
+    const altRad = Math.asin(Math.max(-1, Math.min(1, sinAlt)));
+    return Math.max(6, Math.min(84, altRad * 180 / Math.PI));
+  }
+
+  function handHint(cm) {
+    if (cm <= 16) return 'أقل من شبر';
+    if (cm <= 26) return 'شبر تقريباً';
+    if (cm <= 42) return 'شبرين تقريباً';
+    if (cm <= 65) return 'طول ذراع تقريباً';
+    return 'فوگ الماكيت عالي';
+  }
+
+  function fmtHr(h) {
+    const hh = Math.floor(h);
+    const mm = h % 1 ? '30' : '00';
+    return `${String(hh).padStart(2, '0')}:${mm}`;
+  }
+
+  function skyGradient(altDeg) {
+    if (altDeg < 18) return 'linear-gradient(180deg, #3A1F18 0%, #171311 100%)'; // Golden/Dusk
+    if (altDeg < 38) return 'linear-gradient(180deg, #2D2218 0%, #131210 100%)'; // Morning/Afternoon
+    return 'linear-gradient(180deg, #1E2429 0%, #11110F 100%)'; // High daylight
+  }
+
+  function renderSimpleSun() {
+    if (!slCity) return;
+    const lat = parseFloat(slCity.value) * Math.PI / 180;
+    const dec = slDec * Math.PI / 180;
+    const altDeg = calcAlt(lat, dec, slHr);
+    const effRad = altDeg * Math.PI / 180;
+    const tanA = Math.tan(effRad);
+
+    const objH = Math.max(1, parseFloat(slObjH ? slObjH.value : '10') || 10);
+    const realShadow = objH / tanA;
+    const unitTxt = slMode === 'site' ? 'm' : 'cm';
+    const ratio = (1 / tanA).toFixed(2);
+
+    if (slHrTxt) slHrTxt.textContent = fmtHr(slHr);
+    if (slStageBox) slStageBox.style.background = skyGradient(altDeg);
+    if (slSrcLbl) slSrcLbl.textContent = slMode === 'site' ? '☀️ شمس' : '📱 فلاش';
+
+    const dCm = 30;
+    const hCm = Math.min(140, Math.round(dCm * tanA));
+
+    const isMorning = slHr < 11.5;
+    const isNoon = slHr >= 11.5 && slHr <= 12.5;
+    const px = isNoon ? 160 : Math.round(160 + (isMorning ? 1 : -1) * Math.max(26, 98 * Math.cos(effRad)));
+    const py = Math.round(Math.max(48, 108 - Math.max(14, 58 * Math.sin(effRad))));
+
+    if (slPhone) slPhone.setAttribute('transform', `translate(${px},${py})`);
+    if (slHLine) {
+      slHLine.setAttribute('x1', px); slHLine.setAttribute('x2', px);
+      slHLine.setAttribute('y1', py + 10); slHLine.setAttribute('y2', 136);
+    }
+    if (slBeam) slBeam.setAttribute('points', `${px},${py} 136,100 184,136`);
+
+    const shLen = Math.min(115, Math.max(12, Math.round(36 / tanA)));
+    let sx = 184, sw = shLen, slx = 214;
+    if (isNoon) {
+      sx = 128; sw = 64; slx = 160;
+    } else if (isMorning) {
+      sx = Math.max(16, 136 - shLen);
+      sw = Math.min(120, shLen);
+      slx = sx + sw / 2;
+    } else {
+      sx = 184;
+      sw = Math.min(118, shLen);
+      slx = Math.max(206, sx + sw / 2);
+    }
+    if (slShadow) { slShadow.setAttribute('x', String(sx)); slShadow.setAttribute('width', String(sw)); }
+    if (slShadowLbl) {
+      slShadowLbl.setAttribute('x', String(slx));
+      slShadowLbl.textContent = `${realShadow.toFixed(1)} ${unitTxt}`;
+    }
+
+    const desc = altDeg > 58 ? 'ظل قصير — شمس عالية' : (altDeg > 32 ? 'ظل متوسط ومريح' : 'ظل طويل ودرامي');
+    if (slBadge) slBadge.textContent = `${desc} · زاوية ${Math.round(altDeg)}°`;
+
+    if (slRSide) slRSide.textContent = isNoon ? 'فوگ' : (isMorning ? 'يمين' : 'يسار');
+    if (slRDir) slRDir.textContent = isNoon ? 'عمودي تقريباً' : (isMorning ? 'جهة الشرق' : 'جهة الغرب');
+    if (slRDist) slRDist.textContent = `${realShadow.toFixed(1)} ${unitTxt}`;
+    if (slRRatio) slRRatio.textContent = `نسبة 1 : ${ratio}`;
+
+    if (slMode === 'model') {
+      if (slRk1) slRk1.textContent = 'مكان الفلاش';
+      if (slRk2) slRk2.textContent = 'طول ظل الماكيت';
+      if (slRk3) slRk3.textContent = 'ارتفاع الفلاش (عن 30سم)';
+      if (slRH) slRH.textContent = `${hCm} cm`;
+      if (slRHand) slRHand.textContent = handHint(hCm);
+      if (slRNote) slRNote.textContent = isNoon
+        ? 'خلّي الفلاش فوق الماكيت مباشرة تقريباً — الظل راح يكون قصير كلش.'
+        : `ابعد الفلاش 30سم عن الماكيت من جهة ${isMorning ? 'اليمين' : 'اليسار'} وارفعه ${hCm}سم — راح يطلع ظل بطول ${realShadow.toFixed(1)}سم.`;
+    } else {
+      if (slRk1) slRk1.textContent = 'اتجاه الشمس';
+      if (slRk2) slRk2.textContent = 'طول ظل المبنى';
+      if (slRk3) slRk3.textContent = 'زاوية الارتفاع';
+      if (slRH) slRH.textContent = `${Math.round(altDeg)}°`;
+      if (slRHand) slRHand.textContent = altDeg > 55 ? 'مباشرة حادة' : 'مائلة دافية';
+      if (slRNote) slRNote.textContent = `مبنى بارتفاع ${objH}م يرمي ظل بطول ${realShadow.toFixed(1)}م نحو ${isNoon ? 'الشمال' : (isMorning ? 'الغرب' : 'الشرق')}.`;
+    }
+
+    // Update 3-time comparison strip
+    [8, 12, 15].forEach((th) => {
+      const ta = calcAlt(lat, dec, th);
+      const tsh = objH / Math.tan(ta * Math.PI / 180);
+      const elV = document.getElementById('sl-c-' + th);
+      const elA = document.getElementById('sl-ca-' + th);
+      if (elV) elV.textContent = `${tsh.toFixed(1)} ${unitTxt}`;
+      if (elA) elA.textContent = `${Math.round(ta)}°`;
+      const card = modal.querySelector(`[data-sl-jump="${th}"]`);
+      if (card) card.classList.toggle('active', Math.abs(slHr - th) < 0.75);
+    });
+  }
+
+  modal.querySelectorAll('[data-sl-mode]').forEach((b) => {
+    b.addEventListener('click', () => {
+      slMode = b.dataset.slMode;
+      modal.querySelectorAll('[data-sl-mode]').forEach((x) => x.classList.toggle('active', x === b));
+      if (slObjLbl) slObjLbl.textContent = slMode === 'site' ? 'ارتفاع المبنى' : 'ارتفاع الماكيت';
+      if (slObjUnit) slObjUnit.textContent = slMode === 'site' ? 'م' : 'سم';
+      if (slObjH) slObjH.value = slMode === 'site' ? '6' : '10';
+      renderSimpleSun();
+    });
+  });
+  modal.querySelectorAll('[data-sl-dec]').forEach((b) => {
+    b.addEventListener('click', () => {
+      slDec = parseFloat(b.dataset.slDec);
+      modal.querySelectorAll('[data-sl-dec]').forEach((x) => x.classList.toggle('active', x === b));
+      renderSimpleSun();
+    });
+  });
+  modal.querySelectorAll('[data-sl-jump]').forEach((c) => {
+    c.addEventListener('click', () => {
+      slHr = parseFloat(c.dataset.slJump);
+      if (slHrSlider) slHrSlider.value = String(slHr);
+      renderSimpleSun();
+    });
+  });
+  if (slHrSlider) slHrSlider.addEventListener('input', () => { slHr = parseFloat(slHrSlider.value); renderSimpleSun(); });
+  if (slCity) slCity.addEventListener('change', renderSimpleSun);
+  if (slObjH) slObjH.addEventListener('input', renderSimpleSun);
+  renderSimpleSun();
+
+  /* V19: Play Full Day + Sunrise/Sunset + Smart Architect Tip + Collapsible Help */
+  const slPlayBtn = document.getElementById('sl-play-btn');
+  const slDayInfo = document.getElementById('sl-day-info');
+  const slArchTip = document.getElementById('sl-arch-tip');
+  const slHelpBtn = document.getElementById('sl-help-btn');
+  const slHelpBox = document.getElementById('sl-help-box');
+
+  function updateV19Extras() {
+    if (slDayInfo) {
+      if (slDec > 10) slDayInfo.textContent = '🌅 05:00 · ☀️ 12:00 · 🌇 19:10';
+      else if (slDec < -10) slDayInfo.textContent = '🌅 07:05 · ☀️ 12:00 · 🌇 17:00';
+      else slDayInfo.textContent = '🌅 06:00 · ☀️ 12:00 · 🌇 18:00';
+    }
+    if (slArchTip) {
+      if (slDec > 10 && slHr >= 14) {
+        slArchTip.textContent = '💡 نصيحة معمارية: شمس العصر الغربية بالصيف هي الأقسى بالعراق — استخدم كاسرات شمس عمودية أو شجر وقلّل الزجاج بالغرب.';
+      } else if (slDec > 10 && slHr >= 11 && slHr < 14) {
+        slArchTip.textContent = '💡 نصيحة معمارية: شمس الظهر بالصيف عالية جداً — مظلة أو بروز أفقي بسيط يظلل الواجهة الجنوبية بسهولة.';
+      } else if (slDec < -10) {
+        slArchTip.textContent = '💡 نصيحة معمارية: شمس الشتاء منخفضة ودافية — وجّه الشبابيك الرئيسية للجنوب حتى تدخل تدفئة طبيعية للفضاء.';
+      } else {
+        slArchTip.textContent = '💡 نصيحة معمارية: بالربيع والخريف زاوية الشمس متوازنة — مثالية لتصميم أفنية وسطية وفتحات إنارة غير مباشرة.';
+      }
+    }
+  }
+  updateV19Extras();
+  modal.querySelectorAll('[data-sl-dec],[data-sl-jump]').forEach((el) => el.addEventListener('click', () => setTimeout(updateV19Extras, 10)));
+  if (slHrSlider) slHrSlider.addEventListener('input', updateV19Extras);
+
+  let dayTimer = null;
+  if (slPlayBtn) {
+    slPlayBtn.addEventListener('click', () => {
+      if (dayTimer) {
+        clearInterval(dayTimer);
+        dayTimer = null;
+        slPlayBtn.classList.remove('on');
+        slPlayBtn.textContent = '▶ شغّل اليوم كامل';
+        return;
+      }
+      slHr = 6.5;
+      slPlayBtn.classList.add('on');
+      slPlayBtn.textContent = '■ إيقاف';
+      dayTimer = setInterval(() => {
+        slHr += 0.5;
+        if (slHr > 17.5) {
+          clearInterval(dayTimer);
+          dayTimer = null;
+          slPlayBtn.classList.remove('on');
+          slPlayBtn.textContent = '▶ إعادة اليوم';
+          return;
+        }
+        if (slHrSlider) slHrSlider.value = String(slHr);
+        renderSimpleSun();
+        updateV19Extras();
+      }, 280);
+    });
+  }
+  if (slHelpBtn && slHelpBox) {
+    slHelpBtn.addEventListener('click', () => slHelpBox.classList.toggle('open'));
+  }
+
+  if (slLampBtn && slLampOv) slLampBtn.addEventListener('click', () => slLampOv.classList.add('open'));
+  if (slLampCl && slLampOv) slLampCl.addEventListener('click', () => slLampOv.classList.remove('open'));
+  if (slCopyBtn) {
+    slCopyBtn.addEventListener('click', () => {
+      const city = slCity ? slCity.options[slCity.selectedIndex].text.replace('📍 ', '') : '';
+      const sea = slDec > 10 ? 'صيف' : (slDec < -10 ? 'شتاء' : 'ربيع/خريف');
+      const txt = `تحليل شمس — ${city} (${sea} · ${fmtHr(slHr)})\nالارتفاع: ${slObjH ? slObjH.value : '10'}${slMode === 'site' ? 'م' : 'سم'}\nطول الظل: ${slRDist ? slRDist.textContent : ''} (${slRRatio ? slRRatio.textContent : ''})\nالاتجاه: ${slRSide ? slRSide.textContent : ''} (${slRDir ? slRDir.textContent : ''})\nTABOKA — @arch.taboka`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => {
+          const old = slCopyBtn.textContent;
+          slCopyBtn.textContent = '✓ تم النسخ!';
+          setTimeout(() => { slCopyBtn.textContent = old; }, 1600);
+        }).catch(() => {});
+      }
+    });
+  }
+
+  /* ---------- 3) STUDIO SOUNDSCAPE MIXER (iOS-SAFE WEB AUDIO) ---------- */
+  let audioCtx = null, playing = false;
+  const gains = {};
+  let timers = [];
+  const eqEl = document.getElementById('snd-eq');
+
+  function makeNoiseBuffer(ctx, pink) {
+    const len = ctx.sampleRate * 2;
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const out = buf.getChannelData(0);
+    let b0=0, b1=0, b2=0, b3=0, b4=0, b5=0, b6=0;
+    for (let i = 0; i < len; i++) {
+      const w = Math.random() * 2 - 1;
+      if (pink) {
+        b0 = 0.99886*b0 + w*0.0555179;
+        b1 = 0.99332*b1 + w*0.0750759;
+        b2 = 0.96900*b2 + w*0.1538520;
+        b3 = 0.86650*b3 + w*0.3104856;
+        b4 = 0.55000*b4 + w*0.5329522;
+        b5 = -0.7616*b5 - w*0.0168980;
+        out[i] = (b0+b1+b2+b3+b4+b5+b6+w*0.5362) * 0.08;
+        b6 = w * 0.115926;
+      } else {
+        out[i] = w * 0.22;
+      }
+    }
+    return buf;
+  }
+
+  function startAudio() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === 'suspended') { audioCtx.resume().catch(() => {}); }
+
+    const pinkBuf = makeNoiseBuffer(audioCtx, true);
+    const whiteBuf = makeNoiseBuffer(audioCtx, false);
+
+    // Rain (rich cozy low-pass pink noise)
+    const rainSrc = audioCtx.createBufferSource();
+    rainSrc.buffer = pinkBuf; rainSrc.loop = true;
+    const rainFlt = audioCtx.createBiquadFilter();
+    rainFlt.type = 'lowpass'; rainFlt.frequency.value = 1200;
+    gains.rain = audioCtx.createGain();
+    rainSrc.connect(rainFlt); rainFlt.connect(gains.rain); gains.rain.connect(audioCtx.destination);
+    rainSrc.start();
+
+    // Cafe warmth (bandpass rumble)
+    const cafeSrc = audioCtx.createBufferSource();
+    cafeSrc.buffer = pinkBuf; cafeSrc.loop = true;
+    const cafeFlt = audioCtx.createBiquadFilter();
+    cafeFlt.type = 'bandpass'; cafeFlt.frequency.value = 360; cafeFlt.Q.value = 0.7;
+    gains.cafe = audioCtx.createGain();
+    cafeSrc.connect(cafeFlt); cafeFlt.connect(gains.cafe); gains.cafe.connect(audioCtx.destination);
+    cafeSrc.start();
+
+    // Cutter bursts
+    gains.cutter = audioCtx.createGain();
+    gains.cutter.connect(audioCtx.destination);
+    timers.push(setInterval(() => {
+      if (!audioCtx || !playing || Math.random() > 0.65) return;
+      const s = audioCtx.createBufferSource();
+      s.buffer = whiteBuf;
+      const f = audioCtx.createBiquadFilter();
+      f.type = 'highpass'; f.frequency.value = 2400;
+      const env = audioCtx.createGain();
+      const now = audioCtx.currentTime;
+      env.gain.setValueAtTime(0.0001, now);
+      env.gain.exponentialRampToValueAtTime(0.42, now + 0.03);
+      env.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+      s.connect(f); f.connect(env); env.connect(gains.cutter);
+      s.start(now); s.stop(now + 0.2);
+    }, 950));
+
+    // Rapido pen scratches
+    gains.pen = audioCtx.createGain();
+    gains.pen.connect(audioCtx.destination);
+    timers.push(setInterval(() => {
+      if (!audioCtx || !playing || Math.random() > 0.75) return;
+      const s = audioCtx.createBufferSource();
+      s.buffer = whiteBuf;
+      const f = audioCtx.createBiquadFilter();
+      f.type = 'bandpass'; f.frequency.value = 1750 + Math.random()*750; f.Q.value = 1.5;
+      const env = audioCtx.createGain();
+      const now = audioCtx.currentTime;
+      const dur = 0.22 + Math.random() * 0.3;
+      env.gain.setValueAtTime(0.0001, now);
+      env.gain.linearRampToValueAtTime(0.24, now + 0.05);
+      env.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      s.connect(f); f.connect(env); env.connect(gains.pen);
+      s.start(now); s.stop(now + dur + 0.05);
+    }, 680));
+
+    playing = true;
+    applyVolumes();
+    if (eqEl) eqEl.classList.add('on');
+    return true;
+  }
+
+  function stopAudio() {
+    playing = false;
+    timers.forEach((t) => clearInterval(t));
+    timers = [];
+    if (audioCtx) { try { audioCtx.close(); } catch {} audioCtx = null; }
+    if (eqEl) eqEl.classList.remove('on');
+  }
+
+  function applyVolumes() {
+    modal.querySelectorAll('[data-snd]').forEach((inp) => {
+      const k = inp.dataset.snd;
+      const v = Number(inp.value) / 100;
+      const pct = document.getElementById('snd-p-' + k);
+      if (pct) pct.textContent = inp.value + '%';
+      if (gains[k]) gains[k].gain.value = v * (k === 'rain' ? 1.1 : 0.85);
+    });
+  }
+
+  modal.querySelectorAll('[data-snd]').forEach((inp) => inp.addEventListener('input', applyVolumes));
+  const sndToggle = document.getElementById('snd-toggle');
+  if (sndToggle) {
+    sndToggle.addEventListener('click', () => {
+      if (!playing) {
+        if (startAudio()) {
+          sndToggle.classList.add('playing');
+          sndToggle.textContent = '■ إيقاف';
+        }
+      } else {
+        stopAudio();
+        sndToggle.classList.remove('playing');
+        sndToggle.textContent = '▶ تشغيل';
+      }
+    });
+  }
+})();
+
+</script>
+
+
+<div id="sl-lamp-overlay" role="dialog" aria-modal="true" aria-label="مصباح أبيض للماكيت">
+  <div style="color:#111;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:15px;font-weight:700;">مصباح فحص الماكيت</div>
+  <div style="color:#555;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:13px;">ارفع سطوع الشاشة ووجّهها على ماكيتك حسب الاتجاه والارتفاع.</div>
+  <button type="button" id="sl-lamp-close">× إغلاق الضوء</button>
+</div>
 
 </body>
 </html>
